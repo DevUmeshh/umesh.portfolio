@@ -537,50 +537,58 @@
           <title id="pipe-title">DevOps lifecycle from code to build, test, deploy, and monitor</title>
           <line class="pipe-rail" x1="88" y1="36" x2="872" y2="36"/>
           <line class="pipe-progress" id="pipeProgress" x1="88" y1="36" x2="872" y2="36"/>
-          <g class="pipe-stage" transform="translate(88, 36)">
+          <g class="pipe-stage" data-pipe-stage="0" transform="translate(88, 36)">
             <circle class="pipe-node-bg" r="14"/>
             <circle class="pipe-node-dot" r="5"/>
             <text class="pipe-index" y="38" text-anchor="middle">01</text>
             <text class="pipe-label" y="58" text-anchor="middle">Code</text>
           </g>
-          <g class="pipe-stage" transform="translate(284, 36)">
+          <g class="pipe-stage" data-pipe-stage="1" transform="translate(284, 36)">
             <circle class="pipe-node-bg" r="14"/>
             <circle class="pipe-node-dot" r="5"/>
             <text class="pipe-index" y="38" text-anchor="middle">02</text>
             <text class="pipe-label" y="58" text-anchor="middle">Build</text>
           </g>
-          <g class="pipe-stage" transform="translate(480, 36)">
+          <g class="pipe-stage" data-pipe-stage="2" transform="translate(480, 36)">
             <circle class="pipe-node-bg" r="14"/>
             <circle class="pipe-node-dot" r="5"/>
             <text class="pipe-index" y="38" text-anchor="middle">03</text>
             <text class="pipe-label" y="58" text-anchor="middle">Test</text>
           </g>
-          <g class="pipe-stage" transform="translate(676, 36)">
+          <g class="pipe-stage" data-pipe-stage="3" transform="translate(676, 36)">
             <circle class="pipe-node-bg" r="14"/>
             <circle class="pipe-node-dot" r="5"/>
             <text class="pipe-index" y="38" text-anchor="middle">04</text>
             <text class="pipe-label" y="58" text-anchor="middle">Deploy</text>
           </g>
-          <g class="pipe-stage" transform="translate(872, 36)">
+          <g class="pipe-stage" data-pipe-stage="4" transform="translate(872, 36)">
             <circle class="pipe-node-bg" r="14"/>
             <circle class="pipe-node-dot pipe-node-amber" r="5"/>
             <text class="pipe-index" y="38" text-anchor="middle">05</text>
             <text class="pipe-label" y="58" text-anchor="middle">Monitor</text>
           </g>
+          <circle class="pipe-packet" id="pipePacket" cx="88" cy="36" r="5.5" opacity="0" aria-hidden="true"/>
         </svg>
 
         <!-- Compact mobile vertical pipeline -->
-        <ol class="pipeline-mobile">
-          <li><span class="pm-node"></span><span class="t-mono pm-idx">01</span><span class="pm-name">Code</span></li>
-          <li><span class="pm-node"></span><span class="t-mono pm-idx">02</span><span class="pm-name">Build</span></li>
-          <li><span class="pm-node"></span><span class="t-mono pm-idx">03</span><span class="pm-name">Test</span></li>
-          <li><span class="pm-node"></span><span class="t-mono pm-idx">04</span><span class="pm-name">Deploy</span></li>
-          <li><span class="pm-node pm-node-amber"></span><span class="t-mono pm-idx">05</span><span class="pm-name">Monitor</span></li>
-        </ol>
+        <div class="pipeline-mobile-wrap" id="pipelineMobileWrap">
+          <span class="pm-rail-base" aria-hidden="true"></span>
+          <span class="pm-rail-progress" id="pipeMobileProgress" aria-hidden="true"></span>
+          <span class="pm-packet" id="pipeMobilePacket" aria-hidden="true"></span>
+          <ol class="pipeline-mobile">
+            <li data-pm-stage="0"><span class="pm-node"></span><span class="t-mono pm-idx">01</span><span class="pm-name">Code</span></li>
+            <li data-pm-stage="1"><span class="pm-node"></span><span class="t-mono pm-idx">02</span><span class="pm-name">Build</span></li>
+            <li data-pm-stage="2"><span class="pm-node"></span><span class="t-mono pm-idx">03</span><span class="pm-name">Test</span></li>
+            <li data-pm-stage="3"><span class="pm-node"></span><span class="t-mono pm-idx">04</span><span class="pm-name">Deploy</span></li>
+            <li data-pm-stage="4"><span class="pm-node pm-node-amber"></span><span class="t-mono pm-idx">05</span><span class="pm-name">Monitor</span></li>
+          </ol>
+        </div>
       </div>
 
       <!-- Timeline Rows -->
-      <div class="exp-list" data-motion="stagger-group">
+      <div class="exp-list" id="expList">
+        <span class="exp-rail-base" aria-hidden="true"></span>
+        <span class="exp-rail-progress" id="expRailProgress" aria-hidden="true"></span>
         <article class="exp-row grid-12">
           <div class="exp-when">
             <span class="t-mono exp-date">Jan 2026 – Feb 2026</span>

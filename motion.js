@@ -451,6 +451,7 @@
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
       revealAll();
+      document.querySelectorAll('[data-pipe-stage], [data-pm-stage]').forEach(el => el.classList.add('is-lit'));
       if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(null);
       if (typeof app.setStaticModeLabels === 'function') app.setStaticModeLabels();
     });
@@ -462,11 +463,113 @@
       document.querySelectorAll('[data-motion="reveal-heading"]').forEach(bindHeadingReveal);
       document.querySelectorAll('[data-motion="fade-up"]').forEach(el => bindFadeUp(el));
 
-      // DevOps pipeline draw on scroll
+      // Experience timeline drawn rail + staggered rows & bullets
+      const expList = document.getElementById('expList');
+      const expRail = document.getElementById('expRailProgress');
+      if (expList && expRail && hasST) {
+        gsap.fromTo(
+          expRail,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: expList,
+              start: 'top 80%',
+              end: 'bottom 60%',
+              scrub: true,
+            },
+          }
+        );
+      }
+      if (hasST) {
+        document.querySelectorAll('.exp-row').forEach(row => {
+          const bullets = row.querySelectorAll('.exp-bullets li');
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: row, start: 'top 86%', once: true },
+          });
+          tl.from(row, { y: 18, opacity: 0, duration: 0.48, ease: tokens.ease.soft, clearProps: 'transform,opacity' });
+          if (bullets.length) {
+            tl.from(
+              bullets,
+              { y: 10, opacity: 0, duration: 0.34, stagger: 0.055, ease: tokens.ease.soft, clearProps: 'transform,opacity' },
+              '-=0.22'
+            );
+          }
+        });
+      }
+
+      // Desktop DevOps pipeline: line draws + packet travels Code -> Monitor, lighting each node
       const pipeLine = document.getElementById('pipeProgress');
       const pipeWrap = document.getElementById('pipelineWrap');
-      if (pipeLine && pipeWrap) {
-        bindDrawLine(pipeLine, pipeWrap, { scrub: true, start: 'top 85%', end: 'center 48%' });
+      const pipePacket = document.getElementById('pipePacket');
+      const pipeStages = Array.from(document.querySelectorAll('[data-pipe-stage]'));
+      if (pipeLine && pipeWrap && hasST) {
+        const len = pipeLine.getTotalLength();
+        pipeLine.style.strokeDasharray = `${len}`;
+        pipeLine.style.strokeDashoffset = `${len}`;
+        const startX = 88;
+        const endX = 872;
+        const thresholds = [0.0, 0.25, 0.5, 0.75, 0.98];
+
+        gsap.to(pipeLine, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pipeWrap,
+            start: 'top 82%',
+            end: 'center 46%',
+            scrub: true,
+            onUpdate: self => {
+              const p = self.progress;
+              if (pipePacket) {
+                gsap.set(pipePacket, {
+                  x: (endX - startX) * p,
+                  opacity: p > 0.01 && p < 0.995 ? 1 : 0,
+                });
+              }
+              pipeStages.forEach((stage, i) => {
+                stage.classList.toggle('is-lit', p >= thresholds[i]);
+              });
+            },
+          },
+        });
+      }
+
+      // Mobile vertical pipeline: rail draws + packet travels 01 -> 05, lighting each node
+      const pmWrap = document.getElementById('pipelineMobileWrap');
+      const pmRail = document.getElementById('pipeMobileProgress');
+      const pmPacket = document.getElementById('pipeMobilePacket');
+      const pmStages = Array.from(document.querySelectorAll('[data-pm-stage]'));
+      if (pmWrap && pmRail && hasST) {
+        const thresholds = [0.0, 0.25, 0.5, 0.75, 0.98];
+        gsap.fromTo(
+          pmRail,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: pmWrap,
+              start: 'top 84%',
+              end: 'bottom 46%',
+              scrub: true,
+              onUpdate: self => {
+                const p = self.progress;
+                if (pmPacket) {
+                  const travelH = Math.max(0, pmRail.offsetHeight - 12);
+                  gsap.set(pmPacket, {
+                    y: travelH * p,
+                    opacity: p > 0.01 && p < 0.995 ? 1 : 0,
+                  });
+                }
+                pmStages.forEach((stage, i) => {
+                  stage.classList.toggle('is-lit', p >= thresholds[i]);
+                });
+              },
+            },
+          }
+        );
       }
     });
 
