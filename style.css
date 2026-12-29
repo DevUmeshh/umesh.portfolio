@@ -1605,11 +1605,11 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .ach-card-lg .ach-trigger {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1200 / 580;
 }
 
 .ach-card-sm .ach-trigger {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .ach-trigger img {
