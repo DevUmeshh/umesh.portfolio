@@ -1178,6 +1178,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .diagram-step-bar {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: var(--s-2);
@@ -1186,7 +1187,20 @@ html[data-theme="dark"] .icon-moon { display: none; }
   background: var(--diagram-bg);
   color: var(--ink-muted);
   font-size: 0.78rem;
-  min-height: 40px;
+  min-height: 44px;
+  overflow: hidden;
+}
+
+.diagram-step-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .diagram-step-idx {

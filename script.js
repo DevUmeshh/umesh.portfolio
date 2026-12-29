@@ -349,12 +349,12 @@
 
   /* ============ RCAGEN DIAGRAM CONTROLS (ALWAYS ATTACHED) ============ */
   const rcSteps = [
-    { id: 'browser', label: 'Browser — Incident form & UI where users submit cloud incident details.' },
-    { id: 'cloudfront', label: 'CloudFront & Amazon S3 — CDN delivery of static frontend assets.' },
-    { id: 'apigw', label: 'API Gateway — REST endpoint receiving incident submissions.' },
-    { id: 'lambda', label: 'AWS Lambda — Serverless handler orchestrating the RCA request.' },
-    { id: 'bedrock', label: 'Amazon Bedrock — Generates the structured AI Root Cause Analysis report.' },
-    { id: 'dynamodb', label: 'DynamoDB — Stores RCA report history for later inspection.' },
+    { id: 'browser', label: 'Browser — Incident form & UI.' },
+    { id: 'cloudfront', label: 'CloudFront & Amazon S3 — CDN frontend delivery and static frontend assets.' },
+    { id: 'apigw', label: 'API Gateway — REST endpoint.' },
+    { id: 'lambda', label: 'AWS Lambda — Serverless handler.' },
+    { id: 'bedrock', label: 'Amazon Bedrock — AI report generation.' },
+    { id: 'dynamodb', label: 'DynamoDB — Report storage & history.' },
   ];
 
   const rcSvg = document.getElementById('rcagenSvg');
@@ -363,6 +363,7 @@
   const replayBtn = document.getElementById('replayRcagen');
   const rcStepIdxEl = document.getElementById('rcagenStepIdx');
   const rcStepCapEl = document.getElementById('rcagenStepCaption');
+  const rcStepProgEl = document.getElementById('rcagenStepProgress');
   const rcDefaultCaption = rcStepCapEl ? rcStepCapEl.textContent : '';
   let rcStaticStep = -1;
   let rcReplayHandler = null;
@@ -377,6 +378,7 @@
       });
       if (rcStepIdxEl) rcStepIdxEl.textContent = 'FLOW';
       if (rcStepCapEl) rcStepCapEl.textContent = rcDefaultCaption;
+      if (rcStepProgEl) rcStepProgEl.style.transform = 'scaleX(0)';
       return;
     }
     const step = rcSteps[stepIndex];
@@ -391,6 +393,7 @@
     });
     if (rcStepIdxEl) rcStepIdxEl.textContent = `STEP 0${stepIndex + 1}/0${rcSteps.length}`;
     if (rcStepCapEl) rcStepCapEl.textContent = step.label;
+    if (rcStepProgEl) rcStepProgEl.style.transform = `scaleX(${((stepIndex + 1) / rcSteps.length).toFixed(4)})`;
   }
 
   function stepRcStatic() {

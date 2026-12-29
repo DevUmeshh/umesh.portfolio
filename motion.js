@@ -490,12 +490,37 @@
       });
       if (playDesktop) {
         if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(playDesktop);
-        if (hasST && app.rcSvg) {
+        const wrap = document.getElementById('rcagenDiagramWrap');
+        if (hasST && wrap) {
+          const totalSteps = (app.rcSteps || []).length || 6;
+          let activeStep = -1;
           window.ScrollTrigger.create({
-            trigger: app.rcSvg,
-            start: 'top 82%',
-            once: true,
-            onEnter: playDesktop,
+            trigger: wrap,
+            start: 'top 92px',
+            end: '+=900',
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            onEnter: () => {
+              activeStep = 0;
+              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(0);
+            },
+            onUpdate: self => {
+              const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
+              if (idx !== activeStep) {
+                activeStep = idx;
+                if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(idx);
+              }
+            },
+            onLeave: () => {
+              activeStep = -1;
+              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
+              playDesktop();
+            },
+            onLeaveBack: () => {
+              activeStep = -1;
+              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
+            },
           });
         } else {
           playDesktop();
@@ -518,6 +543,28 @@
       if (playMobile) {
         if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(playMobile);
         if (hasST && app.rcSvgMobile) {
+          const totalSteps = (app.rcSteps || []).length || 6;
+          let activeStep = -1;
+          window.ScrollTrigger.create({
+            trigger: app.rcSvgMobile,
+            start: 'top 72%',
+            end: 'bottom 35%',
+            onUpdate: self => {
+              const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
+              if (idx !== activeStep) {
+                activeStep = idx;
+                if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(idx);
+              }
+            },
+            onLeave: () => {
+              activeStep = -1;
+              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
+            },
+            onLeaveBack: () => {
+              activeStep = -1;
+              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
+            },
+          });
           window.ScrollTrigger.create({
             trigger: app.rcSvgMobile,
             start: 'top 85%',
