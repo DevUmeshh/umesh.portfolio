@@ -7,6 +7,7 @@
 <meta name="description" content="Umesh Jadhav — Cloud Native Software Developer in Nashik, India. AWS Cloud &amp; DevOps, full-stack systems, and DSA in C++. Open to internships and full-time roles.">
 <link rel="canonical" href="https://umeshportfolio-theta.vercel.app/">
 
+<meta name="theme-color" content="#F4F5F2" id="themeColorMeta">
 <script>
 (function(){
   try {
@@ -14,15 +15,14 @@
     var t = (s === 'light' || s === 'dark') ? s
       : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('themeColorMeta');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0E1116' : '#F4F5F2');
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
   document.documentElement.classList.add('js');
 })();
 </script>
-
-<meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -843,7 +843,7 @@
       </button>
     </div>
     <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="">
+      <img id="lightboxImg" alt="">
     </div>
     <div class="lightbox-foot">
       <p class="lightbox-caption" id="lightboxCaption"></p>
