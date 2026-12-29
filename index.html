@@ -137,6 +137,251 @@
     </div>
   </section>
 
+  <!-- PROJECTS -->
+  <section class="sec" id="projects" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="sec-header">
+        <span class="sec-kicker">01 &middot; Selected Work</span>
+        <div class="sec-title-wrap">
+          <h2 class="t-h2" id="projects-heading" data-reveal-heading>Projects built end to end</h2>
+        </div>
+        <p class="sec-summary">Two systems taken from architecture to working software — a serverless AWS automation tool and a full-stack monitoring platform.</p>
+      </div>
+
+      <!-- PROJECT 1: RCAgen (Architecture-first full-width editorial layout) -->
+      <article class="proj-rcagen" id="rcagen">
+        <div class="proj-head-grid grid-12">
+          <div class="proj-head-main">
+            <p class="proj-meta-line t-mono">
+              <span>Mar 2026 – May 2026</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>Arrow Technologies and Solutions</span>
+            </p>
+            <h3 class="t-h3 proj-title">RCAgen</h3>
+            <p class="proj-subtitle">Automated Root Cause Analysis for AWS Cloud Failures</p>
+          </div>
+          <div class="proj-head-actions">
+            <span class="proj-badge t-mono">Serverless AWS</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="replayRcagen" aria-label="Replay RCAgen architecture data flow animation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Replay flow</span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="diagram-frame" id="rcagenDiagramWrap">
+          <div class="diagram-topbar">
+            <span class="t-mono diagram-caption-label">ARCHITECTURE &middot; REQUEST FLOW</span>
+            <span class="t-mono diagram-hint">Tap diagram or Replay flow</span>
+          </div>
+          <div class="diagram-scroll">
+            <svg class="rcagen-svg" id="rcagenSvg" viewBox="0 0 960 364" role="img" aria-labelledby="rcagen-svg-title rcagen-svg-desc" tabindex="0">
+              <title id="rcagen-svg-title">RCAgen Serverless AWS Architecture Diagram</title>
+              <desc id="rcagen-svg-desc">A browser loads the frontend through CloudFront and Amazon S3, and submits incident details through API Gateway to AWS Lambda, which invokes Amazon Bedrock to generate the Root Cause Analysis report and stores report history in DynamoDB. AWS CloudFormation provisions all cloud resources.</desc>
+              <defs>
+                <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Subtle drafting grid -->
+              <g class="dg-grid" aria-hidden="true">
+                <line x1="0" y1="92" x2="960" y2="92"/>
+                <line x1="0" y1="182" x2="960" y2="182"/>
+                <line x1="0" y1="272" x2="960" y2="272"/>
+                <line x1="240" y1="0" x2="240" y2="364"/>
+                <line x1="480" y1="0" x2="480" y2="364"/>
+                <line x1="720" y1="0" x2="720" y2="364"/>
+              </g>
+
+              <!-- CloudFormation Provisioning Boundary -->
+              <rect class="dg-cf-box" x="218" y="28" width="720" height="312" rx="6"/>
+              <rect class="dg-cf-label-bg" x="236" y="16" width="332" height="24" rx="2"/>
+              <text class="dg-cf-label" x="248" y="32">AWS CLOUDFORMATION &middot; PROVISIONS STACK</text>
+
+              <!-- Base connector rails (always visible subtly for fallback/clarity) -->
+              <g class="dg-connectors-base" aria-hidden="true">
+                <path d="M 160 164 L 194 164 L 194 102 L 254 102"/>
+                <path d="M 420 102 L 496 102"/>
+                <path d="M 160 198 L 194 198 L 194 238 L 254 238"/>
+                <path d="M 420 238 L 496 238"/>
+                <path d="M 664 238 L 702 238 L 702 188 L 736 188"/>
+                <path d="M 664 238 L 702 238 L 702 284 L 736 284"/>
+              </g>
+
+              <!-- Animated connector paths -->
+              <g class="dg-connectors">
+                <path id="rc-edge-cf" class="dg-edge dg-edge-static" d="M 160 164 L 194 164 L 194 102 L 254 102" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-s3" class="dg-edge dg-edge-static" d="M 420 102 L 496 102" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" d="M 160 198 L 194 198 L 194 238 L 254 238" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" d="M 420 238 L 496 238" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" d="M 664 238 L 702 238 L 702 188 L 736 188" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-ddb" class="dg-edge dg-edge-api" d="M 664 238 L 702 238 L 702 284 L 736 284" marker-end="url(#arr-accent)"/>
+              </g>
+
+              <!-- Path labels -->
+              <text class="dg-edge-label" x="200" y="92">GET UI</text>
+              <text class="dg-edge-label" x="458" y="92" text-anchor="middle">ORIGIN</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="199" y="256">POST /rca</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="458" y="228" text-anchor="middle">INVOKE</text>
+
+              <!-- Nodes -->
+              <!-- Browser -->
+              <g class="dg-node dg-node-client">
+                <rect x="24" y="138" width="136" height="86" rx="4"/>
+                <rect class="dg-node-bar-ink" x="24" y="138" width="136" height="4" rx="2"/>
+                <text class="dg-node-title" x="92" y="178" text-anchor="middle">Browser</text>
+                <text class="dg-node-sub" x="92" y="198" text-anchor="middle">Incident form &amp; UI</text>
+              </g>
+
+              <!-- CloudFront -->
+              <g class="dg-node">
+                <rect x="256" y="64" width="164" height="76" rx="4"/>
+                <rect class="dg-node-bar-muted" x="256" y="64" width="164" height="4" rx="2"/>
+                <text class="dg-node-title" x="338" y="100" text-anchor="middle">CloudFront</text>
+                <text class="dg-node-sub" x="338" y="120" text-anchor="middle">CDN frontend delivery</text>
+              </g>
+
+              <!-- S3 -->
+              <g class="dg-node">
+                <rect x="498" y="64" width="166" height="76" rx="4"/>
+                <rect class="dg-node-bar-muted" x="498" y="64" width="166" height="4" rx="2"/>
+                <text class="dg-node-title" x="581" y="100" text-anchor="middle">Amazon S3</text>
+                <text class="dg-node-sub" x="581" y="120" text-anchor="middle">Static frontend assets</text>
+              </g>
+
+              <!-- API Gateway -->
+              <g class="dg-node">
+                <rect x="256" y="200" width="164" height="76" rx="4"/>
+                <rect class="dg-node-bar-accent" x="256" y="200" width="164" height="4" rx="2"/>
+                <text class="dg-node-title" x="338" y="236" text-anchor="middle">API Gateway</text>
+                <text class="dg-node-sub" x="338" y="256" text-anchor="middle">REST endpoint</text>
+              </g>
+
+              <!-- Lambda -->
+              <g class="dg-node">
+                <rect x="498" y="200" width="166" height="76" rx="4"/>
+                <rect class="dg-node-bar-accent" x="498" y="200" width="166" height="4" rx="2"/>
+                <text class="dg-node-title" x="581" y="236" text-anchor="middle">AWS Lambda</text>
+                <text class="dg-node-sub" x="581" y="256" text-anchor="middle">Serverless handler</text>
+              </g>
+
+              <!-- Amazon Bedrock -->
+              <g class="dg-node">
+                <rect x="738" y="154" width="176" height="68" rx="4"/>
+                <rect class="dg-node-bar-highlight" x="738" y="154" width="176" height="4" rx="2"/>
+                <text class="dg-node-title" x="826" y="186" text-anchor="middle">Amazon Bedrock</text>
+                <text class="dg-node-sub" x="826" y="205" text-anchor="middle">AI report generation</text>
+              </g>
+
+              <!-- DynamoDB -->
+              <g class="dg-node">
+                <rect x="738" y="250" width="176" height="68" rx="4"/>
+                <rect class="dg-node-bar-accent" x="738" y="250" width="176" height="4" rx="2"/>
+                <text class="dg-node-title" x="826" y="282" text-anchor="middle">DynamoDB</text>
+                <text class="dg-node-sub" x="826" y="301" text-anchor="middle">Report storage &amp; history</text>
+              </g>
+
+              <!-- Request pulse dots (animated via GSAP) -->
+              <circle class="dg-pulse" id="rcPulseStatic" r="5" cx="160" cy="164" opacity="0" aria-hidden="true"/>
+              <circle class="dg-pulse" id="rcPulseApi" r="5.5" cx="160" cy="198" opacity="0" aria-hidden="true"/>
+              <circle class="dg-pulse" id="rcPulseDdb" r="5" cx="664" cy="238" opacity="0" aria-hidden="true"/>
+            </svg>
+          </div>
+          <figcaption class="diagram-legend t-mono">
+            <span><i class="leg-line leg-muted" aria-hidden="true"></i>Static frontend path</span>
+            <span><i class="leg-line leg-accent" aria-hidden="true"></i>API &amp; data path</span>
+            <span><i class="leg-dot" aria-hidden="true"></i>Request packet</span>
+            <span><i class="leg-dash" aria-hidden="true"></i>Provisioned by CloudFormation</span>
+          </figcaption>
+        </figure>
+
+        <div class="proj-spec grid-12">
+          <div class="proj-spec-col">
+            <h4 class="spec-label t-mono">Problem</h4>
+            <p>Writing structured Root Cause Analysis reports after AWS cloud incidents takes repetitive manual effort across root cause, impact, resolution steps, prevention, and lessons learned.</p>
+          </div>
+          <div class="proj-spec-col">
+            <h4 class="spec-label t-mono">What I built</h4>
+            <p>A fully serverless web application where users submit incident details and receive structured, AI-generated RCA reports via Amazon Bedrock, with fast CloudFront/S3 delivery, REST API orchestration through API Gateway and Lambda, and history stored in DynamoDB — provisioned with CloudFormation.</p>
+          </div>
+          <div class="proj-spec-col proj-spec-stack">
+            <h4 class="spec-label t-mono">Stack</h4>
+            <ul class="mono-tags">
+              <li>CloudFront</li>
+              <li>S3</li>
+              <li>API Gateway</li>
+              <li>Lambda</li>
+              <li>Bedrock</li>
+              <li>DynamoDB</li>
+              <li>CloudFormation</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: JalRakshya (Asymmetric 7/5 screenshot + narrative layout) -->
+      <article class="proj-jal grid-12" id="jalrakshya">
+        <div class="proj-jal-media">
+          <figure class="shot-frame">
+            <div class="shot-bar t-mono">
+              <span>jal-rakshya.vercel.app</span>
+              <span class="shot-status"><i class="shot-dot" aria-hidden="true"></i>Live</span>
+            </div>
+            <img src="assets/projects/jalrakshya.webp" alt="Screenshot of the JalRakshya groundwater monitoring web application showing Nashik district station counts and location search" width="1280" height="800" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+        <div class="proj-jal-info">
+          <p class="proj-meta-line t-mono">
+            <span>Mar 2026 – Present</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>Hackathon project</span>
+          </p>
+          <h3 class="t-h3 proj-title">JalRakshya</h3>
+          <p class="proj-subtitle">Intelligent Groundwater Monitoring &amp; Decision Support System</p>
+
+          <div class="proj-block">
+            <h4 class="spec-label t-mono">Problem</h4>
+            <p>Groundwater status and station-level risk trends across Nashik district are difficult to inspect quickly for citizens and local decision-makers.</p>
+          </div>
+
+          <div class="proj-block">
+            <h4 class="spec-label t-mono">What I built</h4>
+            <p>A full-stack monitoring platform with interactive Google Maps and Chart.js dashboards, water health scoring, smart alerts, future groundwater level prediction, and REST APIs for reporting.</p>
+          </div>
+
+          <div class="proj-block">
+            <h4 class="spec-label t-mono">Stack</h4>
+            <ul class="mono-tags">
+              <li>React.js</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>MongoDB</li>
+              <li>Tailwind CSS</li>
+              <li>Chart.js</li>
+              <li>Google Maps API</li>
+            </ul>
+          </div>
+
+          <div class="proj-actions">
+            <a href="https://jal-rakshya.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <span>Live demo</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a href="https://github.com/DevUmeshh/jal-rakshya" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub repo</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="sec" id="about">
     <div class="wrap">
@@ -269,101 +514,6 @@
           </div>
           <figcaption><span class="ach-when">3rd Year, 2026</span>TE Topper — CGPA 9.86, AY 2025–26</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="sec sec-projects" id="work">
-    <div class="wrap">
-      <p class="eyebrow reveal"><span class="eyebrow-index">05</span>Selected projects</p>
-      <p class="sec-lede reveal">Two things I've built end to end — a full-stack monitoring platform and a serverless automation tool on AWS.</p>
-
-      <div class="project-list">
-        <article class="project reveal spot" style="--p-a:var(--accent);--p-b:var(--accent-2);">
-          <div class="project-visual">
-            <div class="project-window">
-              <span class="wdot"></span><span class="wdot"></span><span class="wdot"></span>
-              <span class="wlabel">jalrakshya · live</span>
-            </div>
-            <div class="project-monogram">JR</div>
-          </div>
-          <div class="project-content">
-            <div class="project-head">
-              <div>
-                <h3>JalRakshya</h3>
-                <p class="project-sub">Intelligent Groundwater Monitoring &amp; Decision Support System</p>
-              </div>
-              <div class="project-meta">
-                <span class="project-when">Mar 2026 – Present</span>
-                <span class="project-tag">Hackathon project</span>
-              </div>
-            </div>
-            <ul class="project-points">
-              <li>Developed a full-stack groundwater monitoring system using React.js, Node.js, Express.js, and MongoDB.</li>
-              <li>Built interactive dashboards with Google Maps, Chart.js, and real-time groundwater analytics.</li>
-              <li>Implemented water health scoring, smart alerts, and future groundwater level prediction.</li>
-              <li>Designed a responsive UI with Tailwind CSS and integrated REST APIs for data visualization and reporting.</li>
-            </ul>
-            <div class="project-foot">
-              <div class="tool-chips">
-                <span class="tool-chip"><i class="devicon-react-original colored"></i>React.js</span>
-                <span class="tool-chip"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
-                <span class="tool-chip"><i class="devicon-express-original"></i>Express.js</span>
-                <span class="tool-chip"><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
-                <span class="tool-chip"><i class="devicon-tailwindcss-plain colored"></i>Tailwind CSS</span>
-                <span class="tool-chip">Chart.js</span>
-                <span class="tool-chip">Google Maps API</span>
-              </div>
-              <a href="https://jal-rakshya.vercel.app/" target="_blank" rel="noopener" class="btn btn-line btn-small magnetic">
-                <span>View live</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal spot" style="--p-a:var(--accent-2);--p-b:var(--accent);">
-          <div class="project-visual">
-            <div class="project-window">
-              <span class="wdot"></span><span class="wdot"></span><span class="wdot"></span>
-              <span class="wlabel">rcagen · serverless</span>
-            </div>
-            <div class="project-monogram">RC</div>
-          </div>
-          <div class="project-content">
-            <div class="project-head">
-              <div>
-                <h3>RCAgen</h3>
-                <p class="project-sub">Automated Root Cause Analysis for AWS Cloud Failures</p>
-              </div>
-              <div class="project-meta">
-                <span class="project-when">Mar 2026 – May 2026</span>
-                <span class="project-tag">Arrow Technologies and Solutions</span>
-              </div>
-            </div>
-            <p class="project-desc">A cloud-native serverless web application that automates Root Cause Analysis generation for AWS cloud failures using generative AI and AWS services. Users submit incident details through a web interface, and the system automatically generates structured RCA reports covering root cause, impact analysis, resolution steps, prevention recommendations, and lessons learned — built on AWS CloudFront, Amazon S3, API Gateway, AWS Lambda, Amazon Bedrock, DynamoDB, and CloudFormation, following a fully serverless architecture.</p>
-            <ul class="project-points">
-              <li>Automated, AI-generated RCA reports</li>
-              <li>Serverless, cloud-native architecture</li>
-              <li>Secure report storage and history management</li>
-              <li>AI integration using Amazon Bedrock</li>
-              <li>Fast frontend delivery using CloudFront</li>
-              <li>REST API integration with API Gateway and Lambda</li>
-            </ul>
-            <div class="project-foot">
-              <div class="tool-chips">
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>CloudFront</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>S3</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>API Gateway</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>Lambda</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>Bedrock</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>DynamoDB</span>
-                <span class="tool-chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i>CloudFormation</span>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
