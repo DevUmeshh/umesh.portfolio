@@ -2284,11 +2284,43 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 }
 
+/* ============ HERO CHOREOGRAPHY MASK UTILITIES ============ */
+.hero-name-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.mask-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.portrait-rule {
+  transform-origin: left center;
+}
+
 /* ============ INITIAL MOTION PREP (NO FLASH, AUTO-FALLBACK) ============ */
 @media (prefers-reduced-motion: no-preference) {
   html.js.motion-prep [data-motion-hero] {
     opacity: 0;
     transform: translateY(var(--m-dist-sm));
+  }
+  html.js.motion-prep .portrait-block[data-motion-hero] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0% 0% 0%);
   }
 }
 

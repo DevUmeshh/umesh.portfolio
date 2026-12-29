@@ -159,19 +159,254 @@
       });
     }
 
-    // Hero entrance helper
+    // Split hero name lines into masked chars while preserving accessible name
+    function splitHeroNameChars(el) {
+      if (!el || el.dataset.splitDone === '1') return [];
+      const original = el.innerHTML;
+      const lines = original.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+      const plainText = lines.join(' ');
+      if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', plainText);
+
+      el.innerHTML = '';
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = plainText;
+      el.appendChild(sr);
+
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      const chars = [];
+
+      lines.forEach(lineText => {
+        const lineWrap = document.createElement('span');
+        lineWrap.className = 'hero-name-line';
+        for (const ch of lineText) {
+          const span = document.createElement('span');
+          span.className = 'hero-char';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          lineWrap.appendChild(span);
+          chars.push(span);
+        }
+        visual.appendChild(lineWrap);
+      });
+
+      el.appendChild(visual);
+      el.dataset.splitDone = '1';
+      el._restoreHeroName = () => {
+        el.innerHTML = original;
+        delete el.dataset.splitDone;
+      };
+      return chars;
+    }
+
+    // Wrap element text into visual lines (restores original HTML after animation completes)
+    function splitLinesForReveal(el) {
+      if (!el || el.dataset.linesSplit === '1') return { lines: [], restore: () => {} };
+      const original = el.innerHTML;
+      const text = (el.textContent || '').trim();
+      if (!text) return { lines: [], restore: () => {} };
+
+      const words = text.split(/\s+/);
+      el.textContent = '';
+      const wordSpans = words.map((word, idx) => {
+        const s = document.createElement('span');
+        s.textContent = idx < words.length - 1 ? word + ' ' : word;
+        s.style.display = 'inline';
+        el.appendChild(s);
+        return s;
+      });
+
+      const lineGroups = [];
+      let currentTop = null;
+      let bucket = [];
+      wordSpans.forEach(s => {
+        const top = Math.round(s.getBoundingClientRect().top);
+        if (currentTop === null || Math.abs(top - currentTop) <= 4) {
+          bucket.push(s.textContent);
+          currentTop = top;
+        } else {
+          lineGroups.push(bucket.join('').trim());
+          bucket = [s.textContent];
+          currentTop = top;
+        }
+      });
+      if (bucket.length) lineGroups.push(bucket.join('').trim());
+
+      el.innerHTML = '';
+      const inners = lineGroups.map(lineStr => {
+        const outer = document.createElement('span');
+        outer.className = 'mask-line';
+        const inner = document.createElement('span');
+        inner.className = 'mask-line-inner';
+        inner.textContent = lineStr;
+        outer.appendChild(inner);
+        el.appendChild(outer);
+        return inner;
+      });
+
+      el.dataset.linesSplit = '1';
+      const restore = () => {
+        if (el.dataset.linesSplit === '1') {
+          el.innerHTML = original;
+          delete el.dataset.linesSplit;
+        }
+      };
+      return { lines: inners, restore };
+    }
+
+    // Hero entrance choreography (finishes within 1.4s total)
     function playHeroIntro() {
+      const heroName = document.querySelector('.hero-name');
+      const heroRole = document.querySelector('.hero-role');
+      const heroLead = document.querySelector('.hero-lead');
+      const portraitBlock = document.querySelector('.portrait-block');
+      const portraitRule = document.querySelector('.portrait-rule');
+
+      const chars = splitHeroNameChars(heroName);
+      const roleSplit = splitLinesForReveal(heroRole);
+      const leadSplit = splitLinesForReveal(heroLead);
+
       clearMotionPrep();
-      const heroTl = gsap.timeline({ defaults: { ease: tokens.ease.out } });
+
+      const heroTl = gsap.timeline({
+        defaults: { ease: tokens.ease.out },
+        onComplete: () => {
+          roleSplit.restore();
+          leadSplit.restore();
+          if (heroName && typeof heroName._restoreHeroName === 'function') {
+            heroName._restoreHeroName();
+          }
+          if (portraitBlock) gsap.set(portraitBlock, { clearProps: 'clipPath,transform,opacity' });
+          if (portraitRule) gsap.set(portraitRule, { clearProps: 'transform' });
+        },
+      });
+
+      heroTl.from('.hero-meta', { y: 10, opacity: 0, duration: 0.32, clearProps: 'transform,opacity' }, 0);
+
+      if (chars.length) {
+        heroTl.from(
+          chars,
+          {
+            yPercent: 112,
+            opacity: 0,
+            duration: 0.42,
+            stagger: 0.028,
+            clearProps: 'transform,opacity',
+          },
+          0.06
+        );
+      } else {
+        heroTl.from('.hero-name', { y: tokens.dist.md, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, 0.06);
+      }
+
+      if (portraitBlock) {
+        heroTl.fromTo(
+          portraitBlock,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.65, ease: tokens.ease.out },
+          0.12
+        );
+      }
+
+      if (portraitRule) {
+        heroTl.fromTo(
+          portraitRule,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.5, ease: tokens.ease.out },
+          0.36
+        );
+      }
+
+      if (roleSplit.lines.length) {
+        heroTl.from(
+          roleSplit.lines,
+          { yPercent: 110, opacity: 0, duration: 0.38, stagger: 0.05 },
+          0.38
+        );
+      }
+
+      if (leadSplit.lines.length) {
+        heroTl.from(
+          leadSplit.lines,
+          { yPercent: 108, opacity: 0, duration: 0.38, stagger: 0.06 },
+          0.48
+        );
+      }
+
       heroTl
-        .from('.hero-meta', { y: 12, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' })
-        .from('.hero-name', { y: tokens.dist.md, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, '-=0.25')
-        .from('.hero-role', { y: 16, opacity: 0, duration: 0.42, clearProps: 'transform,opacity' }, '-=0.35')
-        .from('.hero-lead', { y: tokens.dist.sm, opacity: 0, duration: 0.42, clearProps: 'transform,opacity' }, '-=0.32')
-        .from('.hero-cta .btn', { y: 12, opacity: 0, duration: tokens.dur.base, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.28')
-        .from('.hero-facts', { opacity: 0, duration: 0.35, clearProps: 'opacity' }, '-=0.22')
-        .from('.portrait-block', { y: 20, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0.12);
+        .from('.hero-cta .btn', { y: 12, opacity: 0, duration: 0.36, stagger: 0.06, clearProps: 'transform,opacity' }, 0.68)
+        .from('.hero-facts', { y: 8, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0.84);
+
       return heroTl;
+    }
+
+    // Desktop-only subtle portrait pointer parallax + magnetic CTA buttons
+    function bindHeroPointerEffects() {
+      const hero = document.querySelector('.hero');
+      const portraitImg = document.querySelector('.portrait-img');
+      const portraitLabel = document.querySelector('.portrait-label');
+      const ctaBtns = Array.from(document.querySelectorAll('.hero-cta .btn'));
+      const cleanups = [];
+
+      if (hero && portraitImg) {
+        const imgX = gsap.quickTo(portraitImg, 'x', { duration: 0.45, ease: 'power3.out' });
+        const imgY = gsap.quickTo(portraitImg, 'y', { duration: 0.45, ease: 'power3.out' });
+        const lblX = portraitLabel ? gsap.quickTo(portraitLabel, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
+        const lblY = portraitLabel ? gsap.quickTo(portraitLabel, 'y', { duration: 0.5, ease: 'power3.out' }) : null;
+
+        const onMove = e => {
+          const rect = hero.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          imgX(nx * 16);
+          imgY(ny * 10);
+          if (lblX && lblY) {
+            lblX(nx * -6);
+            lblY(ny * -4);
+          }
+        };
+        const onLeave = () => {
+          imgX(0);
+          imgY(0);
+          if (lblX && lblY) {
+            lblX(0);
+            lblY(0);
+          }
+        };
+        hero.addEventListener('pointermove', onMove, { passive: true });
+        hero.addEventListener('pointerleave', onLeave, { passive: true });
+        cleanups.push(() => {
+          hero.removeEventListener('pointermove', onMove);
+          hero.removeEventListener('pointerleave', onLeave);
+          gsap.set(portraitImg, { clearProps: 'transform' });
+          if (portraitLabel) gsap.set(portraitLabel, { clearProps: 'transform' });
+        });
+      }
+
+      ctaBtns.forEach(btn => {
+        const bx = gsap.quickTo(btn, 'x', { duration: 0.28, ease: 'power3.out' });
+        const by = gsap.quickTo(btn, 'y', { duration: 0.28, ease: 'power3.out' });
+        const onMove = e => {
+          const rect = btn.getBoundingClientRect();
+          const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          bx(Math.max(-6, Math.min(6, nx * 6)));
+          by(Math.max(-4, Math.min(4, ny * 4)));
+        };
+        const onLeave = () => {
+          bx(0);
+          by(0);
+        };
+        btn.addEventListener('pointermove', onMove, { passive: true });
+        btn.addEventListener('pointerleave', onLeave, { passive: true });
+        cleanups.push(() => {
+          btn.removeEventListener('pointermove', onMove);
+          btn.removeEventListener('pointerleave', onLeave);
+          gsap.set(btn, { clearProps: 'transform' });
+        });
+      });
+
+      return () => cleanups.forEach(fn => fn());
     }
 
     // RCAgen diagram playback helper (works for both desktop & mobile SVGs)
@@ -233,6 +468,10 @@
       if (pipeLine && pipeWrap) {
         bindDrawLine(pipeLine, pipeWrap, { scrub: true, start: 'top 85%', end: 'center 48%' });
       }
+    });
+
+    mm.add('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+      return bindHeroPointerEffects();
     });
 
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
