@@ -176,10 +176,10 @@
           <div class="diagram-topbar">
             <span class="t-mono diagram-caption-label">ARCHITECTURE &middot; REQUEST FLOW</span>
             <span class="t-mono diagram-hint diagram-hint-desktop">Tap diagram or Replay flow</span>
-            <span class="t-mono diagram-hint diagram-hint-mobile">Swipe to pan &middot; Tap to replay</span>
+            <span class="t-mono diagram-hint diagram-hint-mobile">Tap diagram or Replay flow</span>
           </div>
           <div class="diagram-scroll">
-            <svg class="rcagen-svg" id="rcagenSvg" viewBox="0 0 960 364" role="img" aria-labelledby="rcagen-svg-title rcagen-svg-desc" tabindex="0">
+            <svg class="rcagen-svg rcagen-svg-desktop" id="rcagenSvg" viewBox="0 0 960 364" role="img" aria-labelledby="rcagen-svg-title rcagen-svg-desc" tabindex="0">
               <title id="rcagen-svg-title">RCAgen Serverless AWS Architecture Diagram</title>
               <desc id="rcagen-svg-desc">A browser loads the frontend through CloudFront and Amazon S3, and submits incident details through API Gateway to AWS Lambda, which invokes Amazon Bedrock to generate the Root Cause Analysis report and stores report history in DynamoDB. AWS CloudFormation provisions all cloud resources.</desc>
               <defs>
@@ -293,6 +293,124 @@
               <circle class="dg-pulse" id="rcPulseStatic" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseApi" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseDdb" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
+            </svg>
+
+            <!-- Vertical mobile architecture diagram -->
+            <svg class="rcagen-svg rcagen-svg-mobile" id="rcagenSvgMobile" viewBox="0 0 360 628" role="img" aria-labelledby="rcagen-m-title rcagen-m-desc" tabindex="0">
+              <title id="rcagen-m-title">RCAgen Serverless AWS Architecture Diagram (Vertical)</title>
+              <desc id="rcagen-m-desc">A browser loads the frontend through CloudFront and Amazon S3, and submits incident details through API Gateway to AWS Lambda, which invokes Amazon Bedrock to generate the Root Cause Analysis report and stores report history in DynamoDB. AWS CloudFormation provisions all cloud resources.</desc>
+              <defs>
+                <marker id="arr-accent-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-muted-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Subtle drafting grid -->
+              <g class="dg-grid" aria-hidden="true">
+                <line x1="0" y1="120" x2="360" y2="120"/>
+                <line x1="0" y1="240" x2="360" y2="240"/>
+                <line x1="0" y1="360" x2="360" y2="360"/>
+                <line x1="0" y1="480" x2="360" y2="480"/>
+                <line x1="180" y1="0" x2="180" y2="628"/>
+              </g>
+
+              <!-- CloudFormation Provisioning Boundary -->
+              <rect class="dg-cf-box" x="10" y="122" width="340" height="486" rx="6"/>
+              <rect class="dg-cf-label-bg" x="116" y="110" width="128" height="22" rx="2"/>
+              <text class="dg-cf-label" x="180" y="125" text-anchor="middle">CLOUDFORMATION</text>
+
+              <!-- Base connector rails (zero crossings with nodes or labels) -->
+              <g class="dg-connectors-base" aria-hidden="true">
+                <path d="M 88 74 L 88 154"/>
+                <path d="M 152 186 L 184 186"/>
+                <path d="M 274 74 L 274 96 L 334 96 L 334 252 L 180 252 L 180 278"/>
+                <path d="M 180 340 L 180 384"/>
+                <path d="M 180 446 L 180 472 L 96 472 L 96 500"/>
+                <path d="M 180 446 L 180 472 L 264 472 L 264 500"/>
+              </g>
+
+              <!-- Animated connector paths -->
+              <g class="dg-connectors">
+                <path id="rc-m-edge-cf" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 88 74 L 88 154" marker-end="url(#arr-muted-m)"/>
+                <path id="rc-m-edge-s3" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 152 186 L 184 186" marker-end="url(#arr-muted-m)"/>
+                <path id="rc-m-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="apigw" d="M 274 74 L 274 96 L 334 96 L 334 252 L 180 252 L 180 278" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="lambda" d="M 180 340 L 180 384" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="bedrock" d="M 180 446 L 180 472 L 96 472 L 96 500" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-ddb" class="dg-edge dg-edge-api" data-step-edge="dynamodb" d="M 180 446 L 180 472 L 264 472 L 264 500" marker-end="url(#arr-accent-m)"/>
+              </g>
+
+              <!-- Path labels -->
+              <text class="dg-edge-label" x="78" y="99" text-anchor="end">GET UI</text>
+              <text class="dg-edge-label" x="169" y="177" text-anchor="middle">CDN</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="284" y="88">POST /rca</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="190" y="366">INVOKE</text>
+
+              <!-- Browser -->
+              <g class="dg-node dg-node-client" data-step-node="browser">
+                <rect x="64" y="14" width="232" height="60" rx="4"/>
+                <rect class="dg-node-bar-ink" x="64" y="14" width="232" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="42" text-anchor="middle">Browser</text>
+                <text class="dg-node-sub" x="180" y="60" text-anchor="middle">Incident form &amp; UI</text>
+              </g>
+
+              <!-- CloudFront -->
+              <g class="dg-node" data-step-node="cloudfront">
+                <rect x="24" y="156" width="128" height="62" rx="4"/>
+                <rect class="dg-node-bar-muted" x="24" y="156" width="128" height="4" rx="2"/>
+                <text class="dg-node-title" x="88" y="185" text-anchor="middle">CloudFront</text>
+                <text class="dg-node-sub" x="88" y="203" text-anchor="middle">CDN delivery</text>
+              </g>
+
+              <!-- Amazon S3 -->
+              <g class="dg-node" data-step-node="cloudfront">
+                <rect x="186" y="156" width="128" height="62" rx="4"/>
+                <rect class="dg-node-bar-muted" x="186" y="156" width="128" height="4" rx="2"/>
+                <text class="dg-node-title" x="250" y="185" text-anchor="middle">Amazon S3</text>
+                <text class="dg-node-sub" x="250" y="203" text-anchor="middle">Static assets</text>
+              </g>
+
+              <!-- API Gateway -->
+              <g class="dg-node" data-step-node="apigw">
+                <rect x="64" y="280" width="232" height="60" rx="4"/>
+                <rect class="dg-node-bar-accent" x="64" y="280" width="232" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="308" text-anchor="middle">API Gateway</text>
+                <text class="dg-node-sub" x="180" y="326" text-anchor="middle">REST endpoint</text>
+              </g>
+
+              <!-- AWS Lambda -->
+              <g class="dg-node" data-step-node="lambda">
+                <rect x="64" y="386" width="232" height="60" rx="4"/>
+                <rect class="dg-node-bar-accent" x="64" y="386" width="232" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="414" text-anchor="middle">AWS Lambda</text>
+                <text class="dg-node-sub" x="180" y="432" text-anchor="middle">Serverless handler</text>
+              </g>
+
+              <!-- Amazon Bedrock -->
+              <g class="dg-node" data-step-node="bedrock">
+                <rect x="24" y="502" width="144" height="72" rx="4"/>
+                <rect class="dg-node-bar-highlight" x="24" y="502" width="144" height="4" rx="2"/>
+                <text class="dg-node-title" x="96" y="534" text-anchor="middle">Bedrock</text>
+                <text class="dg-node-sub" x="96" y="554" text-anchor="middle">AI RCA report</text>
+              </g>
+
+              <!-- DynamoDB -->
+              <g class="dg-node" data-step-node="dynamodb">
+                <rect x="192" y="502" width="144" height="72" rx="4"/>
+                <rect class="dg-node-bar-accent" x="192" y="502" width="144" height="4" rx="2"/>
+                <text class="dg-node-title" x="264" y="534" text-anchor="middle">DynamoDB</text>
+                <text class="dg-node-sub" x="264" y="554" text-anchor="middle">Report history</text>
+              </g>
+
+              <!-- Bottom CloudFormation caption inside box -->
+              <text class="dg-edge-label" x="180" y="596" text-anchor="middle">PROVISIONS STACK</text>
+
+              <!-- Request pulse dots (animated via GSAP) -->
+              <circle class="dg-pulse" id="rcPulseStaticM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
+              <circle class="dg-pulse" id="rcPulseApiM" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
+              <circle class="dg-pulse" id="rcPulseDdbM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
             </svg>
           </div>
           <div class="diagram-step-bar t-mono" id="rcagenStepBar" aria-live="polite">
@@ -828,7 +946,7 @@
 <footer class="site-footer">
   <div class="wrap footer-row">
     <span><strong>Umesh Jadhav</strong> — Cloud Native Software Developer</span>
-    <span class="t-mono">Nashik, India &middot; &copy; 2026</span>
+    <span class="t-mono">Nashik, India &middot; &copy; <span id="footerYear">2026</span></span>
   </div>
 </footer>
 

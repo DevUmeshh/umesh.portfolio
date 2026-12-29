@@ -343,6 +343,10 @@
     });
   }
 
+  /* ============ FOOTER YEAR ============ */
+  const footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
+
   /* ============ RCAGEN DIAGRAM CONTROLS (ALWAYS ATTACHED) ============ */
   const rcSteps = [
     { id: 'browser', label: 'Browser — Incident form & UI where users submit cloud incident details.' },
@@ -354,6 +358,8 @@
   ];
 
   const rcSvg = document.getElementById('rcagenSvg');
+  const rcSvgMobile = document.getElementById('rcagenSvgMobile');
+  const rcSvgs = [rcSvg, rcSvgMobile].filter(Boolean);
   const replayBtn = document.getElementById('replayRcagen');
   const rcStepIdxEl = document.getElementById('rcagenStepIdx');
   const rcStepCapEl = document.getElementById('rcagenStepCaption');
@@ -362,21 +368,27 @@
   let rcReplayHandler = null;
 
   function applyRcStaticStep(stepIndex) {
-    if (!rcSvg) return;
-    const nodes = rcSvg.querySelectorAll('[data-step-node]');
-    const edges = rcSvg.querySelectorAll('[data-step-edge]');
+    if (!rcSvgs.length) return;
     if (stepIndex < 0 || stepIndex >= rcSteps.length) {
-      rcSvg.classList.remove('has-step-focus');
-      nodes.forEach(n => n.classList.remove('is-step-active'));
-      edges.forEach(e => e.classList.remove('is-step-active'));
+      rcSvgs.forEach(svg => {
+        svg.classList.remove('has-step-focus');
+        svg.querySelectorAll('[data-step-node]').forEach(n => n.classList.remove('is-step-active'));
+        svg.querySelectorAll('[data-step-edge]').forEach(e => e.classList.remove('is-step-active'));
+      });
       if (rcStepIdxEl) rcStepIdxEl.textContent = 'FLOW';
       if (rcStepCapEl) rcStepCapEl.textContent = rcDefaultCaption;
       return;
     }
     const step = rcSteps[stepIndex];
-    rcSvg.classList.add('has-step-focus');
-    nodes.forEach(n => n.classList.toggle('is-step-active', n.getAttribute('data-step-node') === step.id));
-    edges.forEach(e => e.classList.toggle('is-step-active', e.getAttribute('data-step-edge') === step.id));
+    rcSvgs.forEach(svg => {
+      svg.classList.add('has-step-focus');
+      svg.querySelectorAll('[data-step-node]').forEach(n =>
+        n.classList.toggle('is-step-active', n.getAttribute('data-step-node') === step.id)
+      );
+      svg.querySelectorAll('[data-step-edge]').forEach(e =>
+        e.classList.toggle('is-step-active', e.getAttribute('data-step-edge') === step.id)
+      );
+    });
     if (rcStepIdxEl) rcStepIdxEl.textContent = `STEP 0${stepIndex + 1}/0${rcSteps.length}`;
     if (rcStepCapEl) rcStepCapEl.textContent = step.label;
   }
@@ -394,14 +406,16 @@
     }
   }
 
-  if (rcSvg) {
+  if (rcSvgs.length) {
     if (replayBtn) replayBtn.addEventListener('click', triggerRcDiagram);
-    rcSvg.addEventListener('click', triggerRcDiagram);
-    rcSvg.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerRcDiagram();
-      }
+    rcSvgs.forEach(svg => {
+      svg.addEventListener('click', triggerRcDiagram);
+      svg.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerRcDiagram();
+        }
+      });
     });
   }
 
@@ -417,7 +431,7 @@
         if (span) span.textContent = 'Step through flow';
         replayBtn.setAttribute('aria-label', 'Step through flow — RCAgen architecture diagram');
       }
-      document.querySelectorAll('.diagram-hint-desktop').forEach(el => {
+      document.querySelectorAll('.diagram-hint-desktop, .diagram-hint-mobile').forEach(el => {
         el.textContent = 'Click diagram or step through';
       });
       return;

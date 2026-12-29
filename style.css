@@ -809,6 +809,17 @@ html[data-theme="dark"] .icon-moon { display: none; }
     grid-column: 6 / -1;
     align-items: center;
   }
+  .hero-facts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .hero-socials {
+    gap: var(--s-2);
+  }
+  .hero-socials a {
+    padding-inline: 0;
+  }
   .portrait-block {
     min-height: 0;
     aspect-ratio: 4 / 5;
@@ -820,54 +831,72 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 }
 
-/* Mobile 4-column: copy + buttons strictly above the fold at 390x844 */
+/* Mobile 4-column: copy + buttons + portrait peek above the fold at 390x844 */
 @media (max-width: 767px) {
   .hero {
-    padding-block: var(--s-3) var(--s-5);
+    padding-block: var(--s-2) var(--s-4);
     background-size: 64px 64px;
+  }
+  .hero-grid {
+    row-gap: var(--s-3);
   }
   .hero-copy,
   .hero-visual {
     grid-column: 1 / -1;
   }
   .hero-meta {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
     margin-bottom: var(--s-2);
     font-size: 0.72rem;
+    line-height: 1.4;
   }
   .hero-sep {
     display: none;
   }
   .hero-meta > span:last-child {
-    flex-basis: 100%;
-    padding-left: 16px;
+    grid-column: 2;
   }
   .hero-name {
-    font-size: clamp(2.625rem, 11vw, 3.5rem);
+    font-size: clamp(2.5rem, 11vw, 3.35rem);
     margin-bottom: var(--s-1);
   }
   .hero-role {
-    font-size: 1.1875rem;
+    font-size: 1.15rem;
     margin-bottom: var(--s-1);
   }
   .hero-lead {
-    font-size: 0.96875rem;
-    margin-bottom: var(--s-3);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--s-2);
   }
   .hero-cta {
     gap: var(--s-1);
-    margin-bottom: var(--s-3);
+    margin-bottom: var(--s-2);
   }
   .hero-cta .btn {
     flex: 1 1 auto;
+    min-height: 46px;
+    padding-inline: 16px;
   }
   .hero-facts {
     padding-top: var(--s-2);
-    gap: 4px;
+    gap: 0;
+  }
+  .hero-fact-link {
+    min-height: 36px;
+  }
+  .hero-socials a {
+    min-height: 38px;
+    padding-inline: 0;
   }
   .portrait-block {
     min-height: 0;
     aspect-ratio: auto;
-    height: 300px;
+    height: 292px;
   }
   .portrait-img {
     width: auto;
@@ -989,9 +1018,36 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 .rcagen-svg {
   width: 100%;
-  min-width: 680px;
   height: auto;
   cursor: pointer;
+}
+
+.rcagen-svg-desktop {
+  min-width: 680px;
+}
+
+.rcagen-svg-mobile {
+  display: none;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  .diagram-scroll {
+    overflow-x: visible;
+    padding: var(--s-1);
+  }
+  .rcagen-svg-desktop {
+    display: none;
+  }
+  .rcagen-svg-mobile {
+    display: block;
+  }
+  .diagram-step-bar {
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px var(--s-2);
+  }
 }
 
 .rcagen-svg:focus-visible {
