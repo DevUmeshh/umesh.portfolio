@@ -1,204 +1,399 @@
-// ---- THEME TOGGLE ----
-const root = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
+(() => {
+  'use strict';
 
-function getStoredTheme() {
-  try { return localStorage.getItem('theme'); } catch (e) { return null; }
-}
-function storeTheme(value) {
-  try { localStorage.setItem('theme', value); } catch (e) { /* ignore */ }
-}
+  const root = document.documentElement;
 
-const stored = getStoredTheme();
-if (stored === 'light' || stored === 'dark') {
-  root.setAttribute('data-theme', stored);
-} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-  root.setAttribute('data-theme', 'light');
-}
+  /* ============ THEME TOGGLE ============ */
+  const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+  function updateThemeLabels(theme) {
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    themeButtons.forEach(btn => {
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
+  }
+  updateThemeLabels(root.getAttribute('data-theme') || 'light');
 
-themeToggle.addEventListener('click', () => {
-  const current = root.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  storeTheme(next);
-});
-
-// ---- MOBILE NAV ----
-const navtoggle = document.getElementById('navtoggle');
-const navlinks = document.getElementById('navlinks');
-if (navtoggle) {
-  navtoggle.addEventListener('click', () => {
-    const open = navlinks.classList.toggle('open');
-    navtoggle.classList.toggle('open', open);
-    navtoggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (_) { /* ignore */ }
+      updateThemeLabels(next);
+    });
   });
-  navlinks.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => {
-      navlinks.classList.remove('open');
-      navtoggle.classList.remove('open');
-      navtoggle.setAttribute('aria-expanded', 'false');
-    })
-  );
-}
 
-// ---- SCROLL REVEAL ----
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        io.unobserve(en.target);
+  /* ============ MOBILE NAVIGATION ============ */
+  const navToggle = document.getElementById('navToggle');
+  const navDrawer = document.getElementById('navDrawer');
+  const siteNav = document.getElementById('siteNav');
+
+  function setMenuOpen(open, restoreFocus) {
+    if (!navToggle || !navDrawer) return;
+    navDrawer.classList.toggle('open', open);
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && restoreFocus) navToggle.focus();
+  }
+
+  if (navToggle && navDrawer) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navDrawer.classList.contains('open');
+      setMenuOpen(!isOpen, false);
+    });
+
+    navDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false, false));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navDrawer.classList.contains('open')) {
+        setMenuOpen(false, true);
       }
     });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add('in'));
-}
 
-// ---- TIMELINE DRAW ----
-const timelineEl = document.querySelector('.timeline');
-if (timelineEl && 'IntersectionObserver' in window) {
-  const tio = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        tio.unobserve(en.target);
+    document.addEventListener('click', e => {
+      if (
+        navDrawer.classList.contains('open') &&
+        siteNav &&
+        !siteNav.contains(e.target)
+      ) {
+        setMenuOpen(false, false);
       }
     });
-  }, { threshold: 0.2 });
-  tio.observe(timelineEl);
-} else if (timelineEl) {
-  timelineEl.classList.add('in');
-}
 
-// ---- HERO LETTER SPLIT ----
-function splitHeroName() {
-  const el = document.querySelector('[data-split]');
-  if (!el) return;
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  let n;
-  while ((n = walker.nextNode())) textNodes.push(n);
-  let i = 0;
-  textNodes.forEach(node => {
-    const frag = document.createDocumentFragment();
-    node.textContent.split('').forEach(ch => {
-      const span = document.createElement('span');
-      span.className = 'letter';
-      span.style.setProperty('--i', i++);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      frag.appendChild(span);
-    });
-    node.parentNode.replaceChild(frag, node);
-  });
-}
-splitHeroName();
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && navDrawer.classList.contains('open')) {
+        setMenuOpen(false, false);
+      }
+    }, { passive: true });
+  }
 
-// Trigger hero entrance after first paint
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    document.body.classList.add('ready');
-  });
-});
+  /* ============ SCROLL STATE + PROGRESS BAR ============ */
+  const scrollProgress = document.getElementById('scrollProgress');
+  let ticking = false;
+  const navAnchors = Array.from(document.querySelectorAll('[data-nav]'));
+  const observedSections = navAnchors
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
 
-// ---- NAV SCROLL STATE + PROGRESS BAR ----
-const siteNav = document.getElementById('siteNav');
-const scrollProgress = document.getElementById('scrollProgress');
-let ticking = false;
-function onScroll() {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const docEl = document.documentElement;
-    const scrolled = docEl.scrollTop || document.body.scrollTop;
-    const height = docEl.scrollHeight - docEl.clientHeight;
-    const pct = height > 0 ? (scrolled / height) * 100 : 0;
-    if (scrollProgress) scrollProgress.style.width = pct + '%';
-    if (siteNav) siteNav.classList.toggle('scrolled', scrolled > 8);
+  function updateScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (siteNav) siteNav.classList.toggle('scrolled', y > 8);
+    if (y < 140) navAnchors.forEach(a => a.classList.remove('active'));
     ticking = false;
-  });
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// ---- ACTIVE NAV LINK ----
-const navAnchors = Array.from(document.querySelectorAll('[data-nav]'));
-const sections = navAnchors
-  .map(a => document.querySelector(a.getAttribute('href')))
-  .filter(Boolean);
-if ('IntersectionObserver' in window && sections.length) {
-  const navIo = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      const id = '#' + en.target.id;
-      const link = navAnchors.find(a => a.getAttribute('href') === id);
-      if (!link) return;
-      if (en.isIntersecting) {
-        navAnchors.forEach(a => a.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-  sections.forEach(s => navIo.observe(s));
-}
-
-// ---- CURSOR GLOW (desktop only) ----
-const cursorGlow = document.getElementById('cursorGlow');
-const finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
-const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (cursorGlow && finePointer && !reducedMotion) {
-  window.addEventListener('pointermove', e => {
-    cursorGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    cursorGlow.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
   }, { passive: true });
-  window.addEventListener('pointerleave', () => cursorGlow.classList.remove('active'));
-}
+  updateScroll();
 
-// ---- SPOTLIGHT (cards that track pointer position) ----
-function bindSpot(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    });
-  });
-}
-bindSpot('.tech-card.spot, .achieve-item.spot, .project.spot');
+  /* ============ ACTIVE NAV LINK ============ */
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      if ((window.scrollY || 0) < 140) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        return;
+      }
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = '#' + entry.target.id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    observedSections.forEach(sec => navObserver.observe(sec));
+  }
 
-// ---- TILT (achievement cards) ----
-function bindTilt(selector, intensity) {
-  if (!finePointer || reducedMotion) return;
-  document.querySelectorAll(selector).forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (px - 0.5) * intensity;
-      const ry = (0.5 - py) * intensity;
-      el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-      el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-    });
-    el.addEventListener('pointerleave', () => {
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
-    });
-  });
-}
-bindTilt('.achieve-item', 8);
+  /* ============ ACHIEVEMENTS LIGHTBOX ============ */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const triggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
 
-// ---- MAGNETIC BUTTONS ----
-function bindMagnetic(selector, strength) {
-  if (!finePointer || reducedMotion) return;
-  document.querySelectorAll(selector).forEach(btn => {
-    btn.addEventListener('pointermove', e => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) / r.width;
-      const y = (e.clientY - r.top - r.height / 2) / r.height;
-      btn.style.transform = `translate(${(x * strength).toFixed(1)}px, ${(y * strength).toFixed(1)}px)`;
+  if (lightbox && lightboxImg && triggers.length) {
+    const items = triggers.map(btn => {
+      const img = btn.querySelector('img');
+      const cap = btn.closest('figure')?.querySelector('.ach-title')?.textContent?.trim() || '';
+      const when = btn.closest('figure')?.querySelector('.ach-when')?.textContent?.trim() || '';
+      return {
+        src: img ? img.currentSrc || img.getAttribute('src') : '',
+        alt: img ? img.getAttribute('alt') : '',
+        caption: when ? `${when} — ${cap}` : cap,
+      };
     });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-  });
-}
-bindMagnetic('.magnetic', 12);
+
+    let activeIndex = 0;
+    let lastTrigger = null;
+
+    function renderSlide(idx) {
+      activeIndex = (idx + items.length) % items.length;
+      const item = items[activeIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      if (lightboxCaption) lightboxCaption.textContent = item.caption;
+      if (lightboxCounter) lightboxCounter.textContent = `${activeIndex + 1} / ${items.length}`;
+    }
+
+    function openLightbox(idx, triggerEl) {
+      lastTrigger = triggerEl || null;
+      renderSlide(idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx, btn));
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
+      el.addEventListener('click', closeLightbox);
+    });
+    if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderSlide(activeIndex - 1));
+    if (lightboxNext) lightboxNext.addEventListener('click', () => renderSlide(activeIndex + 1));
+
+    document.addEventListener('keydown', e => {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') renderSlide(activeIndex - 1);
+      else if (e.key === 'ArrowRight') renderSlide(activeIndex + 1);
+    });
+  }
+
+  /* ============ COPY EMAIL BUTTON ============ */
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyLabel = document.getElementById('copyEmailLabel');
+  const copyStatus = document.getElementById('copyStatus');
+  let copyTimer = null;
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-copy-email') || '';
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (_) { /* fallback below */ }
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) { ok = false; }
+      }
+      if (copyLabel) copyLabel.textContent = ok ? 'Copied' : 'Copy failed';
+      if (copyStatus) copyStatus.textContent = ok ? 'Email address copied to clipboard.' : 'Could not copy email address.';
+      copyBtn.classList.toggle('copied', ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy email';
+        if (copyStatus) copyStatus.textContent = '';
+        copyBtn.classList.remove('copied');
+      }, 2200);
+    });
+  }
+
+  /* ============ MOTION (GSAP 3.12.5 + ScrollTrigger) ============ */
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+
+  function setupMotion() {
+    if (prefersReduced || typeof window.gsap === 'undefined') return;
+    const gsap = window.gsap;
+    const hasST = typeof window.ScrollTrigger !== 'undefined';
+    if (hasST) gsap.registerPlugin(window.ScrollTrigger);
+
+    // 1. Hero entrance sequence (strictly under 1.2s total, transform + opacity only)
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.hero-meta', { y: 12, opacity: 0, duration: 0.4 })
+      .from('.hero-name', { y: 24, opacity: 0, duration: 0.55 }, '-=0.25')
+      .from('.hero-role', { y: 16, opacity: 0, duration: 0.42 }, '-=0.35')
+      .from('.hero-lead', { y: 14, opacity: 0, duration: 0.42 }, '-=0.32')
+      .from('.hero-cta .btn', { y: 12, opacity: 0, duration: 0.38, stagger: 0.07 }, '-=0.28')
+      .from('.hero-facts', { opacity: 0, duration: 0.35 }, '-=0.22')
+      .from('.portrait-block', { y: 20, opacity: 0, duration: 0.6 }, 0.12);
+
+    // 2. Section heading masked reveals (transform + opacity only)
+    if (hasST) {
+      document.querySelectorAll('[data-reveal-heading]').forEach(heading => {
+        gsap.from(heading, {
+          yPercent: 45,
+          opacity: 0,
+          duration: 0.62,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      // Desktop-only gentle entrance for subtle structural blocks
+      if (!isMobile()) {
+        document.querySelectorAll('.exp-row, .stack-group, .profile-link').forEach(el => {
+          gsap.from(el, {
+            y: 18,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+            },
+          });
+        });
+      }
+    }
+
+    // 3. RCAgen SVG diagram: draw connectors, then travel request packets once; replay on tap
+    const rcEdges = Array.from(document.querySelectorAll('#rcagenSvg .dg-edge'));
+    const pulseStatic = document.getElementById('rcPulseStatic');
+    const pulseApi = document.getElementById('rcPulseApi');
+    const pulseDdb = document.getElementById('rcPulseDdb');
+    const rcSvg = document.getElementById('rcagenSvg');
+    const replayBtn = document.getElementById('replayRcagen');
+
+    const edgeMap = {};
+    rcEdges.forEach(p => {
+      const len = p.getTotalLength();
+      edgeMap[p.id] = { el: p, len };
+      p.style.strokeDasharray = `${len}`;
+      p.style.strokeDashoffset = '0';
+    });
+
+    function travelAlong(dot, pathIds, duration, tl, position) {
+      if (!dot) return;
+      const segments = pathIds.map(id => edgeMap[id]).filter(Boolean);
+      if (!segments.length) return;
+      const total = segments.reduce((acc, s) => acc + s.len, 0);
+      const startPt = segments[0].el.getPointAtLength(0);
+      gsap.set(dot, { x: startPt.x, y: startPt.y });
+
+      const proxy = { d: 0 };
+      tl.set(dot, { opacity: 1 }, position);
+      tl.to(proxy, {
+        d: total,
+        duration,
+        ease: 'power1.inOut',
+        onUpdate: () => {
+          let rem = proxy.d;
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            if (rem <= seg.len || i === segments.length - 1) {
+              const pt = seg.el.getPointAtLength(Math.min(seg.len, Math.max(0, rem)));
+              gsap.set(dot, { x: pt.x, y: pt.y });
+              break;
+            }
+            rem -= seg.len;
+          }
+        },
+      }, position);
+      tl.to(dot, { opacity: 0, duration: 0.25 }, position + duration - 0.1);
+    }
+
+    let rcTimeline = null;
+    function playRcagen() {
+      if (rcTimeline) rcTimeline.kill();
+      rcEdges.forEach(p => {
+        const len = edgeMap[p.id].len;
+        gsap.set(p, { strokeDashoffset: len });
+      });
+      [pulseStatic, pulseApi, pulseDdb].forEach(d => {
+        if (d) gsap.set(d, { opacity: 0 });
+      });
+
+      const tl = gsap.timeline();
+      rcTimeline = tl;
+
+      // Draw static frontend path
+      if (edgeMap['rc-edge-cf']) tl.to(edgeMap['rc-edge-cf'].el, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, 0);
+      if (edgeMap['rc-edge-s3']) tl.to(edgeMap['rc-edge-s3'].el, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, 0.32);
+
+      // Draw API / AI / DB path
+      if (edgeMap['rc-edge-apigw']) tl.to(edgeMap['rc-edge-apigw'].el, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, 0.12);
+      if (edgeMap['rc-edge-lambda']) tl.to(edgeMap['rc-edge-lambda'].el, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, 0.48);
+      if (edgeMap['rc-edge-bedrock']) tl.to(edgeMap['rc-edge-bedrock'].el, { strokeDashoffset: 0, duration: 0.32, ease: 'power2.out' }, 0.72);
+      if (edgeMap['rc-edge-ddb']) tl.to(edgeMap['rc-edge-ddb'].el, { strokeDashoffset: 0, duration: 0.32, ease: 'power2.out' }, 0.78);
+
+      // Travel request dots once along both paths
+      travelAlong(pulseStatic, ['rc-edge-cf', 'rc-edge-s3'], 1.1, tl, 0.75);
+      travelAlong(pulseApi, ['rc-edge-apigw', 'rc-edge-lambda', 'rc-edge-bedrock'], 1.45, tl, 0.95);
+      travelAlong(pulseDdb, ['rc-edge-ddb'], 0.65, tl, 1.85);
+    }
+
+    if (rcSvg && rcEdges.length) {
+      if (hasST) {
+        window.ScrollTrigger.create({
+          trigger: rcSvg,
+          start: 'top 82%',
+          once: true,
+          onEnter: playRcagen,
+        });
+      } else {
+        playRcagen();
+      }
+      if (replayBtn) replayBtn.addEventListener('click', playRcagen);
+      rcSvg.addEventListener('click', playRcagen);
+      rcSvg.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playRcagen();
+        }
+      });
+    }
+
+    // 4. DevOps pipeline SVG line draws with scroll
+    const pipeLine = document.getElementById('pipeProgress');
+    const pipeWrap = document.getElementById('pipelineWrap');
+    if (pipeLine && pipeWrap && hasST) {
+      const len = pipeLine.getTotalLength();
+      pipeLine.style.strokeDasharray = `${len}`;
+      pipeLine.style.strokeDashoffset = `${len}`;
+      gsap.to(pipeLine, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pipeWrap,
+          start: 'top 85%',
+          end: 'center 48%',
+          scrub: true,
+        },
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupMotion);
+  } else {
+    setupMotion();
+  }
+})();
