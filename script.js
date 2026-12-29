@@ -104,4 +104,70 @@
     }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
     observedSections.forEach(sec => navObserver.observe(sec));
   }
+
+  /* ============ ACHIEVEMENTS LIGHTBOX ============ */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const triggers = Array.from(document.querySelectorAll('[data-lightbox-index]'));
+
+  if (lightbox && lightboxImg && triggers.length) {
+    const items = triggers.map(btn => {
+      const img = btn.querySelector('img');
+      const cap = btn.closest('figure')?.querySelector('.ach-title')?.textContent?.trim() || '';
+      const when = btn.closest('figure')?.querySelector('.ach-when')?.textContent?.trim() || '';
+      return {
+        src: img ? img.currentSrc || img.getAttribute('src') : '',
+        alt: img ? img.getAttribute('alt') : '',
+        caption: when ? `${when} — ${cap}` : cap,
+      };
+    });
+
+    let activeIndex = 0;
+    let lastTrigger = null;
+
+    function renderSlide(idx) {
+      activeIndex = (idx + items.length) % items.length;
+      const item = items[activeIndex];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      if (lightboxCaption) lightboxCaption.textContent = item.caption;
+      if (lightboxCounter) lightboxCounter.textContent = `${activeIndex + 1} / ${items.length}`;
+    }
+
+    function openLightbox(idx, triggerEl) {
+      lastTrigger = triggerEl || null;
+      renderSlide(idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx, btn));
+    });
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
+      el.addEventListener('click', closeLightbox);
+    });
+    if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderSlide(activeIndex - 1));
+    if (lightboxNext) lightboxNext.addEventListener('click', () => renderSlide(activeIndex + 1));
+
+    document.addEventListener('keydown', e => {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') renderSlide(activeIndex - 1);
+      else if (e.key === 'ArrowRight') renderSlide(activeIndex + 1);
+    });
+  }
 })();
