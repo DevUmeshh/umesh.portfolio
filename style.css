@@ -2146,4 +2146,11 @@ html[data-theme="dark"] .icon-moon { display: none; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .dg-pulse {
+    opacity: 0 !important;
+  }
+  .dg-edge,
+  .pipe-progress {
+    stroke-dashoffset: 0 !important;
+  }
 }
