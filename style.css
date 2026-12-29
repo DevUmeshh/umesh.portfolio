@@ -1225,6 +1225,246 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 }
 
+/* ============ EXPERIENCE & PIPELINE ============ */
+.pipeline-wrap {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--diagram-bg);
+  padding: var(--s-3);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.pipeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-2);
+}
+
+.pipeline-head span:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pipeline-svg {
+  width: 100%;
+  height: auto;
+}
+
+.pipe-rail {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.pipe-progress {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pipe-node-bg {
+  fill: var(--diagram-bg);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.pipe-node-dot {
+  fill: var(--accent);
+}
+
+.pipe-node-amber {
+  fill: var(--highlight);
+}
+
+.pipe-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-muted);
+}
+
+.pipe-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.pipeline-mobile {
+  display: none;
+  position: relative;
+  padding-left: var(--s-4);
+}
+
+.pipeline-mobile::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--accent);
+}
+
+.pipeline-mobile li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: 10px;
+}
+
+.pm-node {
+  position: absolute;
+  left: calc(-1 * var(--s-4));
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--diagram-bg);
+  border: 2px solid var(--accent);
+}
+
+.pm-node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pm-node-amber::after {
+  background: var(--highlight);
+}
+
+.pm-idx {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.pm-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-row {
+  padding-block: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+  row-gap: var(--s-2);
+}
+
+.exp-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-when {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.exp-date {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.exp-loc {
+  color: var(--ink-muted);
+}
+
+.exp-body {
+  grid-column: 5 / -1;
+}
+
+.exp-role {
+  margin-bottom: 4px;
+}
+
+.exp-org {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: var(--s-2);
+}
+
+.exp-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--s-2);
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: var(--s-3);
+  color: var(--ink-muted);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  max-width: 66ch;
+}
+
+.exp-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 10px;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.exp-note {
+  margin-block: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-left: 3px solid var(--highlight);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  max-width: 64ch;
+}
+
+.exp-tools {
+  color: var(--ink-muted);
+  padding-top: var(--s-1);
+}
+
+@media (max-width: 1023px) {
+  .exp-when {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .exp-body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .pipeline-wrap {
+    padding: var(--s-2);
+  }
+  .pipeline-svg {
+    display: none;
+  }
+  .pipeline-mobile {
+    display: block;
+  }
+}
+
 /* ============ LEGACY COMPATIBILITY (replaced across next commits) ============ */
 .eyebrow {
   display: inline-flex;

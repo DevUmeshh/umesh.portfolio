@@ -382,6 +382,110 @@
     </div>
   </section>
 
+  <!-- EXPERIENCE -->
+  <section class="sec" id="experience" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <div class="sec-header">
+        <span class="sec-kicker">02 &middot; Experience</span>
+        <div class="sec-title-wrap">
+          <h2 class="t-h2" id="experience-heading" data-reveal-heading>Shipping cloud &amp; CI/CD workflows</h2>
+        </div>
+        <p class="sec-summary">Hands-on internships managing AWS infrastructure, Linux automation, and repeatable release pipelines.</p>
+      </div>
+
+      <!-- DevOps Lifecycle Pipeline (SVG line draws on scroll) -->
+      <div class="pipeline-wrap" id="pipelineWrap" aria-label="DevOps lifecycle pipeline: code, build, test, deploy, monitor">
+        <div class="pipeline-head t-mono">
+          <span>DEVOPS LIFECYCLE</span>
+          <span>code &rarr; build &rarr; test &rarr; deploy &rarr; monitor</span>
+        </div>
+        <svg class="pipeline-svg" viewBox="0 0 960 116" role="img" aria-labelledby="pipe-title">
+          <title id="pipe-title">DevOps lifecycle from code to build, test, deploy, and monitor</title>
+          <line class="pipe-rail" x1="88" y1="36" x2="872" y2="36"/>
+          <line class="pipe-progress" id="pipeProgress" x1="88" y1="36" x2="872" y2="36"/>
+          <g class="pipe-stage" transform="translate(88, 36)">
+            <circle class="pipe-node-bg" r="14"/>
+            <circle class="pipe-node-dot" r="5"/>
+            <text class="pipe-index" y="38" text-anchor="middle">01</text>
+            <text class="pipe-label" y="58" text-anchor="middle">Code</text>
+          </g>
+          <g class="pipe-stage" transform="translate(284, 36)">
+            <circle class="pipe-node-bg" r="14"/>
+            <circle class="pipe-node-dot" r="5"/>
+            <text class="pipe-index" y="38" text-anchor="middle">02</text>
+            <text class="pipe-label" y="58" text-anchor="middle">Build</text>
+          </g>
+          <g class="pipe-stage" transform="translate(480, 36)">
+            <circle class="pipe-node-bg" r="14"/>
+            <circle class="pipe-node-dot" r="5"/>
+            <text class="pipe-index" y="38" text-anchor="middle">03</text>
+            <text class="pipe-label" y="58" text-anchor="middle">Test</text>
+          </g>
+          <g class="pipe-stage" transform="translate(676, 36)">
+            <circle class="pipe-node-bg" r="14"/>
+            <circle class="pipe-node-dot" r="5"/>
+            <text class="pipe-index" y="38" text-anchor="middle">04</text>
+            <text class="pipe-label" y="58" text-anchor="middle">Deploy</text>
+          </g>
+          <g class="pipe-stage" transform="translate(872, 36)">
+            <circle class="pipe-node-bg" r="14"/>
+            <circle class="pipe-node-dot pipe-node-amber" r="5"/>
+            <text class="pipe-index" y="38" text-anchor="middle">05</text>
+            <text class="pipe-label" y="58" text-anchor="middle">Monitor</text>
+          </g>
+        </svg>
+
+        <!-- Compact mobile vertical pipeline -->
+        <ol class="pipeline-mobile">
+          <li><span class="pm-node"></span><span class="t-mono pm-idx">01</span><span class="pm-name">Code</span></li>
+          <li><span class="pm-node"></span><span class="t-mono pm-idx">02</span><span class="pm-name">Build</span></li>
+          <li><span class="pm-node"></span><span class="t-mono pm-idx">03</span><span class="pm-name">Test</span></li>
+          <li><span class="pm-node"></span><span class="t-mono pm-idx">04</span><span class="pm-name">Deploy</span></li>
+          <li><span class="pm-node pm-node-amber"></span><span class="t-mono pm-idx">05</span><span class="pm-name">Monitor</span></li>
+        </ol>
+      </div>
+
+      <!-- Timeline Rows -->
+      <div class="exp-list">
+        <article class="exp-row grid-12">
+          <div class="exp-when">
+            <span class="t-mono exp-date">Jan 2026 – Feb 2026</span>
+            <span class="t-mono exp-loc">Nashik, India</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="t-h3 exp-role">DevOps (AWS) Intern</h3>
+            <p class="exp-org">Arrow Technologies and Solutions</p>
+            <ul class="exp-bullets">
+              <li>Executed end-to-end deployment workflows on AWS, reducing manual intervention in release cycles by applying CI/CD best practices.</li>
+              <li>Managed Linux-based systems and automated routine tasks via shell scripts, cutting repetitive ops time.</li>
+              <li>Collaborated cross-functionally on system management tasks in a live DevOps environment.</li>
+            </ul>
+            <p class="exp-tools t-mono">AWS EC2/S3 &middot; Git &middot; Linux &middot; Bash scripting</p>
+          </div>
+        </article>
+
+        <article class="exp-row grid-12">
+          <div class="exp-when">
+            <span class="t-mono exp-date">Aug 2025 – Oct 2025</span>
+            <span class="t-mono exp-loc">Nashik, India</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="t-h3 exp-role">AWS DevOps Engineer</h3>
+            <p class="exp-org">Sumago Infotech Pvt. Ltd.</p>
+            <ul class="exp-bullets">
+              <li>Designed and maintained CI/CD pipelines using Git/GitHub, streamlining deployment workflows across multiple projects.</li>
+              <li>Provisioned and configured AWS cloud infrastructure (EC2, S3, IAM), supporting team deployment operations.</li>
+              <li>Automated environment setup and system monitoring using Linux shell scripts, improving setup speed.</li>
+              <li>Gained hands-on exposure to the full DevOps lifecycle: code &rarr; build &rarr; test &rarr; deploy &rarr; monitor.</li>
+            </ul>
+            <p class="exp-note">Replacing repeated manual EC2 and S3 setup with CI/CD pipelines and automated environment scripts turned each release into a repeatable workflow.</p>
+            <p class="exp-tools t-mono">AWS (EC2, S3, IAM) &middot; Git &middot; GitHub &middot; Linux &middot; Bash &middot; CI/CD pipelines</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="sec" id="about">
     <div class="wrap">
@@ -443,45 +547,6 @@
             <div class="tech-card spot"><span class="tech-icon"><i class="devicon-cplusplus-plain colored"></i></span><span class="tech-name">C++</span></div>
             <div class="tech-card spot"><span class="tech-icon"><i class="devicon-python-plain colored"></i></span><span class="tech-name">Python</span></div>
             <div class="tech-card spot"><span class="tech-icon"><i class="devicon-mysql-plain colored"></i></span><span class="tech-name">SQL</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="sec" id="experience">
-    <div class="wrap">
-      <p class="eyebrow reveal"><span class="eyebrow-index">03</span>Experience</p>
-
-      <div class="timeline reveal">
-        <div class="tl-row">
-          <div class="tl-when">Jan 2026 – Feb 2026</div>
-          <div class="tl-body">
-            <h3>DevOps (AWS) Intern</h3>
-            <p class="tl-org">Arrow Technologies and Solutions, Nashik</p>
-            <ul>
-              <li>Executed end-to-end deployment workflows on AWS, reducing manual intervention in release cycles by applying CI/CD best practices.</li>
-              <li>Managed Linux-based systems and automated routine tasks via shell scripts, cutting repetitive ops time.</li>
-              <li>Collaborated cross-functionally on system management tasks in a live DevOps environment.</li>
-            </ul>
-            <p class="tl-tools">AWS EC2/S3 · Git · Linux · Bash scripting</p>
-          </div>
-        </div>
-
-        <div class="tl-row">
-          <div class="tl-when">Aug 2025 – Oct 2025</div>
-          <div class="tl-body">
-            <h3>AWS DevOps Engineer</h3>
-            <p class="tl-org">Sumago Infotech Pvt. Ltd., Nashik</p>
-            <ul>
-              <li>Designed and maintained CI/CD pipelines using Git/GitHub, streamlining deployment workflows across multiple projects.</li>
-              <li>Provisioned and configured AWS cloud infrastructure (EC2, S3, IAM), supporting team deployment operations.</li>
-              <li>Automated environment setup and system monitoring using Linux shell scripts, improving setup speed.</li>
-              <li>Gained hands-on exposure to the full DevOps lifecycle: code, build, test, deploy, monitor.</li>
-            </ul>
-            <p class="tl-highlight">Releases here used to mean repeating the same EC2/S3 setup by hand for every project. Building out the CI/CD pipeline and automating the environment scripts turned that into a repeatable process instead of a manual one each time.</p>
-            <p class="tl-tools">AWS (EC2, S3, IAM) · GitHub · CI/CD · Bash</p>
           </div>
         </div>
       </div>
