@@ -1,28 +1,43 @@
 # Umesh Jadhav — Portfolio
 
-Static portfolio for **Umesh Jadhav — Cloud Native Software Developer** (Nashik, India). Built with plain HTML, CSS, and JavaScript with zero build step.
+Static portfolio for **Umesh Jadhav — Cloud Native Software Developer** (Nashik, India). Built with plain HTML, CSS, and JavaScript with zero build step and zero third-party runtime dependencies.
 
 Live site: [umeshportfolio-theta.vercel.app](https://umeshportfolio-theta.vercel.app/)
 
 ## Design & Architecture
 
 - **Grid & spacing**: 12 columns desktop, 8 tablet, 4 mobile, on an 8px spacing scale.
-- **Typography**: Schibsted Grotesk (headings and body) and IBM Plex Mono (dates and tech labels), with fluid `clamp()` sizing.
-- **Themes**: Light (`#F4F5F2`, `#101314`, `#2747E8`, `#F2A900`) and dark (`#0E1116`, `#ECEEF0`, `#7C93FF`), initialized in `<head>` to avoid theme flash. Defaults to light when no preference is stored or set by the system.
+- **Typography**: Self-hosted Schibsted Grotesk (`400–800` variable latin `.woff2`) and IBM Plex Mono (`400`, `500` latin `.woff2`) with `font-display: swap` and preload hints for the two main files.
+- **Themes**: Light (`#F4F5F2`, `#101314`, `#2747E8`, `#F2A900`) and dark (`#0E1116`, `#ECEEF0`, `#7C93FF`), initialized in `<head>` to prevent flash, synced to `<meta name="theme-color">`, follows OS theme changes while no preference is saved, and uses a circular View Transition when toggling (with instant fallback).
 - **Interactive SVG diagrams**:
-  - **RCAgen**: Browser → CloudFront → S3 (frontend) and Browser → API Gateway → Lambda → Amazon Bedrock / DynamoDB, with AWS CloudFormation shown as the provisioning boundary. Includes a replay button and tap-to-replay support.
-  - **DevOps lifecycle pipeline**: `code → build → test → deploy → monitor` line that draws with scroll.
-- **Motion**: GSAP 3.12.5 + ScrollTrigger from cdnjs animating `transform`, `opacity`, and SVG stroke only, with full `prefers-reduced-motion` and no-JS visibility fallbacks.
+  - **RCAgen**: Separate horizontal (desktop) and vertical (mobile) SVG architecture diagrams showing Browser → CloudFront → S3 (frontend) and Browser → API Gateway → Lambda → Amazon Bedrock / DynamoDB inside the AWS CloudFormation provisioning boundary. Includes a desktop pinned scroll story, mobile unpinned scroll steps, Replay flow button, tap/keyboard handlers, and static step-through fallback under reduced motion or when GSAP is unavailable.
+  - **DevOps lifecycle pipeline**: `code → build → test → deploy → monitor` rail with travelling packet and stage highlights on both desktop SVG and mobile vertical pipeline, paired with an Experience timeline rail.
+- **Motion system (`motion.js`)**: Shared CSS/JS tokens, `gsap.matchMedia()` for desktop, mobile, and reduced motion, hero letter/line mask choreography finishing within 1.4s, pointer parallax and magnetic CTAs on desktop, clip-path reveals, stack icon stroke draws, FLIP-style lightbox open/close, CGPA count-up, fine-pointer card spotlights, and automatic visibility fallback if JS or GSAP fails to load.
+- **Accessibility**: Focus-trapped lightbox using `inert` on background landmarks with touch swipe and Escape support, mobile drawer scroll lock and focus management, clear active navigation state (including `#profiles`), WCAG-friendly button labels, and full `prefers-reduced-motion` parity.
+- **SEO & security**: Self-hosted GSAP 3.12.5 + ScrollTrigger, `Person` JSON-LD, `robots.txt`, `sitemap.xml`, branded `404.html`, and `vercel.json` security and caching headers (no long immutable cache on unhashed files).
 
 ## Structure
 
 ```text
 umesh-portfolio/
 ├── index.html
+├── 404.html
 ├── style.css
 ├── script.js
+├── motion.js
+├── robots.txt
+├── sitemap.xml
+├── vercel.json
+├── .gitattributes
 ├── README.md
 └── assets/
+    ├── fonts/
+    │   ├── schibsted-grotesk-latin.woff2
+    │   ├── ibm-plex-mono-400-latin.woff2
+    │   └── ibm-plex-mono-500-latin.woff2
+    ├── vendor/
+    │   ├── gsap.min.js
+    │   └── ScrollTrigger.min.js
     ├── umesh-cutout.webp
     ├── og-image.png
     ├── favicon.png
@@ -36,22 +51,11 @@ umesh-portfolio/
         └── ach-3.webp
 ```
 
-## Sections
-
-1. **Hero** — name, role (`Cloud Native Software Developer`), location, availability, projects and résumé actions, cutout portrait.
-2. **Projects** — RCAgen (animated SVG architecture diagram) and JalRakshya (live screenshot, demo link, and public GitHub repo).
-3. **Experience** — Arrow Technologies and Solutions and Sumago Infotech Pvt. Ltd., plus scroll-drawn DevOps pipeline.
-4. **Stack** — Cloud & DevOps, Full-Stack, and Core CS rows with inline SVG icons.
-5. **Achievements** — editorial gallery with accessible keyboard lightbox (arrow keys and Escape).
-6. **About & Education** — SPPU B.E. AI & Data Science (2024–2027), Gold Medalist, certifications, languages.
-7. **Coding Profiles** — LeetCode and HackerRank links.
-8. **Contact** — email with copy button, GitHub, LinkedIn, Instagram.
-
 ## Run locally
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+npx serve .
+# or: python3 -m http.server 8000
 ```
 
 ## Deploy

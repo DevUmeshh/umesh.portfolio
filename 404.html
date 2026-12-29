@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | Umesh Jadhav</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F5F2" id="themeColorMeta">
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('theme');
+    var t = (s === 'light' || s === 'dark') ? s
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('themeColorMeta');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0E1116' : '#F4F5F2');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="wrap navbar">
+    <a href="/" class="brand" aria-label="Umesh Jadhav — Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Umesh Jadhav</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" style="min-height: calc(100vh - 140px); display: flex; align-items: center;">
+  <section class="wrap" style="padding-block: 80px;">
+    <p class="sec-kicker" style="margin-bottom: 16px;">404 &middot; Not Found</p>
+    <h1 class="t-display" style="margin-bottom: 16px;">Page not found</h1>
+    <p class="hero-lead" style="margin-bottom: 32px;">The page you requested doesn't exist or has been moved.</p>
+    <a href="/" class="btn btn-primary">
+      <span>Back to portfolio</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span><strong>Umesh Jadhav</strong> — Cloud Native Software Developer</span>
+    <span class="t-mono">Nashik, India</span>
+  </div>
+</footer>
+</body>
+</html>
