@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Vercel & Tooling
+.vercel/
+node_modules/
+npm-debug.log*
+*.log
+
+# Local QA / temp files
+screenshots/
+lighthouse*.json
+lighthouse*.html
