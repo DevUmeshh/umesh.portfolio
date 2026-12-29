@@ -34,10 +34,18 @@
   --r-sm: 4px;
   --r-md: 6px;
 
-  /* Motion */
+  /* Motion tokens (shared with motion.js) */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 160ms;
   --t-med: 240ms;
+  --m-dur-fast: 180ms;
+  --m-dur-base: 380ms;
+  --m-dur-slow: 620ms;
+  --m-dist-sm: 14px;
+  --m-dist-md: 24px;
+  --m-stagger: 60ms;
+  --m-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Light theme (default when no system preference is set) */
@@ -2273,6 +2281,14 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .footer-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ============ INITIAL MOTION PREP (NO FLASH, AUTO-FALLBACK) ============ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js.motion-prep [data-motion-hero] {
+    opacity: 0;
+    transform: translateY(var(--m-dist-sm));
   }
 }
 

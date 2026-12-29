@@ -21,6 +21,13 @@
     document.documentElement.setAttribute('data-theme', 'light');
   }
   document.documentElement.classList.add('js');
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!rm) {
+    document.documentElement.classList.add('motion-prep');
+    window.__motionFallbackTimer = setTimeout(function(){
+      document.documentElement.classList.remove('motion-prep');
+    }, 1800);
+  }
 })();
 </script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -93,20 +100,20 @@
     <div class="wrap">
       <div class="grid-12 hero-grid">
         <div class="hero-copy">
-          <p class="hero-meta t-mono">
+          <p class="hero-meta t-mono" data-motion-hero>
             <span class="hero-dot" aria-hidden="true"></span>
             <span>Nashik, India</span>
             <span class="hero-sep" aria-hidden="true">/</span>
             <span>Open to internships &amp; full-time</span>
           </p>
 
-          <h1 class="t-display hero-name">Umesh<br>Jadhav</h1>
+          <h1 class="t-display hero-name" data-motion-hero>Umesh<br>Jadhav</h1>
 
-          <p class="hero-role">Cloud Native Software Developer</p>
+          <p class="hero-role" data-motion-hero>Cloud Native Software Developer</p>
 
-          <p class="hero-lead">Final-year B.E. student in AI &amp; Data Science building AWS serverless systems and full-stack web apps with C++ DSA fundamentals.</p>
+          <p class="hero-lead" data-motion-hero>Final-year B.E. student in AI &amp; Data Science building AWS serverless systems and full-stack web apps with C++ DSA fundamentals.</p>
 
-          <div class="hero-cta">
+          <div class="hero-cta" data-motion-hero>
             <a href="#projects" class="btn btn-primary">
               <span>View projects</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -117,7 +124,7 @@
             </a>
           </div>
 
-          <div class="hero-facts">
+          <div class="hero-facts" data-motion-hero>
             <a href="#rcagen" class="hero-fact-link">
               <span class="t-mono hero-fact-label">Featured</span>
               <span class="hero-fact-val">RCAgen — AWS Serverless + Bedrock<svg class="hero-fact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -130,7 +137,7 @@
         </div>
 
         <div class="hero-visual">
-          <div class="portrait-block">
+          <div class="portrait-block" data-motion-hero>
             <span class="portrait-rule" aria-hidden="true"></span>
             <div class="portrait-label t-mono" aria-hidden="true">AWS &middot; CI/CD &middot; FULL-STACK</div>
             <img class="portrait-img" src="assets/umesh-cutout.webp" alt="Portrait of Umesh Jadhav" width="699" height="887" fetchpriority="high" decoding="async">
@@ -146,7 +153,7 @@
       <div class="sec-header">
         <span class="sec-kicker">01 &middot; Selected Work</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="projects-heading" data-reveal-heading>Projects built end to end</h2>
+          <h2 class="t-h2" id="projects-heading" data-reveal-heading data-motion="reveal-heading">Projects built end to end</h2>
         </div>
         <p class="sec-summary">Two systems taken from architecture to working software — a serverless AWS automation tool and a full-stack monitoring platform.</p>
       </div>
@@ -514,7 +521,7 @@
       <div class="sec-header">
         <span class="sec-kicker">02 &middot; Experience</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="experience-heading" data-reveal-heading>Shipping cloud &amp; CI/CD workflows</h2>
+          <h2 class="t-h2" id="experience-heading" data-reveal-heading data-motion="reveal-heading">Shipping cloud &amp; CI/CD workflows</h2>
         </div>
         <p class="sec-summary">Hands-on internships managing AWS infrastructure, Linux automation, and repeatable release pipelines.</p>
       </div>
@@ -572,7 +579,7 @@
       </div>
 
       <!-- Timeline Rows -->
-      <div class="exp-list">
+      <div class="exp-list" data-motion="stagger-group">
         <article class="exp-row grid-12">
           <div class="exp-when">
             <span class="t-mono exp-date">Jan 2026 – Feb 2026</span>
@@ -618,12 +625,12 @@
       <div class="sec-header">
         <span class="sec-kicker">03 &middot; Stack</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="stack-heading" data-reveal-heading>Tools &amp; fundamentals</h2>
+          <h2 class="t-h2" id="stack-heading" data-reveal-heading data-motion="reveal-heading">Tools &amp; fundamentals</h2>
         </div>
         <p class="sec-summary">Organized by layer — from cloud infrastructure and automation to full-stack web apps and core CS.</p>
       </div>
 
-      <div class="stack-ledger">
+      <div class="stack-ledger" data-motion="stagger-group">
         <!-- 01 Cloud & DevOps -->
         <div class="stack-group grid-12">
           <div class="stack-group-head">
@@ -754,7 +761,7 @@
       <div class="sec-header">
         <span class="sec-kicker">04 &middot; Achievements</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="achievements-heading" data-reveal-heading>Recognition &amp; milestones</h2>
+          <h2 class="t-h2" id="achievements-heading" data-reveal-heading data-motion="reveal-heading">Recognition &amp; milestones</h2>
         </div>
         <p class="sec-summary">Select any photo to enlarge. Use arrow keys to step through or Escape to close.</p>
       </div>
@@ -806,7 +813,7 @@
       <div class="sec-header">
         <span class="sec-kicker">05 &middot; About &amp; Education</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="about-heading" data-reveal-heading>Background &amp; credentials</h2>
+          <h2 class="t-h2" id="about-heading" data-reveal-heading data-motion="reveal-heading">Background &amp; credentials</h2>
         </div>
       </div>
 
@@ -856,11 +863,11 @@
       <div class="sec-header">
         <span class="sec-kicker">06 &middot; Coding Profiles</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="profiles-heading" data-reveal-heading>Problem solving</h2>
+          <h2 class="t-h2" id="profiles-heading" data-reveal-heading data-motion="reveal-heading">Problem solving</h2>
         </div>
       </div>
 
-      <div class="profiles-grid grid-12">
+      <div class="profiles-grid grid-12" data-motion="stagger-group">
         <a class="profile-link" href="https://leetcode.com/u/DevUmeshh/" target="_blank" rel="noopener noreferrer">
           <span class="profile-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 11.5l6.5 6.5"/><path d="M10.5 11.5H20"/><path d="M16 7.5a7.5 7.5 0 1 0 0 9"/></svg>
@@ -898,7 +905,7 @@
       <div class="contact-grid grid-12">
         <div class="contact-main">
           <span class="sec-kicker">07 &middot; Contact</span>
-          <h2 class="t-h2 contact-heading" id="contact-heading" data-reveal-heading>Open to Cloud &amp; Software roles</h2>
+          <h2 class="t-h2 contact-heading" id="contact-heading" data-reveal-heading data-motion="reveal-heading">Open to Cloud &amp; Software roles</h2>
           <p class="contact-sub">Available for internships and full-time opportunities. Reach out directly by email.</p>
 
           <div class="email-row">
@@ -980,5 +987,6 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script defer src="script.js"></script>
+<script defer src="motion.js"></script>
 </body>
 </html>
