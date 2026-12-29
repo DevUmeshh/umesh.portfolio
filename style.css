@@ -1087,6 +1087,57 @@ html[data-theme="dark"] .icon-moon { display: none; }
   stroke-width: 2;
 }
 
+/* Static / scroll step highlight states */
+.rcagen-svg.has-step-focus .dg-node {
+  opacity: 0.45;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.rcagen-svg.has-step-focus .dg-edge {
+  opacity: 0.25;
+  transition: opacity var(--t-fast) var(--ease), stroke-width var(--t-fast) var(--ease);
+}
+
+.rcagen-svg.has-step-focus .dg-node.is-step-active,
+.rcagen-svg.has-step-focus .dg-edge.is-step-active {
+  opacity: 1;
+}
+
+.rcagen-svg .dg-node.is-step-active rect:first-child {
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  fill: var(--surface-raised);
+}
+
+.rcagen-svg .dg-edge.is-step-active {
+  stroke-width: 3;
+}
+
+.diagram-step-bar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: 10px var(--s-3);
+  border-top: 1px solid var(--line);
+  background: var(--diagram-bg);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  min-height: 40px;
+}
+
+.diagram-step-idx {
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.diagram-step-caption {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
 .diagram-legend {
   display: flex;
   flex-wrap: wrap;

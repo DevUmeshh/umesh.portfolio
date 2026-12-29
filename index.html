@@ -218,12 +218,12 @@
 
               <!-- Animated connector paths -->
               <g class="dg-connectors">
-                <path id="rc-edge-cf" class="dg-edge dg-edge-static" d="M 160 164 L 194 164 L 194 102 L 254 102" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-s3" class="dg-edge dg-edge-static" d="M 420 102 L 496 102" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" d="M 160 198 L 194 198 L 194 238 L 254 238" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" d="M 420 238 L 496 238" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" d="M 664 238 L 702 238 L 702 188 L 736 188" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-ddb" class="dg-edge dg-edge-api" d="M 664 238 L 702 238 L 702 284 L 736 284" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-cf" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 160 164 L 194 164 L 194 102 L 254 102" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-s3" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 420 102 L 496 102" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="apigw" d="M 160 198 L 194 198 L 194 238 L 254 238" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="lambda" d="M 420 238 L 496 238" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="bedrock" d="M 664 238 L 702 238 L 702 188 L 736 188" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-ddb" class="dg-edge dg-edge-api" data-step-edge="dynamodb" d="M 664 238 L 702 238 L 702 284 L 736 284" marker-end="url(#arr-accent)"/>
               </g>
 
               <!-- Path labels -->
@@ -234,7 +234,7 @@
 
               <!-- Nodes -->
               <!-- Browser -->
-              <g class="dg-node dg-node-client">
+              <g class="dg-node dg-node-client" data-step-node="browser">
                 <rect x="24" y="138" width="136" height="86" rx="4"/>
                 <rect class="dg-node-bar-ink" x="24" y="138" width="136" height="4" rx="2"/>
                 <text class="dg-node-title" x="92" y="178" text-anchor="middle">Browser</text>
@@ -242,7 +242,7 @@
               </g>
 
               <!-- CloudFront -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="cloudfront">
                 <rect x="256" y="64" width="164" height="76" rx="4"/>
                 <rect class="dg-node-bar-muted" x="256" y="64" width="164" height="4" rx="2"/>
                 <text class="dg-node-title" x="338" y="100" text-anchor="middle">CloudFront</text>
@@ -250,7 +250,7 @@
               </g>
 
               <!-- S3 -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="cloudfront">
                 <rect x="498" y="64" width="166" height="76" rx="4"/>
                 <rect class="dg-node-bar-muted" x="498" y="64" width="166" height="4" rx="2"/>
                 <text class="dg-node-title" x="581" y="100" text-anchor="middle">Amazon S3</text>
@@ -258,7 +258,7 @@
               </g>
 
               <!-- API Gateway -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="apigw">
                 <rect x="256" y="200" width="164" height="76" rx="4"/>
                 <rect class="dg-node-bar-accent" x="256" y="200" width="164" height="4" rx="2"/>
                 <text class="dg-node-title" x="338" y="236" text-anchor="middle">API Gateway</text>
@@ -266,7 +266,7 @@
               </g>
 
               <!-- Lambda -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="lambda">
                 <rect x="498" y="200" width="166" height="76" rx="4"/>
                 <rect class="dg-node-bar-accent" x="498" y="200" width="166" height="4" rx="2"/>
                 <text class="dg-node-title" x="581" y="236" text-anchor="middle">AWS Lambda</text>
@@ -274,7 +274,7 @@
               </g>
 
               <!-- Amazon Bedrock -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="bedrock">
                 <rect x="738" y="154" width="176" height="68" rx="4"/>
                 <rect class="dg-node-bar-highlight" x="738" y="154" width="176" height="4" rx="2"/>
                 <text class="dg-node-title" x="826" y="186" text-anchor="middle">Amazon Bedrock</text>
@@ -282,7 +282,7 @@
               </g>
 
               <!-- DynamoDB -->
-              <g class="dg-node">
+              <g class="dg-node" data-step-node="dynamodb">
                 <rect x="738" y="250" width="176" height="68" rx="4"/>
                 <rect class="dg-node-bar-accent" x="738" y="250" width="176" height="4" rx="2"/>
                 <text class="dg-node-title" x="826" y="282" text-anchor="middle">DynamoDB</text>
@@ -294,6 +294,10 @@
               <circle class="dg-pulse" id="rcPulseApi" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseDdb" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
             </svg>
+          </div>
+          <div class="diagram-step-bar t-mono" id="rcagenStepBar" aria-live="polite">
+            <span class="diagram-step-idx" id="rcagenStepIdx">FLOW</span>
+            <span class="diagram-step-caption" id="rcagenStepCaption">Browser submits incident details through API Gateway and Lambda to Bedrock and DynamoDB.</span>
           </div>
           <figcaption class="diagram-legend t-mono">
             <span><i class="leg-line leg-muted" aria-hidden="true"></i>Static frontend path</span>

@@ -216,13 +216,85 @@
     });
   }
 
+  /* ============ RCAGEN DIAGRAM CONTROLS (ALWAYS ATTACHED) ============ */
+  const rcSteps = [
+    { id: 'browser', label: 'Browser — Incident form & UI where users submit cloud incident details.' },
+    { id: 'cloudfront', label: 'CloudFront & Amazon S3 — CDN delivery of static frontend assets.' },
+    { id: 'apigw', label: 'API Gateway — REST endpoint receiving incident submissions.' },
+    { id: 'lambda', label: 'AWS Lambda — Serverless handler orchestrating the RCA request.' },
+    { id: 'bedrock', label: 'Amazon Bedrock — Generates the structured AI Root Cause Analysis report.' },
+    { id: 'dynamodb', label: 'DynamoDB — Stores RCA report history for later inspection.' },
+  ];
+
+  const rcSvg = document.getElementById('rcagenSvg');
+  const replayBtn = document.getElementById('replayRcagen');
+  const rcStepIdxEl = document.getElementById('rcagenStepIdx');
+  const rcStepCapEl = document.getElementById('rcagenStepCaption');
+  const rcDefaultCaption = rcStepCapEl ? rcStepCapEl.textContent : '';
+  let rcStaticStep = -1;
+  let rcReplayHandler = null;
+
+  function applyRcStaticStep(stepIndex) {
+    if (!rcSvg) return;
+    const nodes = rcSvg.querySelectorAll('[data-step-node]');
+    const edges = rcSvg.querySelectorAll('[data-step-edge]');
+    if (stepIndex < 0 || stepIndex >= rcSteps.length) {
+      rcSvg.classList.remove('has-step-focus');
+      nodes.forEach(n => n.classList.remove('is-step-active'));
+      edges.forEach(e => e.classList.remove('is-step-active'));
+      if (rcStepIdxEl) rcStepIdxEl.textContent = 'FLOW';
+      if (rcStepCapEl) rcStepCapEl.textContent = rcDefaultCaption;
+      return;
+    }
+    const step = rcSteps[stepIndex];
+    rcSvg.classList.add('has-step-focus');
+    nodes.forEach(n => n.classList.toggle('is-step-active', n.getAttribute('data-step-node') === step.id));
+    edges.forEach(e => e.classList.toggle('is-step-active', e.getAttribute('data-step-edge') === step.id));
+    if (rcStepIdxEl) rcStepIdxEl.textContent = `STEP 0${stepIndex + 1}/0${rcSteps.length}`;
+    if (rcStepCapEl) rcStepCapEl.textContent = step.label;
+  }
+
+  function stepRcStatic() {
+    rcStaticStep = (rcStaticStep + 1) >= rcSteps.length ? 0 : rcStaticStep + 1;
+    applyRcStaticStep(rcStaticStep);
+  }
+
+  function triggerRcDiagram() {
+    if (typeof rcReplayHandler === 'function') {
+      rcReplayHandler();
+    } else {
+      stepRcStatic();
+    }
+  }
+
+  if (rcSvg) {
+    if (replayBtn) replayBtn.addEventListener('click', triggerRcDiagram);
+    rcSvg.addEventListener('click', triggerRcDiagram);
+    rcSvg.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerRcDiagram();
+      }
+    });
+  }
+
   /* ============ MOTION (GSAP 3.12.5 + ScrollTrigger) ============ */
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
 
   function setupMotion() {
-    if (prefersReduced || typeof window.gsap === 'undefined') return;
+    if (prefersReduced || typeof window.gsap === 'undefined') {
+      if (replayBtn) {
+        const span = replayBtn.querySelector('span');
+        if (span) span.textContent = 'Step through flow';
+        replayBtn.setAttribute('aria-label', 'Step through flow — RCAgen architecture diagram');
+      }
+      document.querySelectorAll('.diagram-hint-desktop').forEach(el => {
+        el.textContent = 'Click diagram or step through';
+      });
+      return;
+    }
     const gsap = window.gsap;
     const hasST = typeof window.ScrollTrigger !== 'undefined';
     if (hasST) gsap.registerPlugin(window.ScrollTrigger);
@@ -279,8 +351,6 @@
     const pulseStatic = document.getElementById('rcPulseStatic');
     const pulseApi = document.getElementById('rcPulseApi');
     const pulseDdb = document.getElementById('rcPulseDdb');
-    const rcSvg = document.getElementById('rcagenSvg');
-    const replayBtn = document.getElementById('replayRcagen');
 
     const edgeMap = {};
     rcEdges.forEach(p => {
@@ -322,6 +392,7 @@
 
     let rcTimeline = null;
     function playRcagen() {
+      applyRcStaticStep(-1);
       if (rcTimeline) rcTimeline.kill();
       rcEdges.forEach(p => {
         const len = edgeMap[p.id].len;
@@ -351,6 +422,7 @@
     }
 
     if (rcSvg && rcEdges.length) {
+      rcReplayHandler = playRcagen;
       if (hasST) {
         window.ScrollTrigger.create({
           trigger: rcSvg,
@@ -361,14 +433,6 @@
       } else {
         playRcagen();
       }
-      if (replayBtn) replayBtn.addEventListener('click', playRcagen);
-      rcSvg.addEventListener('click', playRcagen);
-      rcSvg.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          playRcagen();
-        }
-      });
     }
 
     // 4. DevOps pipeline SVG line draws with scroll
