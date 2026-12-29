@@ -170,4 +170,44 @@
       else if (e.key === 'ArrowRight') renderSlide(activeIndex + 1);
     });
   }
+
+  /* ============ COPY EMAIL BUTTON ============ */
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyLabel = document.getElementById('copyEmailLabel');
+  const copyStatus = document.getElementById('copyStatus');
+  let copyTimer = null;
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-copy-email') || '';
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (_) { /* fallback below */ }
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) { ok = false; }
+      }
+      if (copyLabel) copyLabel.textContent = ok ? 'Copied' : 'Copy failed';
+      if (copyStatus) copyStatus.textContent = ok ? 'Email address copied to clipboard.' : 'Could not copy email address.';
+      copyBtn.classList.toggle('copied', ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy email';
+        if (copyStatus) copyStatus.textContent = '';
+        copyBtn.classList.remove('copied');
+      }, 2200);
+    });
+  }
 })();
