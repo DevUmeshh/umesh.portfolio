@@ -72,12 +72,18 @@
   /* ============ SCROLL STATE + PROGRESS BAR ============ */
   const scrollProgress = document.getElementById('scrollProgress');
   let ticking = false;
+  const navAnchors = Array.from(document.querySelectorAll('[data-nav]'));
+  const observedSections = navAnchors
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
   function updateScroll() {
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     if (siteNav) siteNav.classList.toggle('scrolled', y > 8);
+    if (y < 140) navAnchors.forEach(a => a.classList.remove('active'));
     ticking = false;
   }
   window.addEventListener('scroll', () => {
@@ -89,13 +95,12 @@
   updateScroll();
 
   /* ============ ACTIVE NAV LINK ============ */
-  const navAnchors = Array.from(document.querySelectorAll('[data-nav]'));
-  const observedSections = navAnchors
-    .map(a => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
-
   if ('IntersectionObserver' in window && observedSections.length) {
     const navObserver = new IntersectionObserver(entries => {
+      if ((window.scrollY || 0) < 140) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        return;
+      }
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = '#' + entry.target.id;

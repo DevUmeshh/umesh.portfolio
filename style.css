@@ -790,6 +790,16 @@ html[data-theme="dark"] .icon-moon { display: none; }
   z-index: 1;
 }
 
+.hero-fact-val {
+  display: inline;
+}
+
+.hero-fact-arrow {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: 6px;
+}
+
 /* Tablet 8-column */
 @media (max-width: 1023px) {
   .hero-copy {
@@ -797,9 +807,16 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
   .hero-visual {
     grid-column: 6 / -1;
+    align-items: center;
   }
   .portrait-block {
-    min-height: 360px;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+  .portrait-img {
+    width: 92%;
+    margin-bottom: -14%;
   }
 }
 
@@ -816,6 +833,13 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .hero-meta {
     margin-bottom: var(--s-2);
     font-size: 0.72rem;
+  }
+  .hero-sep {
+    display: none;
+  }
+  .hero-meta > span:last-child {
+    flex-basis: 100%;
+    padding-left: 16px;
   }
   .hero-name {
     font-size: clamp(2.625rem, 11vw, 3.5rem);
@@ -842,6 +866,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
   .portrait-block {
     min-height: 0;
+    aspect-ratio: auto;
     height: 300px;
   }
   .portrait-img {
@@ -945,6 +970,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .diagram-hint {
   color: var(--ink-muted);
   font-size: 0.72rem;
+}
+
+.diagram-hint-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .diagram-hint-desktop { display: none; }
+  .diagram-hint-mobile { display: inline; }
 }
 
 .diagram-scroll {
@@ -1585,14 +1619,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .ach-card-lg {
-  grid-column: span 7;
+  grid-column: span 8;
+  align-self: start;
 }
 
 .ach-side {
-  grid-column: 8 / -1;
+  grid-column: 9 / -1;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
+  gap: var(--s-2);
 }
 
 .ach-trigger {
@@ -1601,7 +1636,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   width: 100%;
   overflow: hidden;
   background: var(--surface);
-  flex: 1 1 auto;
+  flex: none;
 }
 
 .ach-card-lg .ach-trigger {
@@ -1609,14 +1644,14 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .ach-card-sm .ach-trigger {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 
 .ach-trigger img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center 22%;
   transition: transform 280ms var(--ease);
 }
 
