@@ -110,15 +110,29 @@
       });
     }
 
-    // Reusable helper: data-motion="reveal-heading"
+    // Reusable helper: data-motion="reveal-heading" (masked line-by-line reveal)
     function bindHeadingReveal(el) {
-      gsap.from(el, {
-        yPercent: 45,
-        opacity: 0,
-        duration: tokens.dur.slow,
-        ease: tokens.ease.out,
-        clearProps: 'transform,opacity',
-        scrollTrigger: hasST ? { trigger: el, start: 'top 88%', once: true } : undefined,
+      if (!el) return;
+      if (!hasST) return;
+      window.ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          const split = splitLinesForReveal(el);
+          if (!split.lines.length) {
+            gsap.from(el, { yPercent: 40, opacity: 0, duration: tokens.dur.slow, ease: tokens.ease.out, clearProps: 'transform,opacity' });
+            return;
+          }
+          gsap.from(split.lines, {
+            yPercent: 112,
+            opacity: 0,
+            duration: 0.56,
+            stagger: 0.06,
+            ease: tokens.ease.out,
+            onComplete: split.restore,
+          });
+        },
       });
     }
 
@@ -452,7 +466,9 @@
     mm.add('(prefers-reduced-motion: reduce)', () => {
       revealAll();
       document.querySelectorAll('[data-pipe-stage], [data-pm-stage]').forEach(el => el.classList.add('is-lit'));
+      document.querySelectorAll('.sec-kicker').forEach(el => el.style.setProperty('--kicker-scale', '1'));
       if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(null);
+      if (typeof app.setLightboxAnimator === 'function') app.setLightboxAnimator(null);
       if (typeof app.setStaticModeLabels === 'function') app.setStaticModeLabels();
     });
 
@@ -462,6 +478,160 @@
       // Declarative [data-motion] bindings
       document.querySelectorAll('[data-motion="reveal-heading"]').forEach(bindHeadingReveal);
       document.querySelectorAll('[data-motion="fade-up"]').forEach(el => bindFadeUp(el));
+
+      // Section kickers draw their line once on scroll enter
+      if (hasST) {
+        document.querySelectorAll('.sec-kicker').forEach(kicker => {
+          gsap.fromTo(
+            kicker,
+            { '--kicker-scale': 0 },
+            {
+              '--kicker-scale': 1,
+              duration: 0.48,
+              ease: tokens.ease.out,
+              scrollTrigger: { trigger: kicker, start: 'top 90%', once: true },
+            }
+          );
+        });
+      }
+
+      // Stack rows stagger in + icons draw their strokes once
+      if (hasST) {
+        document.querySelectorAll('.stack-group').forEach(group => {
+          const rows = group.querySelectorAll('.stack-row');
+          if (rows.length) {
+            gsap.from(rows, {
+              y: 14,
+              opacity: 0,
+              duration: 0.38,
+              stagger: 0.045,
+              ease: tokens.ease.soft,
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: group, start: 'top 86%', once: true },
+            });
+          }
+          const shapes = Array.from(group.querySelectorAll('.stack-icon svg path, .stack-icon svg circle, .stack-icon svg rect, .stack-icon svg ellipse, .stack-icon svg line'));
+          const drawable = shapes.filter(s => typeof s.getTotalLength === 'function');
+          if (drawable.length) {
+            drawable.forEach(s => {
+              try {
+                const len = s.getTotalLength();
+                s.style.strokeDasharray = `${len}`;
+                s.style.strokeDashoffset = `${len}`;
+              } catch (_) { /* ignore */ }
+            });
+            gsap.to(drawable, {
+              strokeDashoffset: 0,
+              duration: 0.65,
+              stagger: 0.02,
+              ease: tokens.ease.soft,
+              clearProps: 'strokeDasharray,strokeDashoffset',
+              scrollTrigger: { trigger: group, start: 'top 84%', once: true },
+            });
+          }
+        });
+      }
+
+      // Achievement photos reveal with clip-path wipe
+      if (hasST) {
+        document.querySelectorAll('.ach-trigger').forEach((trigger, i) => {
+          gsap.fromTo(
+            trigger,
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 0.62,
+              delay: i * 0.08,
+              ease: tokens.ease.out,
+              clearProps: 'clipPath',
+              scrollTrigger: { trigger: trigger.closest('.ach-card') || trigger, start: 'top 88%', once: true },
+            }
+          );
+        });
+      }
+
+      // CGPA 9.86 count-up once (final value stays in HTML)
+      if (hasST) {
+        document.querySelectorAll('[data-count-to]').forEach(el => {
+          const target = parseFloat(el.getAttribute('data-count-to') || '0');
+          if (!Number.isFinite(target)) return;
+          const proxy = { v: 0 };
+          window.ScrollTrigger.create({
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+            onEnter: () => {
+              gsap.to(proxy, {
+                v: target,
+                duration: 0.9,
+                ease: 'power2.out',
+                onUpdate: () => { el.textContent = proxy.v.toFixed(2); },
+                onComplete: () => { el.textContent = target.toFixed(2); },
+              });
+            },
+          });
+        });
+      }
+
+      // FLIP-style lightbox open & close from clicked thumbnail
+      if (typeof app.setLightboxAnimator === 'function') {
+        app.setLightboxAnimator({
+          open(panel, backdrop, fromRect) {
+            if (!panel) return;
+            gsap.killTweensOf([panel, backdrop].filter(Boolean));
+            if (backdrop) gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+            const toRect = panel.getBoundingClientRect();
+            if (fromRect && toRect.width > 0 && toRect.height > 0) {
+              const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+              const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
+              const sx = Math.max(0.2, Math.min(0.95, fromRect.width / toRect.width));
+              const sy = Math.max(0.2, Math.min(0.95, fromRect.height / toRect.height));
+              const scale = Math.max(sx, sy);
+              gsap.fromTo(
+                panel,
+                { x: dx, y: dy, scale, opacity: 0.6 },
+                { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.36, ease: tokens.ease.out, clearProps: 'transform,opacity' }
+              );
+            } else {
+              gsap.fromTo(panel, { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: tokens.ease.out, clearProps: 'transform,opacity' });
+            }
+          },
+          close(panel, backdrop, toRect, onDone) {
+            if (!panel) return onDone();
+            gsap.killTweensOf([panel, backdrop].filter(Boolean));
+            if (backdrop) gsap.to(backdrop, { opacity: 0, duration: 0.22, ease: 'power2.in' });
+            const fromRect = panel.getBoundingClientRect();
+            if (toRect && fromRect.width > 0 && fromRect.height > 0 && toRect.bottom > 0 && toRect.top < window.innerHeight) {
+              const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+              const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+              const scale = Math.max(0.2, Math.min(0.95, Math.max(toRect.width / fromRect.width, toRect.height / fromRect.height)));
+              gsap.to(panel, {
+                x: dx,
+                y: dy,
+                scale,
+                opacity: 0,
+                duration: 0.26,
+                ease: 'power2.in',
+                onComplete: () => {
+                  gsap.set([panel, backdrop].filter(Boolean), { clearProps: 'transform,opacity' });
+                  onDone();
+                },
+              });
+            } else {
+              gsap.to(panel, {
+                scale: 0.94,
+                opacity: 0,
+                duration: 0.22,
+                ease: 'power2.in',
+                onComplete: () => {
+                  gsap.set([panel, backdrop].filter(Boolean), { clearProps: 'transform,opacity' });
+                  onDone();
+                },
+              });
+            }
+          },
+        });
+      }
 
       // Experience timeline drawn rail + staggered rows & bullets
       const expList = document.getElementById('expList');
@@ -574,7 +744,32 @@
     });
 
     mm.add('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      return bindHeroPointerEffects();
+      const heroCleanup = bindHeroPointerEffects();
+      // Cursor spotlight on project frames & profile cards (fine pointers only)
+      const spotCards = Array.from(document.querySelectorAll('.diagram-frame, .shot-frame, .profile-link'));
+      const cleanups = [];
+      spotCards.forEach(card => {
+        const onMove = e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+          card.style.setProperty('--spot-o', '1');
+        };
+        const onLeave = () => {
+          card.style.setProperty('--spot-o', '0');
+        };
+        card.addEventListener('pointermove', onMove, { passive: true });
+        card.addEventListener('pointerleave', onLeave, { passive: true });
+        cleanups.push(() => {
+          card.removeEventListener('pointermove', onMove);
+          card.removeEventListener('pointerleave', onLeave);
+          card.style.removeProperty('--spot-o');
+        });
+      });
+      return () => {
+        if (typeof heroCleanup === 'function') heroCleanup();
+        cleanups.forEach(fn => fn());
+      };
     });
 
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {

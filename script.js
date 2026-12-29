@@ -39,10 +39,45 @@
   applyTheme(root.getAttribute('data-theme') || 'light');
 
   themeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', e => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem('theme', next); } catch (_) { /* ignore */ }
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canTransition = typeof document.startViewTransition === 'function' && !reduce;
+
+      if (!canTransition) {
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (_) { /* ignore */ }
+        return;
+      }
+
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const vt = document.startViewTransition(() => {
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (_) { /* ignore */ }
+      });
+
+      vt.ready.then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 420,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      }).catch(() => { /* ignore cancelled transition */ });
     });
   });
 
@@ -207,6 +242,7 @@
 
     let activeIndex = 0;
     let lastTrigger = null;
+    let isClosingLightbox = false;
 
     function getLightboxFocusable() {
       return Array.from(
@@ -224,24 +260,42 @@
     }
 
     function openLightbox(idx, triggerEl) {
+      if (isClosingLightbox) return;
       lastTrigger = triggerEl || document.activeElement || null;
+      const fromRect = triggerEl ? triggerEl.getBoundingClientRect() : null;
       renderSlide(idx);
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       setPageInert(true, true);
       if (lightboxClose) lightboxClose.focus();
+      if (lightboxAnimator && typeof lightboxAnimator.open === 'function') {
+        lightboxAnimator.open(lightbox.querySelector('.lightbox-panel'), lightbox.querySelector('.lightbox-backdrop'), fromRect);
+      }
     }
 
-    function closeLightbox() {
+    function finalizeClose() {
       lightbox.hidden = true;
       setPageInert(false, true);
       document.body.style.overflow = '';
       lightboxImg.removeAttribute('src');
       lightboxImg.alt = '';
+      isClosingLightbox = false;
       if (lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
       lastTrigger = null;
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden || isClosingLightbox) return;
+      const activeTrigger = triggers[activeIndex] || lastTrigger;
+      const toRect = activeTrigger ? activeTrigger.getBoundingClientRect() : null;
+      if (lightboxAnimator && typeof lightboxAnimator.close === 'function') {
+        isClosingLightbox = true;
+        lightboxAnimator.close(lightbox.querySelector('.lightbox-panel'), lightbox.querySelector('.lightbox-backdrop'), toRect, finalizeClose);
+      } else {
+        finalizeClose();
+      }
     }
 
     triggers.forEach((btn, idx) => {
@@ -367,6 +421,7 @@
   const rcDefaultCaption = rcStepCapEl ? rcStepCapEl.textContent : '';
   let rcStaticStep = -1;
   let rcReplayHandler = null;
+  let lightboxAnimator = null;
 
   function applyRcStaticStep(stepIndex) {
     if (!rcSvgs.length) return;
@@ -432,6 +487,9 @@
     applyRcStaticStep,
     setRcReplayHandler(fn) {
       rcReplayHandler = typeof fn === 'function' ? fn : null;
+    },
+    setLightboxAnimator(anim) {
+      lightboxAnimator = anim || null;
     },
     setStaticModeLabels() {
       if (replayBtn) {

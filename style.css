@@ -271,6 +271,7 @@ h1, h2, h3, h4 {
 }
 
 .sec-kicker {
+  --kicker-scale: 1;
   grid-column: 1 / -1;
   display: inline-flex;
   align-items: center;
@@ -289,6 +290,8 @@ h1, h2, h3, h4 {
   height: 2px;
   background: var(--accent);
   flex-shrink: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--kicker-scale, 1));
 }
 
 .sec-title-wrap {
@@ -2336,10 +2339,95 @@ html[data-theme="dark"] .icon-moon { display: none; }
   border-bottom-color: var(--accent);
 }
 
+.copy-btn {
+  position: relative;
+}
+
+.copy-icon-stack {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-icon {
+  position: absolute;
+  inset: 0;
+  transition: transform 220ms var(--ease), opacity 180ms var(--ease);
+}
+
+.copy-icon-check {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
 .copy-btn.copied {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+.copy-btn.copied .copy-icon-default {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copy-btn.copied .copy-icon-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cgpa-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cursor spotlight on cards (fine pointers only) */
+.diagram-frame,
+.shot-frame,
+.profile-link {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diagram-frame::after,
+  .shot-frame::after,
+  .profile-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spot-o, 0);
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(39, 71, 232, 0.1),
+      transparent 65%
+    );
+    transition: opacity 240ms var(--ease);
+    z-index: 3;
+  }
+  html[data-theme="dark"] .diagram-frame::after,
+  html[data-theme="dark"] .shot-frame::after,
+  html[data-theme="dark"] .profile-link::after {
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(124, 147, 255, 0.12),
+      transparent 65%
+    );
+  }
+}
+
+/* Circular View Transition for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 .contact-links-col {
