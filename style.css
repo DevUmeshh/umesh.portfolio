@@ -367,6 +367,257 @@ h1, h2, h3, h4 {
   font-size: 0.875rem;
 }
 
+/* ============ NAVIGATION ============ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.site-nav.scrolled {
+  border-bottom-color: var(--line-strong);
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  height: var(--nav-h);
+  transition: height var(--t-med) var(--ease);
+}
+
+.site-nav.scrolled .navbar {
+  height: var(--nav-h-scrolled);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--highlight);
+  border-radius: 0 2px 0 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links > a[data-nav] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  position: relative;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.nav-links > a[data-nav]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.nav-links > a[data-nav]:hover,
+.nav-links > a[data-nav].active {
+  color: var(--ink);
+}
+
+.nav-links > a[data-nav]:hover::after,
+.nav-links > a[data-nav].active::after {
+  transform: scaleX(1);
+}
+
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-left: var(--s-1);
+  padding-inline: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: border-color var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
+}
+
+.nav-resume:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nav-resume:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: border-color var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
+}
+
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="light"] .icon-moon { display: block; }
+html[data-theme="dark"] .icon-sun { display: block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+.nav-actions-mobile {
+  display: none;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.nav-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
+}
+
+.nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+  .nav-actions-mobile {
+    display: flex;
+  }
+  .nav-theme-desktop {
+    display: none;
+  }
+  /* Anchored to top: 100% of .site-nav so zero gap when nav shrinks on scroll */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-strong);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--s-1) clamp(16px, 4vw, 48px) var(--s-3);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links > a[data-nav] {
+    min-height: 48px;
+    padding-inline: 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links > a[data-nav]::after {
+    display: none;
+  }
+  .nav-links > a[data-nav].active {
+    color: var(--accent);
+  }
+  .nav-resume {
+    margin: var(--s-2) 0 0;
+    justify-content: center;
+    min-height: 48px;
+  }
+}
+
 /* ============ LEGACY COMPATIBILITY (replaced across next commits) ============ */
 .eyebrow {
   display: inline-flex;
@@ -378,20 +629,6 @@ h1, h2, h3, h4 {
   letter-spacing: 0.08em;
   color: var(--accent);
   margin-bottom: var(--s-2);
-}
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: var(--nav-h);
-}
-.navlinks {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-}
-.navtoggle {
-  display: none;
 }
 .reveal {
   opacity: 1;

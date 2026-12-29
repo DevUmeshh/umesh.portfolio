@@ -45,33 +45,42 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<nav id="siteNav">
-  <div class="scroll-progress" id="scrollProgress"></div>
+<header class="site-nav" id="siteNav">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="wrap navbar">
-    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>Umesh Jadhav</a>
+    <a href="#top" class="brand" aria-label="Umesh Jadhav — Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Umesh Jadhav</span>
+    </a>
 
-    <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <div class="navlinks" id="navlinks">
-      <a href="#about" data-nav>About</a>
-      <a href="#stack" data-nav>Stack</a>
-      <a href="#experience" data-nav>Experience</a>
-      <a href="#achievements" data-nav>Achievements</a>
-      <a href="#work" data-nav>Projects</a>
-      <a href="#contact" data-nav>Contact</a>
-      <a href="assets/Umesh_Jadhav_Resume.pdf" class="resume-pill magnetic" download>
-        <span>Resume</span>
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
-      </a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    <div class="nav-actions-mobile">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
       </button>
     </div>
+
+    <nav class="nav-links" id="navDrawer" aria-label="Primary navigation">
+      <a href="#projects" data-nav>Projects</a>
+      <a href="#experience" data-nav>Experience</a>
+      <a href="#stack" data-nav>Stack</a>
+      <a href="#achievements" data-nav>Achievements</a>
+      <a href="#about" data-nav>About</a>
+      <a href="#contact" data-nav>Contact</a>
+      <a href="assets/Umesh_Jadhav_Resume.pdf" class="nav-resume" download="Umesh_Jadhav_Resume.pdf">
+        <span>Résumé</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <button class="theme-toggle nav-theme-desktop" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+      </button>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main id="main">
 
