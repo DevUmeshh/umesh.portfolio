@@ -172,6 +172,17 @@
   const navIds = new Set(navAnchors.map(a => a.getAttribute('href')));
   const allSections = Array.from(document.querySelectorAll('main section[id]'));
 
+  const navSecIndicator = document.getElementById('navSecIndicator');
+  const sectionLabels = {
+    '#projects': '01 Projects',
+    '#experience': '02 Experience',
+    '#stack': '03 Stack',
+    '#achievements': '04 Achievements',
+    '#about': '05 About',
+    '#profiles': '06 Profiles',
+    '#contact': '07 Contact',
+  };
+
   function setActiveNav(hash) {
     const validHash = hash && navIds.has(hash) ? hash : '';
     navAnchors.forEach(a => {
@@ -180,6 +191,15 @@
       if (active) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (navSecIndicator) {
+      const label = hash && sectionLabels[hash] ? sectionLabels[hash] : '';
+      if (label) {
+        navSecIndicator.textContent = label;
+        navSecIndicator.classList.add('is-visible');
+      } else {
+        navSecIndicator.classList.remove('is-visible');
+      }
+    }
   }
 
   function syncActiveNavByScroll() {

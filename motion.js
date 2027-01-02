@@ -481,6 +481,27 @@
       document.querySelectorAll('[data-motion="reveal-heading"]').forEach(bindHeadingReveal);
       document.querySelectorAll('[data-motion="fade-up"]').forEach(el => bindFadeUp(el));
 
+      // Subtle scroll depth parallax on JalRakshya screenshot frame (transform-only)
+      const jalImg = document.querySelector('.shot-frame img');
+      const jalFrame = document.querySelector('.shot-frame');
+      if (jalImg && jalFrame && hasST) {
+        gsap.fromTo(
+          jalImg,
+          { yPercent: -2.5, scale: 1.05 },
+          {
+            yPercent: 2.5,
+            scale: 1.05,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: jalFrame,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+
       // Section kickers draw their line once on scroll enter
       if (hasST) {
         document.querySelectorAll('.sec-kicker').forEach(kicker => {

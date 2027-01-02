@@ -87,10 +87,13 @@
 <header class="site-nav" id="siteNav">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="wrap navbar">
-    <a href="#top" class="brand" aria-label="Umesh Jadhav — Home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>Umesh Jadhav</span>
-    </a>
+    <div class="nav-brand-group">
+      <a href="#top" class="brand" aria-label="Umesh Jadhav — Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Umesh Jadhav</span>
+      </a>
+      <span class="nav-sec-indicator t-mono" id="navSecIndicator" aria-hidden="true"></span>
+    </div>
 
     <div class="nav-actions-mobile">
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
@@ -507,7 +510,9 @@
               <span>jal-rakshya.vercel.app</span>
               <span class="shot-status"><i class="shot-dot" aria-hidden="true"></i>Live</span>
             </div>
-            <img src="assets/projects/jalrakshya.webp" alt="Screenshot of the JalRakshya groundwater monitoring web application showing Nashik district station counts and location search" width="1280" height="800" loading="lazy" decoding="async">
+            <div class="shot-media">
+              <img src="assets/projects/jalrakshya.webp" alt="Screenshot of the JalRakshya groundwater monitoring web application showing Nashik district station counts and location search" width="1280" height="800" loading="lazy" decoding="async">
+            </div>
           </figure>
         </div>
 
@@ -993,7 +998,13 @@
 <footer class="site-footer">
   <div class="wrap footer-row">
     <span><strong>Umesh Jadhav</strong> — Cloud Native Software Developer</span>
-    <span class="t-mono">Nashik, India &middot; &copy; <span id="footerYear">2026</span></span>
+    <div class="footer-right">
+      <span class="t-mono">Nashik, India &middot; &copy; <span id="footerYear">2026</span></span>
+      <a href="#top" class="back-to-top t-mono" aria-label="Back to top">
+        <span>Top</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
   </div>
 </footer>
 
