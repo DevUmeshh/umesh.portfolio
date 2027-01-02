@@ -415,27 +415,38 @@
   const rcSvgMobile = document.getElementById('rcagenSvgMobile');
   const rcSvgs = [rcSvg, rcSvgMobile].filter(Boolean);
   const replayBtn = document.getElementById('replayRcagen');
+  const rcStepBtns = Array.from(document.querySelectorAll('[data-rc-step-btn]'));
   const rcStepIdxEl = document.getElementById('rcagenStepIdx');
   const rcStepCapEl = document.getElementById('rcagenStepCaption');
   const rcStepProgEl = document.getElementById('rcagenStepProgress');
   const rcDefaultCaption = rcStepCapEl ? rcStepCapEl.textContent : '';
   let rcStaticStep = -1;
+  let rcManualScrollY = null;
   let rcReplayHandler = null;
   let lightboxAnimator = null;
 
-  function applyRcStaticStep(stepIndex) {
+  function applyRcStaticStep(stepIndex, isManual) {
     if (!rcSvgs.length) return;
+    if (isManual) {
+      rcManualScrollY = stepIndex >= 0 ? (window.scrollY || 0) : null;
+    }
     if (stepIndex < 0 || stepIndex >= rcSteps.length) {
+      rcStaticStep = -1;
       rcSvgs.forEach(svg => {
         svg.classList.remove('has-step-focus');
         svg.querySelectorAll('[data-step-node]').forEach(n => n.classList.remove('is-step-active'));
         svg.querySelectorAll('[data-step-edge]').forEach(e => e.classList.remove('is-step-active'));
+      });
+      rcStepBtns.forEach(btn => {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
       });
       if (rcStepIdxEl) rcStepIdxEl.textContent = 'FLOW';
       if (rcStepCapEl) rcStepCapEl.textContent = rcDefaultCaption;
       if (rcStepProgEl) rcStepProgEl.style.transform = 'scaleX(0)';
       return;
     }
+    rcStaticStep = stepIndex;
     const step = rcSteps[stepIndex];
     rcSvgs.forEach(svg => {
       svg.classList.add('has-step-focus');
@@ -446,14 +457,28 @@
         e.classList.toggle('is-step-active', e.getAttribute('data-step-edge') === step.id)
       );
     });
+    rcStepBtns.forEach((btn, i) => {
+      const active = i === stepIndex;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
     if (rcStepIdxEl) rcStepIdxEl.textContent = `STEP 0${stepIndex + 1}/0${rcSteps.length}`;
     if (rcStepCapEl) rcStepCapEl.textContent = step.label;
     if (rcStepProgEl) rcStepProgEl.style.transform = `scaleX(${((stepIndex + 1) / rcSteps.length).toFixed(4)})`;
   }
 
+  rcStepBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const idx = parseInt(btn.getAttribute('data-rc-step-btn') || '-1', 10);
+      if (idx === rcStaticStep) applyRcStaticStep(-1, true);
+      else applyRcStaticStep(idx, true);
+    });
+  });
+
   function stepRcStatic() {
     rcStaticStep = (rcStaticStep + 1) >= rcSteps.length ? 0 : rcStaticStep + 1;
-    applyRcStaticStep(rcStaticStep);
+    applyRcStaticStep(rcStaticStep, true);
   }
 
   function triggerRcDiagram() {
@@ -485,6 +510,17 @@
     rcSvgMobile,
     replayBtn,
     applyRcStaticStep,
+    isRcStepLocked() {
+      if (rcManualScrollY === null) return false;
+      if (Math.abs((window.scrollY || 0) - rcManualScrollY) > 60) {
+        rcManualScrollY = null;
+        return false;
+      }
+      return true;
+    },
+    clearRcStepLock() {
+      rcManualScrollY = null;
+    },
     setRcReplayHandler(fn) {
       rcReplayHandler = typeof fn === 'function' ? fn : null;
     },

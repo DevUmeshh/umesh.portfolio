@@ -1263,6 +1263,84 @@ html[data-theme="dark"] .icon-moon { display: none; }
   stroke-width: 3;
 }
 
+.diagram-step-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px var(--s-3);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--diagram-bg);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
+}
+
+.step-pill .sp-num {
+  color: var(--accent);
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.step-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.step-pill:active {
+  transform: translateY(1px);
+}
+
+.step-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.step-pill.is-active .sp-num {
+  color: var(--highlight);
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .diagram-step-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--s-2);
+  }
+}
+
+@media (max-width: 639px) {
+  .diagram-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px var(--s-2);
+  }
+  .step-pill {
+    justify-content: flex-start;
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+}
+
 .diagram-step-bar {
   position: relative;
   display: flex;

@@ -268,9 +268,9 @@
               </g>
 
               <!-- Path labels -->
-              <text class="dg-edge-label" x="200" y="92">GET UI</text>
+              <text class="dg-edge-label" x="184" y="92" text-anchor="end">GET UI</text>
               <text class="dg-edge-label" x="458" y="92" text-anchor="middle">ORIGIN</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="194" y="274" text-anchor="middle">POST /rca</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="208" y="274" text-anchor="end">POST /rca</text>
               <text class="dg-edge-label dg-edge-label-accent" x="458" y="228" text-anchor="middle">INVOKE</text>
 
               <!-- Nodes -->
@@ -453,6 +453,14 @@
               <circle class="dg-pulse" id="rcPulseApiM" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseDdbM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
             </svg>
+          </div>
+          <div class="diagram-step-nav t-mono" role="group" aria-label="Inspect RCAgen request steps">
+            <button type="button" class="step-pill" data-rc-step-btn="0" aria-pressed="false"><span class="sp-num">01</span><span>Browser</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="1" aria-pressed="false"><span class="sp-num">02</span><span>CloudFront / S3</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="2" aria-pressed="false"><span class="sp-num">03</span><span>API Gateway</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="3" aria-pressed="false"><span class="sp-num">04</span><span>Lambda</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="4" aria-pressed="false"><span class="sp-num">05</span><span>Bedrock</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="5" aria-pressed="false"><span class="sp-num">06</span><span>DynamoDB</span></button>
           </div>
           <div class="diagram-step-bar t-mono" id="rcagenStepBar" aria-live="polite">
             <span class="diagram-step-idx" id="rcagenStepIdx">FLOW</span>

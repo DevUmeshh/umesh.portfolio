@@ -441,6 +441,7 @@
       let tl = null;
 
       return () => {
+        if (typeof app.clearRcStepLock === 'function') app.clearRcStepLock();
         if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
         if (tl) tl.kill();
         edges.forEach(p => gsap.set(p, { strokeDashoffset: edgeMap[p.id].len }));
@@ -801,10 +802,12 @@
             pinSpacing: true,
             anticipatePin: 1,
             onEnter: () => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               activeStep = 0;
               if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(0);
             },
             onUpdate: self => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
               if (idx !== activeStep) {
                 activeStep = idx;
@@ -812,11 +815,13 @@
               }
             },
             onLeave: () => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               activeStep = -1;
               if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
               playDesktop();
             },
             onLeaveBack: () => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               activeStep = -1;
               if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
             },
@@ -849,6 +854,7 @@
             start: 'top 72%',
             end: 'bottom 35%',
             onUpdate: self => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
               if (idx !== activeStep) {
                 activeStep = idx;
@@ -856,10 +862,12 @@
               }
             },
             onLeave: () => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               activeStep = -1;
               if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
             },
             onLeaveBack: () => {
+              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
               activeStep = -1;
               if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
             },
