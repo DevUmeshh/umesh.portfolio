@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-dir="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umesh Jadhav — Hero Directions Preview (A vs B)</title>
+<meta name="theme-color" content="#F4F5F2" id="themeColorMeta">
+<script>
+(function(){
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var dir = q.get('dir');
+    if (dir === 'a' || dir === 'b') document.documentElement.setAttribute('data-dir', dir);
+    var qt = q.get('theme');
+    var s = (qt === 'light' || qt === 'dark') ? qt : localStorage.getItem('theme');
+    var t = (s === 'light' || s === 'dark') ? s
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.getElementById('themeColorMeta');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0B0F17' : '#F4F5F2');
+  } catch (e) {}
+  document.documentElement.classList.add('js');
+})();
+</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hero-directions.css">
+</head>
+<body>
+
+<a class="skip-link" href="#heroStage">Skip to hero</a>
+
+<!-- BOOT INTRO ("terraform apply", < 1.3s, skippable) -->
+<div class="boot-overlay" id="bootOverlay" role="status" aria-live="polite" hidden>
+  <div class="boot-inner t-mono">
+    <div class="boot-head">
+      <span class="boot-dot" aria-hidden="true"></span>
+      <span>umesh-cloud-console</span>
+      <button type="button" class="boot-skip" id="bootSkip">Skip</button>
+    </div>
+    <div class="boot-lines" id="bootLines">
+      <p class="boot-line"><span class="boot-prompt">$</span> terraform apply -auto-approve</p>
+      <p class="boot-line"><span class="boot-ok">+</span> module.profile.umesh_jadhav</p>
+      <p class="boot-line"><span class="boot-ok">+</span> module.stack[aws, terraform, cpp]</p>
+      <p class="boot-line boot-done">Apply complete! Resources: 3 added, 0 destroyed.</p>
+    </div>
+    <div class="boot-bar"><span id="bootProgress"></span></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="site-nav" id="siteNav">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="wrap navbar">
+    <a href="#heroStage" class="brand" aria-label="Umesh Jadhav — Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Umesh Jadhav</span>
+      <span class="brand-env t-mono" aria-hidden="true">CONSOLE</span>
+    </a>
+
+    <div class="nav-actions-mobile">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-links" id="navDrawer" aria-label="Primary navigation">
+      <a href="index.html#projects" data-nav class="active">Projects</a>
+      <a href="index.html#experience" data-nav>Experience</a>
+      <a href="index.html#stack" data-nav>Stack</a>
+      <a href="index.html#achievements" data-nav>Achievements</a>
+      <a href="index.html#about" data-nav>About</a>
+      <a href="index.html#contact" data-nav>Contact</a>
+      <a href="assets/Umesh_Jadhav_Resume.pdf" class="nav-resume" download="Umesh_Jadhav_Resume.pdf">
+        <span>Résumé</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
+      </a>
+      <button class="theme-toggle nav-theme-desktop" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="heroStage">
+
+  <!-- ================================================================
+       DIRECTION A — ARCHITECTURAL BLUEPRINT CONSOLE (Asymmetric 7 / 5)
+       ================================================================ -->
+  <section class="hero hero-a" id="dirA" aria-label="Hero Direction A — Architectural Blueprint Console">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <div class="wrap hero-a-wrap">
+      <div class="grid-12 hero-a-grid">
+        <div class="hero-a-copy">
+          <p class="hero-status t-mono" data-ha>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Nashik, India</span>
+            <span class="status-sep" aria-hidden="true">/</span>
+            <span>Open to internships &amp; full-time</span>
+          </p>
+
+          <h1 class="t-display hero-name" data-split-name="Umesh|Jadhav" aria-label="Umesh Jadhav">
+            <span class="sr-only">Umesh Jadhav</span>
+            <span class="name-visual" aria-hidden="true">Umesh<br>Jadhav</span>
+          </h1>
+
+          <p class="hero-role t-mono" data-ha data-scramble="Software Developer · Cloud &amp; DevOps">Software Developer &middot; Cloud &amp; DevOps</p>
+
+          <p class="hero-lead" data-ha>Final-year B.E. AI &amp; Data Science student building AWS, Terraform, and full-stack systems with strong <span class="nw">C++&nbsp;DSA</span> fundamentals. HackerRank 5-star in <span class="nw">C++</span>.</p>
+
+          <!-- Telemetry KPI Row -->
+          <div class="kpi-strip" data-ha aria-label="Academic and coding highlights">
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">Rank</span>
+              <span class="kpi-val kpi-val-amber">#1</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">SGPA</span>
+              <span class="kpi-val" data-count="9.86" data-decimals="2">9.86</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">CGPA</span>
+              <span class="kpi-val" data-count="9.5" data-decimals="1" data-suffix="/10">9.5/10</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">HackerRank</span>
+              <span class="kpi-val">5&#9733; C++</span>
+            </div>
+          </div>
+
+          <div class="hero-cta" data-ha>
+            <a href="index.html#projects" class="btn btn-primary" data-magnetic>
+              <span>View projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a href="assets/Umesh_Jadhav_Resume.pdf" class="btn btn-secondary" data-magnetic download="Umesh_Jadhav_Resume.pdf">
+              <span>Download résumé</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-foot" data-ha>
+            <a href="index.html#iac-sentinel" class="featured-link">
+              <span class="t-mono featured-kicker">Featured</span>
+              <span>IaC Sentinel &mdash; Terraform Drift Detection</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <div class="hero-socials t-mono">
+              <a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/umeshjadhav09" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">HackerRank</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-a-visual">
+          <div class="stage-tilt" data-tilt>
+            <div class="portrait-card">
+              <span class="portrait-rule" aria-hidden="true"></span>
+              <div class="portrait-topbar t-mono" aria-hidden="true">
+                <span>NODE &middot; PROFILE</span>
+                <span class="live-badge"><i class="live-dot"></i>ACTIVE</span>
+              </div>
+
+              <!-- Outlined DEVOPS type behind portrait -->
+              <div class="outlined-bg-word" aria-hidden="true">
+                <span>DEV</span>
+                <span>OPS</span>
+              </div>
+
+              <img class="portrait-img" src="assets/umesh-cutout.webp" alt="Portrait of Umesh Jadhav" width="699" height="887" fetchpriority="high" decoding="async">
+            </div>
+
+            <!-- Floating Resource Chips (desktop parallax depth) -->
+            <div class="float-chip chip-aws t-mono" data-parallax="-12" aria-hidden="true">
+              <span class="chip-dot chip-dot-amber"></span>
+              <span>AWS</span>
+            </div>
+            <div class="float-chip chip-tf t-mono" data-parallax="14" aria-hidden="true">
+              <span class="chip-dot chip-dot-cobalt"></span>
+              <span>Terraform</span>
+            </div>
+            <div class="float-chip chip-cpp t-mono" data-parallax="-9" aria-hidden="true">
+              <span class="chip-dot chip-dot-ink"></span>
+              <span>C++&nbsp;DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       DIRECTION B — CENTERPIECE CLOUD COMMAND (Symmetric Poster + Dock)
+       ================================================================ -->
+  <section class="hero hero-b" id="dirB" aria-label="Hero Direction B — Centerpiece Cloud Command">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <!-- Giant full-bleed outlined DEVOPS type -->
+    <div class="hero-b-watermark" aria-hidden="true">DEVOPS</div>
+
+    <div class="wrap hero-b-wrap">
+      <!-- Top telemetry rail -->
+      <div class="hero-b-top t-mono" data-hb>
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Nashik, India</span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span>Open to internships &amp; full-time</span>
+        </p>
+        <div class="hero-socials">
+          <a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/umeshjadhav09" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">HackerRank</a>
+        </div>
+      </div>
+
+      <!-- Centerpiece 12-col composition -->
+      <div class="grid-12 hero-b-core">
+        <!-- Left edge readout -->
+        <div class="hero-b-left" data-hb>
+          <p class="hero-role t-mono" data-scramble="Software Developer · Cloud &amp; DevOps">Software Developer &middot; Cloud &amp; DevOps</p>
+          <h1 class="t-display hero-name hero-b-name" data-split-name="Umesh|Jadhav" aria-label="Umesh Jadhav">
+            <span class="sr-only">Umesh Jadhav</span>
+            <span class="name-visual" aria-hidden="true">Umesh<br>Jadhav</span>
+          </h1>
+          <p class="hero-lead">Final-year B.E. AI &amp; Data Science student building AWS, Terraform, and full-stack systems with <span class="nw">C++&nbsp;DSA</span> fundamentals.</p>
+          <div class="hero-cta">
+            <a href="index.html#projects" class="btn btn-primary" data-magnetic>
+              <span>View projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a href="assets/Umesh_Jadhav_Resume.pdf" class="btn btn-secondary" data-magnetic download="Umesh_Jadhav_Resume.pdf">
+              <span>Download résumé</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Centered/right sculptural cobalt stage -->
+        <div class="hero-b-center">
+          <div class="stage-tilt hero-b-tilt" data-tilt>
+            <div class="portrait-card portrait-card-b">
+              <span class="portrait-rule" aria-hidden="true"></span>
+              <img class="portrait-img" src="assets/umesh-cutout.webp" alt="Portrait of Umesh Jadhav" width="699" height="887" fetchpriority="high" decoding="async">
+            </div>
+
+            <div class="float-chip chip-b-aws t-mono" data-parallax="-14" aria-hidden="true">
+              <span class="chip-dot chip-dot-amber"></span>
+              <span>AWS</span>
+            </div>
+            <div class="float-chip chip-b-tf t-mono" data-parallax="12" aria-hidden="true">
+              <span class="chip-dot chip-dot-cobalt"></span>
+              <span>Terraform</span>
+            </div>
+            <div class="float-chip chip-b-cpp t-mono" data-parallax="-10" aria-hidden="true">
+              <span class="chip-dot chip-dot-ink"></span>
+              <span>C++&nbsp;DSA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right telemetry console stack -->
+        <aside class="hero-b-dock" data-hb aria-label="Console telemetry">
+          <div class="dock-card dock-card-amber">
+            <span class="dock-kicker t-mono">Academic Standing</span>
+            <strong class="dock-big" data-count="9.86" data-decimals="2">9.86</strong>
+            <span class="dock-sub t-mono">SGPA &middot; Rank 1</span>
+          </div>
+          <div class="dock-card">
+            <span class="dock-kicker t-mono">Cumulative</span>
+            <strong class="dock-big" data-count="9.5" data-decimals="1" data-suffix="/10">9.5/10</strong>
+            <span class="dock-sub t-mono">B.E. AI &amp; DS</span>
+          </div>
+          <a href="index.html#iac-sentinel" class="dock-card dock-card-link">
+            <span class="dock-kicker t-mono">Featured System</span>
+            <span class="dock-proj">IaC Sentinel</span>
+            <span class="dock-sub t-mono">Terraform Drift &rarr; PR</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PREVIEW SWITCHER BAR (Direction A / Direction B / Boot Replay) -->
+<div class="preview-bar t-mono" role="region" aria-label="Hero direction switcher">
+  <span class="pv-label">Preview</span>
+  <button type="button" class="pv-btn is-active" data-set-dir="a">Dir A: Blueprint</button>
+  <button type="button" class="pv-btn" data-set-dir="b">Dir B: Command</button>
+  <button type="button" class="pv-btn" id="replayBoot">Boot intro</button>
+  <a href="index.html" class="pv-exit">Current live</a>
+</div>
+
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="hero-directions.js"></script>
+</body>
+</html>
