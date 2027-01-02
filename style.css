@@ -2717,42 +2717,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-variant-numeric: tabular-nums;
 }
 
-/* Cursor spotlight on cards (fine pointers only) */
-.diagram-frame,
-.shot-frame,
-.profile-link {
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .diagram-frame::after,
-  .shot-frame::after,
-  .profile-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: var(--spot-o, 0);
-    background: radial-gradient(
-      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgba(39, 71, 232, 0.1),
-      transparent 65%
-    );
-    transition: opacity 240ms var(--ease);
-    z-index: 3;
-  }
-  html[data-theme="dark"] .diagram-frame::after,
-  html[data-theme="dark"] .shot-frame::after,
-  html[data-theme="dark"] .profile-link::after {
-    background: radial-gradient(
-      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgba(124, 147, 255, 0.12),
-      transparent 65%
-    );
-  }
-}
-
 /* Circular View Transition for theme toggle */
 ::view-transition-old(root),
 ::view-transition-new(root) {

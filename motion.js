@@ -110,29 +110,16 @@
       });
     }
 
-    // Reusable helper: data-motion="reveal-heading" (masked line-by-line reveal)
+    // Reusable helper: data-motion="reveal-heading" (calm, zero-thrash masked rise)
     function bindHeadingReveal(el) {
       if (!el) return;
-      if (!hasST) return;
-      window.ScrollTrigger.create({
-        trigger: el,
-        start: 'top 88%',
-        once: true,
-        onEnter: () => {
-          const split = splitLinesForReveal(el);
-          if (!split.lines.length) {
-            gsap.from(el, { yPercent: 40, opacity: 0, duration: tokens.dur.slow, ease: tokens.ease.out, clearProps: 'transform,opacity' });
-            return;
-          }
-          gsap.from(split.lines, {
-            yPercent: 112,
-            opacity: 0,
-            duration: 0.56,
-            stagger: 0.06,
-            ease: tokens.ease.out,
-            onComplete: split.restore,
-          });
-        },
+      gsap.from(el, {
+        y: 16,
+        opacity: 0,
+        duration: 0.46,
+        ease: tokens.ease.out,
+        clearProps: 'transform,opacity',
+        scrollTrigger: hasST ? { trigger: el, start: 'top 90%', once: true } : undefined,
       });
     }
 
@@ -173,152 +160,36 @@
       });
     }
 
-    // Split hero name lines into masked chars while preserving accessible name
-    function splitHeroNameChars(el) {
-      if (!el || el.dataset.splitDone === '1') return [];
-      const original = el.innerHTML;
-      const lines = original.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
-      const plainText = lines.join(' ');
-      if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', plainText);
-
-      el.innerHTML = '';
-      const sr = document.createElement('span');
-      sr.className = 'sr-only';
-      sr.textContent = plainText;
-      el.appendChild(sr);
-
-      const visual = document.createElement('span');
-      visual.setAttribute('aria-hidden', 'true');
-      const chars = [];
-
-      lines.forEach(lineText => {
-        const lineWrap = document.createElement('span');
-        lineWrap.className = 'hero-name-line';
-        for (const ch of lineText) {
-          const span = document.createElement('span');
-          span.className = 'hero-char';
-          span.textContent = ch === ' ' ? '\u00A0' : ch;
-          lineWrap.appendChild(span);
-          chars.push(span);
-        }
-        visual.appendChild(lineWrap);
-      });
-
-      el.appendChild(visual);
-      el.dataset.splitDone = '1';
-      el._restoreHeroName = () => {
-        el.innerHTML = original;
-        delete el.dataset.splitDone;
-      };
-      return chars;
-    }
-
-    // Wrap element text into visual lines (restores original HTML after animation completes)
-    function splitLinesForReveal(el) {
-      if (!el || el.dataset.linesSplit === '1') return { lines: [], restore: () => {} };
-      const original = el.innerHTML;
-      const text = (el.textContent || '').trim();
-      if (!text) return { lines: [], restore: () => {} };
-
-      const words = text.split(/\s+/);
-      el.textContent = '';
-      const wordSpans = words.map((word, idx) => {
-        const s = document.createElement('span');
-        s.textContent = idx < words.length - 1 ? word + ' ' : word;
-        s.style.display = 'inline';
-        el.appendChild(s);
-        return s;
-      });
-
-      const lineGroups = [];
-      let currentTop = null;
-      let bucket = [];
-      wordSpans.forEach(s => {
-        const top = Math.round(s.getBoundingClientRect().top);
-        if (currentTop === null || Math.abs(top - currentTop) <= 4) {
-          bucket.push(s.textContent);
-          currentTop = top;
-        } else {
-          lineGroups.push(bucket.join('').trim());
-          bucket = [s.textContent];
-          currentTop = top;
-        }
-      });
-      if (bucket.length) lineGroups.push(bucket.join('').trim());
-
-      el.innerHTML = '';
-      const inners = lineGroups.map(lineStr => {
-        const outer = document.createElement('span');
-        outer.className = 'mask-line';
-        const inner = document.createElement('span');
-        inner.className = 'mask-line-inner';
-        inner.textContent = lineStr;
-        outer.appendChild(inner);
-        el.appendChild(outer);
-        return inner;
-      });
-
-      el.dataset.linesSplit = '1';
-      const restore = () => {
-        if (el.dataset.linesSplit === '1') {
-          el.innerHTML = original;
-          delete el.dataset.linesSplit;
-        }
-      };
-      return { lines: inners, restore };
-    }
-
-    // Hero entrance choreography (finishes within 1.4s total)
+    // Hero entrance choreography (crisp, authentic, finishes under 0.9s)
     function playHeroIntro() {
-      const heroName = document.querySelector('.hero-name');
-      const heroRole = document.querySelector('.hero-role');
-      const heroLead = document.querySelector('.hero-lead');
       const portraitBlock = document.querySelector('.portrait-block');
       const portraitRule = document.querySelector('.portrait-rule');
-
-      const chars = splitHeroNameChars(heroName);
-      const roleSplit = splitLinesForReveal(heroRole);
-      const leadSplit = splitLinesForReveal(heroLead);
 
       clearMotionPrep();
 
       const heroTl = gsap.timeline({
         defaults: { ease: tokens.ease.out },
         onComplete: () => {
-          roleSplit.restore();
-          leadSplit.restore();
-          if (heroName && typeof heroName._restoreHeroName === 'function') {
-            heroName._restoreHeroName();
-          }
           if (portraitBlock) gsap.set(portraitBlock, { clearProps: 'clipPath,transform,opacity' });
           if (portraitRule) gsap.set(portraitRule, { clearProps: 'transform' });
         },
       });
 
-      heroTl.from('.hero-meta', { y: 10, opacity: 0, duration: 0.32, clearProps: 'transform,opacity' }, 0);
-
-      if (chars.length) {
-        heroTl.from(
-          chars,
-          {
-            yPercent: 112,
-            opacity: 0,
-            duration: 0.42,
-            stagger: 0.028,
-            clearProps: 'transform,opacity',
-          },
-          0.06
-        );
-      } else {
-        heroTl.from('.hero-name', { y: tokens.dist.md, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, 0.06);
-      }
+      heroTl
+        .from('.hero-meta', { y: 10, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0)
+        .from('.hero-name', { y: 18, opacity: 0, duration: 0.46, clearProps: 'transform,opacity' }, 0.06)
+        .from('.hero-role', { y: 12, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, 0.16)
+        .from('.hero-lead', { y: 12, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, 0.24)
+        .from('.hero-honor', { y: 10, opacity: 0, duration: 0.36, clearProps: 'transform,opacity' }, 0.34)
+        .from('.hero-cta .btn', { y: 10, opacity: 0, duration: 0.34, stagger: 0.06, clearProps: 'transform,opacity' }, 0.42)
+        .from('.hero-facts', { y: 8, opacity: 0, duration: 0.32, clearProps: 'transform,opacity' }, 0.54);
 
       if (portraitBlock) {
         heroTl.fromTo(
           portraitBlock,
           { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.65, ease: tokens.ease.out },
-          0.12
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.62, ease: tokens.ease.out },
+          0.1
         );
       }
 
@@ -326,102 +197,12 @@
         heroTl.fromTo(
           portraitRule,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.5, ease: tokens.ease.out },
-          0.36
+          { scaleX: 1, duration: 0.48, ease: tokens.ease.out },
+          0.34
         );
       }
-
-      if (roleSplit.lines.length) {
-        heroTl.from(
-          roleSplit.lines,
-          { yPercent: 110, opacity: 0, duration: 0.38, stagger: 0.05 },
-          0.38
-        );
-      }
-
-      if (leadSplit.lines.length) {
-        heroTl.from(
-          leadSplit.lines,
-          { yPercent: 108, opacity: 0, duration: 0.38, stagger: 0.06 },
-          0.48
-        );
-      }
-
-      heroTl
-        .from('.hero-honor', { y: 10, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0.56)
-        .from('.hero-cta .btn', { y: 12, opacity: 0, duration: 0.36, stagger: 0.06, clearProps: 'transform,opacity' }, 0.68)
-        .from('.hero-facts', { y: 8, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0.84);
 
       return heroTl;
-    }
-
-    // Desktop-only subtle portrait pointer parallax + magnetic CTA buttons
-    function bindHeroPointerEffects() {
-      const hero = document.querySelector('.hero');
-      const portraitImg = document.querySelector('.portrait-img');
-      const portraitLabel = document.querySelector('.portrait-label');
-      const ctaBtns = Array.from(document.querySelectorAll('.hero-cta .btn'));
-      const cleanups = [];
-
-      if (hero && portraitImg) {
-        const imgX = gsap.quickTo(portraitImg, 'x', { duration: 0.45, ease: 'power3.out' });
-        const imgY = gsap.quickTo(portraitImg, 'y', { duration: 0.45, ease: 'power3.out' });
-        const lblX = portraitLabel ? gsap.quickTo(portraitLabel, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
-        const lblY = portraitLabel ? gsap.quickTo(portraitLabel, 'y', { duration: 0.5, ease: 'power3.out' }) : null;
-
-        const onMove = e => {
-          const rect = hero.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          imgX(nx * 16);
-          imgY(ny * 10);
-          if (lblX && lblY) {
-            lblX(nx * -6);
-            lblY(ny * -4);
-          }
-        };
-        const onLeave = () => {
-          imgX(0);
-          imgY(0);
-          if (lblX && lblY) {
-            lblX(0);
-            lblY(0);
-          }
-        };
-        hero.addEventListener('pointermove', onMove, { passive: true });
-        hero.addEventListener('pointerleave', onLeave, { passive: true });
-        cleanups.push(() => {
-          hero.removeEventListener('pointermove', onMove);
-          hero.removeEventListener('pointerleave', onLeave);
-          gsap.set(portraitImg, { clearProps: 'transform' });
-          if (portraitLabel) gsap.set(portraitLabel, { clearProps: 'transform' });
-        });
-      }
-
-      ctaBtns.forEach(btn => {
-        const bx = gsap.quickTo(btn, 'x', { duration: 0.28, ease: 'power3.out' });
-        const by = gsap.quickTo(btn, 'y', { duration: 0.28, ease: 'power3.out' });
-        const onMove = e => {
-          const rect = btn.getBoundingClientRect();
-          const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-          const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-          bx(Math.max(-6, Math.min(6, nx * 6)));
-          by(Math.max(-4, Math.min(4, ny * 4)));
-        };
-        const onLeave = () => {
-          bx(0);
-          by(0);
-        };
-        btn.addEventListener('pointermove', onMove, { passive: true });
-        btn.addEventListener('pointerleave', onLeave, { passive: true });
-        cleanups.push(() => {
-          btn.removeEventListener('pointermove', onMove);
-          btn.removeEventListener('pointerleave', onLeave);
-          gsap.set(btn, { clearProps: 'transform' });
-        });
-      });
-
-      return () => cleanups.forEach(fn => fn());
     }
 
     // RCAgen diagram playback helper (works for both desktop & mobile SVGs)
@@ -765,35 +546,6 @@
       }
     });
 
-    mm.add('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      const heroCleanup = bindHeroPointerEffects();
-      // Cursor spotlight on project frames & profile cards (fine pointers only)
-      const spotCards = Array.from(document.querySelectorAll('.diagram-frame, .shot-frame, .profile-link'));
-      const cleanups = [];
-      spotCards.forEach(card => {
-        const onMove = e => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
-          card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
-          card.style.setProperty('--spot-o', '1');
-        };
-        const onLeave = () => {
-          card.style.setProperty('--spot-o', '0');
-        };
-        card.addEventListener('pointermove', onMove, { passive: true });
-        card.addEventListener('pointerleave', onLeave, { passive: true });
-        cleanups.push(() => {
-          card.removeEventListener('pointermove', onMove);
-          card.removeEventListener('pointerleave', onLeave);
-          card.style.removeProperty('--spot-o');
-        });
-      });
-      return () => {
-        if (typeof heroCleanup === 'function') heroCleanup();
-        cleanups.forEach(fn => fn());
-      };
-    });
-
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       document.querySelectorAll('[data-motion="stagger-group"]').forEach(group => bindStaggerGroup(group));
 
@@ -810,41 +562,12 @@
       });
       if (playDesktop) {
         if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(playDesktop);
-        const wrap = document.getElementById('rcagenDiagramWrap');
-        if (hasST && wrap) {
-          const totalSteps = (app.rcSteps || []).length || 6;
-          let activeStep = -1;
+        if (hasST && app.rcSvg) {
           window.ScrollTrigger.create({
-            trigger: wrap,
-            start: 'top 92px',
-            end: '+=900',
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            onEnter: () => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              activeStep = 0;
-              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(0);
-            },
-            onUpdate: self => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
-              if (idx !== activeStep) {
-                activeStep = idx;
-                if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(idx);
-              }
-            },
-            onLeave: () => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              activeStep = -1;
-              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
-              playDesktop();
-            },
-            onLeaveBack: () => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              activeStep = -1;
-              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
-            },
+            trigger: app.rcSvg,
+            start: 'top 82%',
+            once: true,
+            onEnter: playDesktop,
           });
         } else {
           playDesktop();
@@ -867,31 +590,6 @@
       if (playMobile) {
         if (typeof app.setRcReplayHandler === 'function') app.setRcReplayHandler(playMobile);
         if (hasST && app.rcSvgMobile) {
-          const totalSteps = (app.rcSteps || []).length || 6;
-          let activeStep = -1;
-          window.ScrollTrigger.create({
-            trigger: app.rcSvgMobile,
-            start: 'top 72%',
-            end: 'bottom 35%',
-            onUpdate: self => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              const idx = Math.min(totalSteps - 1, Math.floor(self.progress * totalSteps));
-              if (idx !== activeStep) {
-                activeStep = idx;
-                if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(idx);
-              }
-            },
-            onLeave: () => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              activeStep = -1;
-              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
-            },
-            onLeaveBack: () => {
-              if (typeof app.isRcStepLocked === 'function' && app.isRcStepLocked()) return;
-              activeStep = -1;
-              if (typeof app.applyRcStaticStep === 'function') app.applyRcStaticStep(-1);
-            },
-          });
           window.ScrollTrigger.create({
             trigger: app.rcSvgMobile,
             start: 'top 85%',
