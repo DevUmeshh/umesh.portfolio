@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Umesh Jadhav — Software Developer · Cloud &amp; DevOps</title>
-<meta name="description" content="Umesh Jadhav — Software Developer and final-year B.E. AI &amp; Data Science student (CGPA 9.5/10, Rank 1 SGPA 9.86) in Nashik, India. C++ (DSA), AWS, Terraform, CI/CD, and React.js.">
+<title>Umesh Jadhav — Cloud Console · Software Developer &amp; DevOps</title>
+<meta name="description" content="Umesh Jadhav — Software Developer and final-year B.E. AI &amp; Data Science student (CGPA 9.5/10, Rank 1 SGPA 9.86) in Nashik, India. AWS, Terraform, CI/CD, React.js, and C++ DSA.">
 <link rel="canonical" href="https://umeshportfolio-theta.vercel.app/">
 
 <meta name="theme-color" content="#F4F5F2" id="themeColorMeta">
@@ -16,7 +16,7 @@
       : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', t);
     var m = document.getElementById('themeColorMeta');
-    if (m) m.setAttribute('content', t === 'dark' ? '#0E1116' : '#F4F5F2');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0B0F17' : '#F4F5F2');
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
@@ -36,7 +36,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://umeshportfolio-theta.vercel.app/">
 <meta property="og:title" content="Umesh Jadhav — Software Developer · Cloud &amp; DevOps">
-<meta property="og:description" content="Final-year B.E. AI &amp; Data Science (CGPA 9.5/10). C++ (DSA), AWS, Terraform, CI/CD pipelines, Linux, and React.js.">
+<meta property="og:description" content="Final-year B.E. AI &amp; Data Science (CGPA 9.5/10). AWS, Terraform, CI/CD pipelines, React.js, and C++ DSA.">
 <meta property="og:image" content="https://umeshportfolio-theta.vercel.app/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Umesh Jadhav — Software Developer, Nashik, India">
@@ -44,7 +44,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Umesh Jadhav — Software Developer · Cloud &amp; DevOps">
-<meta name="twitter:description" content="C++ (DSA), AWS, Terraform, CI/CD pipelines, and full-stack web apps. CGPA 9.5/10.">
+<meta name="twitter:description" content="AWS, Terraform, CI/CD pipelines, React.js, and C++ DSA. CGPA 9.5/10.">
 <meta name="twitter:image" content="https://umeshportfolio-theta.vercel.app/assets/og-image.png">
 
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -85,21 +85,41 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- 1. BOOT INTRO ("terraform apply", < 1.3s, skippable, once per session) -->
+<div class="boot-overlay" id="bootOverlay" role="status" aria-live="polite" hidden>
+  <div class="boot-card t-mono">
+    <div class="boot-head">
+      <span class="boot-dot" aria-hidden="true"></span>
+      <span>umesh-cloud-console</span>
+      <button type="button" class="boot-skip" id="bootSkip">Skip</button>
+    </div>
+    <div class="boot-lines">
+      <p class="boot-line"><span class="b-prompt">$</span> terraform apply -auto-approve</p>
+      <p class="boot-line"><span class="b-plus">+</span> module.profile.umesh_jadhav</p>
+      <p class="boot-line"><span class="b-plus">+</span> module.projects[iac_sentinel, jalrakshya]</p>
+      <p class="boot-line b-done">Apply complete! Resources: 2 added, 0 destroyed.</p>
+    </div>
+    <div class="boot-track"><span id="bootBar"></span></div>
+  </div>
+</div>
+
+<!-- 2. NAVBAR -->
 <header class="site-nav" id="siteNav">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="wrap navbar">
-    <div class="nav-brand-group">
-      <a href="#top" class="brand" aria-label="Umesh Jadhav — Home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Umesh Jadhav</span>
-      </a>
-      <span class="nav-sec-indicator t-mono" id="navSecIndicator" aria-hidden="true"></span>
-    </div>
+    <a href="#top" class="brand" aria-label="Umesh Jadhav — Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Umesh Jadhav</span>
+      <span class="brand-env t-mono" aria-hidden="true">CONSOLE</span>
+    </a>
 
     <div class="nav-actions-mobile">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+      <button class="icon-btn" type="button" data-open-palette aria-label="Open command palette" title="Command palette">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
       </button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDrawer">
         <span></span><span></span><span></span>
@@ -107,67 +127,100 @@
     </div>
 
     <nav class="nav-links" id="navDrawer" aria-label="Primary navigation">
-      <a href="#projects" data-nav>Projects</a>
-      <a href="#experience" data-nav>Experience</a>
-      <a href="#stack" data-nav>Stack</a>
-      <a href="#achievements" data-nav>Achievements</a>
-      <a href="#about" data-nav>About</a>
-      <a href="#contact" data-nav>Contact</a>
-      <a href="assets/Umesh_Jadhav_Resume.pdf" class="nav-resume" download="Umesh_Jadhav_Resume.pdf">
-        <span>Résumé</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
-      </a>
-      <button class="theme-toggle nav-theme-desktop" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
-      </button>
+      <div class="nav-track" id="navTrack">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#projects" data-nav>Projects</a>
+        <a href="#experience" data-nav>Experience</a>
+        <a href="#stack" data-nav>Stack</a>
+        <a href="#achievements" data-nav>Achievements</a>
+        <a href="#about" data-nav>About</a>
+        <a href="#contact" data-nav>Contact</a>
+      </div>
+
+      <div class="nav-tools">
+        <button type="button" class="kbd-btn t-mono" data-open-palette aria-label="Open command palette (Ctrl+K)" title="Command palette (Ctrl+K)">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <a href="assets/Umesh_Jadhav_Resume.pdf" class="nav-resume" download="Umesh_Jadhav_Resume.pdf">
+          <span>Résumé</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn nav-theme-desktop" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z"/></svg>
+        </button>
+      </div>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- 3. HERO (Direction A: Architectural Blueprint Console) -->
   <section class="hero" id="top" aria-label="Introduction">
-    <div class="wrap">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <div class="wrap hero-wrap">
       <div class="grid-12 hero-grid">
         <div class="hero-copy">
-          <p class="hero-meta t-mono" data-motion-hero>
-            <span class="hero-dot" aria-hidden="true"></span>
+          <p class="hero-status t-mono" data-motion-hero>
+            <span class="status-dot" aria-hidden="true"></span>
             <span>Nashik, India</span>
-            <span class="hero-sep" aria-hidden="true">/</span>
+            <span class="status-sep" aria-hidden="true">/</span>
             <span>Open to internships &amp; full-time</span>
           </p>
 
-          <h1 class="t-display hero-name" aria-label="Umesh Jadhav" data-motion-hero>Umesh<br>Jadhav</h1>
+          <h1 class="t-display hero-name" aria-label="Umesh Jadhav" data-split-name="Umesh|Jadhav">
+            <span class="sr-only">Umesh Jadhav</span>
+            <span class="name-visual" aria-hidden="true">Umesh<br>Jadhav</span>
+          </h1>
 
-          <p class="hero-role" data-motion-hero>Software Developer &middot; Cloud &amp; DevOps</p>
+          <p class="hero-role t-mono" data-motion-hero data-scramble="Software Developer · Cloud &amp; DevOps">Software Developer &middot; Cloud &amp; DevOps</p>
 
-          <p class="hero-lead" data-motion-hero>Final-year B.E. AI &amp; Data Science student (CGPA 9.5/10) building AWS, Terraform, and full-stack systems with strong C++ DSA fundamentals. HackerRank 5-star in C++.</p>
+          <p class="hero-lead" data-motion-hero>Final-year B.E. AI &amp; Data Science student building AWS, Terraform, and full-stack systems with strong <span class="nw">C++&nbsp;DSA</span> fundamentals. HackerRank 5-star in <span class="nw">C++</span>.</p>
 
-          <a href="#achievements" class="hero-honor t-mono" data-motion-hero aria-label="Academic Rank 1, SGPA 9.86 and CGPA 9.5 out of 10 — view achievements">
-            <span class="hero-honor-bar" aria-hidden="true"></span>
-            <span class="hero-honor-text"><strong>Rank 1</strong> &middot; SGPA 9.86 &middot; CGPA 9.5/10</span>
-            <svg class="hero-honor-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <div class="kpi-strip" data-motion-hero aria-label="Academic and coding highlights">
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">Rank</span>
+              <span class="kpi-val kpi-val-accent">#1</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">SGPA</span>
+              <span class="kpi-val" data-count="9.86" data-decimals="2">9.86</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">CGPA</span>
+              <span class="kpi-val" data-count="9.5" data-decimals="1" data-suffix="/10">9.5/10</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label t-mono">HackerRank</span>
+              <span class="kpi-val">5&#9733; C++</span>
+            </div>
+          </div>
 
           <div class="hero-cta" data-motion-hero>
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-primary" data-magnetic>
               <span>View projects</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </a>
-            <a href="assets/Umesh_Jadhav_Resume.pdf" class="btn btn-secondary" download="Umesh_Jadhav_Resume.pdf">
+            <a href="assets/Umesh_Jadhav_Resume.pdf" class="btn btn-secondary" data-magnetic download="Umesh_Jadhav_Resume.pdf">
               <span>Download résumé</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M5 20h14"/></svg>
             </a>
+            <button type="button" class="btn btn-ghost t-mono" data-open-terminal aria-label="Open interactive console terminal">
+              <span>&gt;_ terminal</span>
+            </button>
           </div>
 
-          <div class="hero-facts" data-motion-hero>
-            <a href="#iac-sentinel" class="hero-fact-link">
-              <span class="t-mono hero-fact-label">Featured</span>
-              <span class="hero-fact-val">IaC Sentinel — Terraform Drift Detection<svg class="hero-fact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="hero-foot" data-motion-hero>
+            <a href="#iac-sentinel" class="featured-link">
+              <span class="t-mono featured-kicker">Featured</span>
+              <span>IaC Sentinel &mdash; Terraform Drift Detection</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <div class="hero-socials">
+            <div class="hero-socials t-mono">
               <a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="https://www.linkedin.com/in/umeshjadhav09" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">HackerRank</a>
@@ -176,439 +229,262 @@
         </div>
 
         <div class="hero-visual">
-          <div class="portrait-block" data-motion-hero>
-            <span class="portrait-rule" aria-hidden="true"></span>
-            <div class="portrait-label t-mono" aria-hidden="true">AWS &middot; TERRAFORM &middot; C++ DSA</div>
-            <img class="portrait-img" src="assets/umesh-cutout.webp" alt="Portrait of Umesh Jadhav" width="699" height="887" fetchpriority="high" decoding="async">
+          <div class="stage-tilt" data-tilt>
+            <div class="portrait-card" data-motion-hero>
+              <span class="portrait-rule" aria-hidden="true"></span>
+              <div class="portrait-topbar t-mono" aria-hidden="true">
+                <span>NODE &middot; PROFILE</span>
+                <span class="live-badge"><i class="live-dot"></i>ACTIVE</span>
+              </div>
+              <div class="outlined-bg-word" aria-hidden="true">
+                <span>DEV</span>
+                <span>OPS</span>
+              </div>
+              <img class="portrait-img" src="assets/umesh-cutout.webp" alt="Portrait of Umesh Jadhav" width="699" height="887" fetchpriority="high" decoding="async">
+            </div>
+
+            <div class="float-chip chip-aws t-mono" data-parallax="-12" aria-hidden="true">
+              <span class="chip-dot chip-dot-amber"></span>
+              <span>AWS</span>
+            </div>
+            <div class="float-chip chip-tf t-mono" data-parallax="14" aria-hidden="true">
+              <span class="chip-dot chip-dot-cobalt"></span>
+              <span>Terraform</span>
+            </div>
+            <div class="float-chip chip-cpp t-mono" data-parallax="-9" aria-hidden="true">
+              <span class="chip-dot chip-dot-ink"></span>
+              <span>C++&nbsp;DSA</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- 4. TRANSITION: GRID -> ISOMETRIC CLOUD ARCHITECTURE ON SCROLL -->
+  <section class="iso-band" id="architecture" aria-label="Cloud architecture layers transition">
+    <div class="wrap iso-wrap">
+      <div class="iso-head">
+        <span class="sec-kicker">Topology</span>
+        <p class="iso-caption t-mono">From infrastructure code to live user systems</p>
+      </div>
+      <div class="iso-stage" id="isoStage">
+        <div class="iso-plane" id="isoPlane" aria-hidden="true">
+          <div class="iso-layer iso-layer-1">
+            <span class="iso-tag t-mono">01 &middot; IaC &amp; CLOUD</span>
+            <div class="iso-nodes t-mono">
+              <span>Terraform</span>
+              <span>AWS EC2/S3/IAM</span>
+              <span>CloudWatch</span>
+            </div>
+          </div>
+          <div class="iso-layer iso-layer-2">
+            <span class="iso-tag t-mono">02 &middot; AUTOMATION &amp; API</span>
+            <div class="iso-nodes t-mono">
+              <span>GitHub PRs</span>
+              <span>CI/CD</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+          <div class="iso-layer iso-layer-3">
+            <span class="iso-tag t-mono">03 &middot; PRODUCT &amp; UI</span>
+            <div class="iso-nodes t-mono">
+              <span>React.js</span>
+              <span>Node + MongoDB</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROJECTS: PINNED STACKED CARDS + INTERACTIVE IAC SENTINEL DRIFT DEMO -->
   <section class="sec" id="projects" aria-labelledby="projects-heading">
     <div class="wrap">
       <div class="sec-header">
-        <span class="sec-kicker">01 &middot; Selected Work</span>
+        <span class="sec-kicker">01 &middot; Projects</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="projects-heading" data-reveal-heading data-motion="reveal-heading">Projects built end to end</h2>
+          <h2 class="t-h2" id="projects-heading" data-motion="reveal-heading">Systems built end to end</h2>
         </div>
-        <p class="sec-summary">Two production-minded systems — an AI-assisted Terraform drift remediation platform and a municipal groundwater monitoring app.</p>
+        <p class="sec-summary">AI-assisted Terraform drift remediation and a municipal groundwater platform deployed in production.</p>
       </div>
 
-      <!-- PROJECT 1: IaC Sentinel (Architecture-first full-width editorial layout) -->
-      <article class="proj-rcagen" id="iac-sentinel">
-        <div class="proj-head-grid grid-12">
-          <div class="proj-head-main">
-            <p class="proj-meta-line t-mono">
-              <span>DevOps &middot; IaC Platform</span>
-              <span class="meta-dot" aria-hidden="true"></span>
-              <span>Terraform + AWS + GitHub</span>
-            </p>
-            <h3 class="t-h3 proj-title">IaC Sentinel</h3>
-            <p class="proj-subtitle">AI-Assisted Terraform Drift Detection &amp; Remediation</p>
-          </div>
-          <div class="proj-head-actions">
+      <div class="projects-stack">
+        <!-- STACKED CARD 1: IAC SENTINEL (Full-width Case Study + Interactive Drift Demo) -->
+        <article class="proj-card proj-card-iac" id="iac-sentinel">
+          <div class="proj-card-head">
+            <div>
+              <p class="proj-meta-line t-mono">
+                <span>Case Study 01</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>Terraform &middot; AWS &middot; GitHub Pull Requests</span>
+              </p>
+              <h3 class="t-h3 proj-title">IaC Sentinel</h3>
+              <p class="proj-subtitle">AI-Assisted Terraform Drift Detection &amp; Remediation</p>
+            </div>
             <span class="proj-badge t-mono">Human-in-the-loop</span>
-            <button type="button" class="btn btn-secondary btn-sm" id="replayRcagen" aria-label="Replay flow — IaC Sentinel architecture diagram">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>Replay flow</span>
-            </button>
           </div>
-        </div>
 
-        <figure class="diagram-frame" id="rcagenDiagramWrap">
-          <div class="diagram-topbar">
-            <span class="t-mono diagram-caption-label">ARCHITECTURE &middot; DRIFT &rarr; REMEDIATION FLOW</span>
-            <span class="t-mono diagram-hint diagram-hint-desktop">Select a step or Replay flow</span>
-            <span class="t-mono diagram-hint diagram-hint-mobile">Tap a step or Replay flow</span>
-          </div>
-          <div class="diagram-scroll">
-            <svg class="rcagen-svg rcagen-svg-desktop" id="rcagenSvg" viewBox="0 0 960 328" role="img" aria-labelledby="iac-svg-title iac-svg-desc" tabindex="0">
-              <title id="iac-svg-title">IaC Sentinel Terraform Drift Detection Architecture Diagram</title>
-              <desc id="iac-svg-desc">IaC Sentinel compares expected Terraform configuration against actual AWS cloud resources inside the Drift Detector, explains differences and classifies risk with AI-assisted analysis, generates corrective Terraform code as a GitHub pull request, and gates every remediation under human approval.</desc>
-              <defs>
-                <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-              </defs>
-
-              <!-- Subtle drafting grid -->
-              <g class="dg-grid" aria-hidden="true">
-                <line x1="0" y1="82" x2="960" y2="82"/>
-                <line x1="0" y1="164" x2="960" y2="164"/>
-                <line x1="0" y1="246" x2="960" y2="246"/>
-                <line x1="240" y1="0" x2="240" y2="328"/>
-                <line x1="480" y1="0" x2="480" y2="328"/>
-                <line x1="720" y1="0" x2="720" y2="328"/>
-              </g>
-
-              <!-- Automation Pipeline Boundary -->
-              <rect class="dg-cf-box" x="228" y="34" width="710" height="260" rx="6"/>
-              <rect class="dg-cf-label-bg" x="246" y="22" width="286" height="24" rx="2"/>
-              <text class="dg-cf-label" x="256" y="38">IAC SENTINEL &middot; AUTOMATED PIPELINE</text>
-
-              <!-- Base connector rails -->
-              <g class="dg-connectors-base" aria-hidden="true">
-                <path d="M 186 98 L 214 98 L 214 148 L 254 148"/>
-                <path d="M 186 230 L 214 230 L 214 180 L 254 180"/>
-                <path d="M 414 164 L 444 164"/>
-                <path d="M 596 164 L 626 164"/>
-                <path d="M 768 164 L 798 164"/>
-              </g>
-
-              <!-- Animated connector paths -->
-              <g class="dg-connectors">
-                <path id="rc-edge-cf" class="dg-edge dg-edge-static" data-step-edge="terraform" d="M 186 98 L 214 98 L 214 148 L 254 148" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-s3" class="dg-edge dg-edge-static" data-step-edge="aws" d="M 186 230 L 214 230 L 214 180 L 254 180" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="detect" d="M 414 164 L 444 164" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="analyze" d="M 596 164 L 626 164" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="pr" d="M 768 164 L 798 164" marker-end="url(#arr-accent)"/>
-              </g>
-
-              <!-- Path labels -->
-              <text class="dg-edge-label" x="186" y="54" text-anchor="end">EXPECTED</text>
-              <text class="dg-edge-label" x="186" y="286" text-anchor="end">ACTUAL</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="429" y="148" text-anchor="middle">DIFF</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="611" y="148" text-anchor="middle">FIX</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="783" y="148" text-anchor="middle">GATE</text>
-
-              <!-- Nodes -->
-              <!-- 01 Terraform Config -->
-              <g class="dg-node dg-node-client" data-step-node="terraform">
-                <rect x="22" y="64" width="164" height="68" rx="4"/>
-                <rect class="dg-node-bar-ink" x="22" y="64" width="164" height="4" rx="2"/>
-                <text class="dg-node-title" x="104" y="96" text-anchor="middle">Terraform Config</text>
-                <text class="dg-node-sub" x="104" y="116" text-anchor="middle">Expected state</text>
-              </g>
-
-              <!-- 02 AWS Cloud -->
-              <g class="dg-node" data-step-node="aws">
-                <rect x="22" y="196" width="164" height="68" rx="4"/>
-                <rect class="dg-node-bar-muted" x="22" y="196" width="164" height="4" rx="2"/>
-                <text class="dg-node-title" x="104" y="228" text-anchor="middle">AWS Cloud</text>
-                <text class="dg-node-sub" x="104" y="248" text-anchor="middle">Actual resources</text>
-              </g>
-
-              <!-- 03 Drift Detector -->
-              <g class="dg-node" data-step-node="detect">
-                <rect x="256" y="122" width="158" height="84" rx="4"/>
-                <rect class="dg-node-bar-accent" x="256" y="122" width="158" height="4" rx="2"/>
-                <text class="dg-node-title" x="335" y="160" text-anchor="middle">Drift Detector</text>
-                <text class="dg-node-sub" x="335" y="180" text-anchor="middle">Compare resources</text>
-              </g>
-
-              <!-- 04 AI Analysis -->
-              <g class="dg-node" data-step-node="analyze">
-                <rect x="446" y="122" width="150" height="84" rx="4"/>
-                <rect class="dg-node-bar-accent" x="446" y="122" width="150" height="4" rx="2"/>
-                <text class="dg-node-title" x="521" y="160" text-anchor="middle">AI Analysis</text>
-                <text class="dg-node-sub" x="521" y="180" text-anchor="middle">Explain &amp; risk level</text>
-              </g>
-
-              <!-- 05 GitHub PR -->
-              <g class="dg-node" data-step-node="pr">
-                <rect x="628" y="122" width="140" height="84" rx="4"/>
-                <rect class="dg-node-bar-accent" x="628" y="122" width="140" height="4" rx="2"/>
-                <text class="dg-node-title" x="698" y="160" text-anchor="middle">GitHub PR</text>
-                <text class="dg-node-sub" x="698" y="180" text-anchor="middle">Corrective Terraform</text>
-              </g>
-
-              <!-- 06 Human Approval -->
-              <g class="dg-node" data-step-node="approval">
-                <rect x="800" y="122" width="126" height="84" rx="4"/>
-                <rect class="dg-node-bar-highlight" x="800" y="122" width="126" height="4" rx="2"/>
-                <text class="dg-node-title" x="863" y="156" text-anchor="middle">Human</text>
-                <text class="dg-node-title" x="863" y="174" text-anchor="middle">Approval</text>
-                <text class="dg-node-sub" x="863" y="193" text-anchor="middle">Remediation gate</text>
-              </g>
-
-              <!-- Request pulse dots -->
-              <circle class="dg-pulse" id="rcPulseStatic" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-              <circle class="dg-pulse" id="rcPulseApi" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-              <circle class="dg-pulse" id="rcPulseDdb" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-            </svg>
-
-            <!-- Vertical mobile architecture diagram -->
-            <svg class="rcagen-svg rcagen-svg-mobile" id="rcagenSvgMobile" viewBox="0 0 360 568" role="img" aria-labelledby="iac-m-title iac-m-desc" tabindex="0">
-              <title id="iac-m-title">IaC Sentinel Drift Detection Diagram (Vertical)</title>
-              <desc id="iac-m-desc">Expected Terraform configuration and actual AWS resources are compared in Drift Detector, analyzed with AI to classify risk, converted into corrective GitHub pull requests, and gated under human approval.</desc>
-              <defs>
-                <marker id="arr-accent-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-muted-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-              </defs>
-
-              <!-- Subtle drafting grid -->
-              <g class="dg-grid" aria-hidden="true">
-                <line x1="0" y1="112" x2="360" y2="112"/>
-                <line x1="0" y1="224" x2="360" y2="224"/>
-                <line x1="0" y1="336" x2="360" y2="336"/>
-                <line x1="0" y1="448" x2="360" y2="448"/>
-                <line x1="180" y1="0" x2="180" y2="568"/>
-              </g>
-
-              <!-- Pipeline Boundary -->
-              <rect class="dg-cf-box" x="14" y="106" width="332" height="446" rx="6"/>
-              <rect class="dg-cf-label-bg" x="112" y="95" width="136" height="22" rx="2"/>
-              <text class="dg-cf-label" x="180" y="110" text-anchor="middle">IAC SENTINEL</text>
-
-              <!-- Base rails -->
-              <g class="dg-connectors-base" aria-hidden="true">
-                <path d="M 94 76 L 94 128 L 154 128 L 154 146"/>
-                <path d="M 266 76 L 266 128 L 206 128 L 206 146"/>
-                <path d="M 180 208 L 180 248"/>
-                <path d="M 180 310 L 180 350"/>
-                <path d="M 180 412 L 180 452"/>
-              </g>
-
-              <!-- Animated edges -->
-              <g class="dg-connectors">
-                <path id="rc-m-edge-cf" class="dg-edge dg-edge-static" data-step-edge="terraform" d="M 94 76 L 94 128 L 154 128 L 154 146" marker-end="url(#arr-muted-m)"/>
-                <path id="rc-m-edge-s3" class="dg-edge dg-edge-static" data-step-edge="aws" d="M 266 76 L 266 128 L 206 128 L 206 146" marker-end="url(#arr-muted-m)"/>
-                <path id="rc-m-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="detect" d="M 180 208 L 180 248" marker-end="url(#arr-accent-m)"/>
-                <path id="rc-m-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="analyze" d="M 180 310 L 180 350" marker-end="url(#arr-accent-m)"/>
-                <path id="rc-m-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="pr" d="M 180 412 L 180 452" marker-end="url(#arr-accent-m)"/>
-              </g>
-
-              <!-- Mobile labels -->
-              <text class="dg-edge-label dg-edge-label-accent" x="190" y="233">DIFF</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="190" y="335">FIX</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="190" y="437">GATE</text>
-
-              <!-- Nodes -->
-              <g class="dg-node dg-node-client" data-step-node="terraform">
-                <rect x="20" y="14" width="148" height="62" rx="4"/>
-                <rect class="dg-node-bar-ink" x="20" y="14" width="148" height="4" rx="2"/>
-                <text class="dg-node-title" x="94" y="42" text-anchor="middle">Terraform Config</text>
-                <text class="dg-node-sub" x="94" y="60" text-anchor="middle">Expected state</text>
-              </g>
-
-              <g class="dg-node" data-step-node="aws">
-                <rect x="192" y="14" width="148" height="62" rx="4"/>
-                <rect class="dg-node-bar-muted" x="192" y="14" width="148" height="4" rx="2"/>
-                <text class="dg-node-title" x="266" y="42" text-anchor="middle">AWS Cloud</text>
-                <text class="dg-node-sub" x="266" y="60" text-anchor="middle">Actual resources</text>
-              </g>
-
-              <g class="dg-node" data-step-node="detect">
-                <rect x="52" y="148" width="256" height="60" rx="4"/>
-                <rect class="dg-node-bar-accent" x="52" y="148" width="256" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="176" text-anchor="middle">Drift Detector</text>
-                <text class="dg-node-sub" x="180" y="194" text-anchor="middle">Compare expected vs actual</text>
-              </g>
-
-              <g class="dg-node" data-step-node="analyze">
-                <rect x="52" y="250" width="256" height="60" rx="4"/>
-                <rect class="dg-node-bar-accent" x="52" y="250" width="256" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="278" text-anchor="middle">AI Analysis</text>
-                <text class="dg-node-sub" x="180" y="296" text-anchor="middle">Explain diff &amp; risk level</text>
-              </g>
-
-              <g class="dg-node" data-step-node="pr">
-                <rect x="52" y="352" width="256" height="60" rx="4"/>
-                <rect class="dg-node-bar-accent" x="52" y="352" width="256" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="380" text-anchor="middle">GitHub Pull Request</text>
-                <text class="dg-node-sub" x="180" y="398" text-anchor="middle">Corrective Terraform code</text>
-              </g>
-
-              <g class="dg-node" data-step-node="approval">
-                <rect x="52" y="454" width="256" height="68" rx="4"/>
-                <rect class="dg-node-bar-highlight" x="52" y="454" width="256" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="484" text-anchor="middle">Human Approval Gate</text>
-                <text class="dg-node-sub" x="180" y="504" text-anchor="middle">Review before remediation</text>
-              </g>
-
-              <text class="dg-edge-label" x="180" y="541" text-anchor="middle">AUTOMATED PIPELINE</text>
-
-              <!-- Pulse dots -->
-              <circle class="dg-pulse" id="rcPulseStaticM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-              <circle class="dg-pulse" id="rcPulseApiM" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-              <circle class="dg-pulse" id="rcPulseDdbM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
-            </svg>
-          </div>
-          <div class="diagram-step-nav t-mono" role="group" aria-label="Inspect IaC Sentinel drift detection steps">
-            <button type="button" class="step-pill" data-rc-step-btn="0" aria-pressed="false"><span class="sp-num">01</span><span>Terraform</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="1" aria-pressed="false"><span class="sp-num">02</span><span>AWS Cloud</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="2" aria-pressed="false"><span class="sp-num">03</span><span>Drift Detect</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="3" aria-pressed="false"><span class="sp-num">04</span><span>AI Analysis</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="4" aria-pressed="false"><span class="sp-num">05</span><span>GitHub PR</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="5" aria-pressed="false"><span class="sp-num">06</span><span>Approval</span></button>
-          </div>
-          <div class="diagram-step-bar t-mono" id="rcagenStepBar" aria-live="polite">
-            <span class="diagram-step-idx" id="rcagenStepIdx">FLOW</span>
-            <span class="diagram-step-caption" id="rcagenStepCaption">Compares Terraform config to live AWS resources, explains drift with risk levels, and opens corrective GitHub PRs under human approval.</span>
-            <span class="diagram-step-progress" id="rcagenStepProgress" aria-hidden="true"></span>
-          </div>
-          <figcaption class="diagram-legend t-mono">
-            <span><i class="leg-line leg-muted" aria-hidden="true"></i>State inputs</span>
-            <span><i class="leg-line leg-accent" aria-hidden="true"></i>Analysis &amp; PR flow</span>
-            <span><i class="leg-dot" aria-hidden="true"></i>Drift signal</span>
-            <span><i class="leg-dash" aria-hidden="true"></i>IaC Sentinel pipeline</span>
-          </figcaption>
-        </figure>
-
-        <div class="proj-spec grid-12">
-          <div class="proj-spec-col">
-            <h4 class="spec-label t-mono">Drift Detection</h4>
-            <p>Compares the expected Terraform configuration against actual AWS cloud resources to surface configuration drift early.</p>
-          </div>
-          <div class="proj-spec-col">
-            <h4 class="spec-label t-mono">AI Analysis &amp; Remediation</h4>
-            <p>Explains each detected difference and classifies its risk level to prioritize fixes. Automatically generates corrective Terraform code and GitHub pull requests while keeping every remediation under human approval.</p>
-          </div>
-          <div class="proj-spec-col proj-spec-stack">
-            <h4 class="spec-label t-mono">Stack</h4>
-            <ul class="mono-tags">
-              <li>Terraform</li>
-              <li>AWS</li>
-              <li>GitHub Pull Requests</li>
-              <li>AI-Assisted Analysis</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 2: JalRakshya (Asymmetric 7/5 screenshot + narrative layout) -->
-      <article class="proj-jal grid-12" id="jalrakshya">
-        <div class="proj-jal-media">
-          <figure class="shot-frame">
-            <div class="shot-bar t-mono">
-              <span>jal-rakshya.vercel.app</span>
-              <span class="shot-status"><i class="shot-dot" aria-hidden="true"></i>Live</span>
+          <!-- Interactive Labelled Workflow Demo -->
+          <div class="drift-demo" id="driftDemo" aria-label="Interactive simulation of IaC Sentinel drift detection and remediation">
+            <div class="drift-bar">
+              <div class="drift-bar-left t-mono">
+                <span class="drift-pill" id="driftStateBadge" data-state="synced">IN SYNC</span>
+                <span class="drift-label">SIMULATED WORKFLOW DEMO</span>
+              </div>
+              <div class="drift-controls">
+                <button type="button" class="btn btn-sm btn-amber" id="btnDriftAction">Introduce drift</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btnDriftReset" disabled>Reset</button>
+              </div>
             </div>
-            <div class="shot-media">
-              <img src="assets/projects/jalrakshya.webp" alt="Screenshot of the JalRakshya groundwater monitoring web application showing Nashik district station counts and location search" width="1280" height="800" loading="lazy" decoding="async">
+
+            <div class="drift-grid">
+              <!-- Live diff console -->
+              <div class="drift-console t-mono" aria-live="polite">
+                <div class="dc-head">
+                  <span>resource: aws_security_group.app</span>
+                  <span id="dcStepCount">STEP 0 / 4</span>
+                </div>
+                <pre class="dc-body" id="dcOutput"><code># Expected Terraform state matches live AWS resources.
+ingress {
+  from_port   = 443
+  to_port     = 443
+  cidr_blocks = ["10.0.0.0/16"]  # private VPC
+}
+# Status: No configuration drift detected.</code></pre>
+              </div>
+
+              <!-- Pipeline Step Nodes -->
+              <ol class="drift-steps t-mono" id="driftSteps">
+                <li data-ds="1">
+                  <span class="ds-idx">01</span>
+                  <div class="ds-copy">
+                    <strong>Drift Detected</strong>
+                    <span>Compare Terraform config vs actual AWS resource</span>
+                  </div>
+                </li>
+                <li data-ds="2">
+                  <span class="ds-idx">02</span>
+                  <div class="ds-copy">
+                    <strong>AI Analysis</strong>
+                    <span>Explains difference &amp; classifies risk level</span>
+                  </div>
+                </li>
+                <li data-ds="3">
+                  <span class="ds-idx">03</span>
+                  <div class="ds-copy">
+                    <strong>GitHub Pull Request</strong>
+                    <span>Generates corrective Terraform code automatically</span>
+                  </div>
+                </li>
+                <li data-ds="4">
+                  <span class="ds-idx">04</span>
+                  <div class="ds-copy">
+                    <strong>Human Approval Gate</strong>
+                    <span>Reviewed &amp; approved before remediation applies</span>
+                  </div>
+                </li>
+              </ol>
             </div>
-          </figure>
-        </div>
-
-        <div class="proj-jal-info">
-          <p class="proj-meta-line t-mono">
-            <span>Mar 2026 – Present</span>
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span>Deployed on Vercel</span>
-          </p>
-          <h3 class="t-h3 proj-title">JalRakshya</h3>
-          <p class="proj-subtitle">Groundwater Monitoring &amp; Decision Support System</p>
-
-          <p class="exp-note">Sold the solution to a <strong>Nashik Municipal Corporation department</strong> for monitoring backend groundwater data.</p>
-
-          <div class="proj-block">
-            <h4 class="spec-label t-mono">What I built</h4>
-            <p>Water level tracking, weather integration, alerts, and groundwater level prediction powered by REST APIs, paired with responsive, interactive dashboards deployed on Vercel for clear decision support.</p>
+            <p class="drift-note t-mono">Interactive illustration using an example security-group diff; illustrates the real IaC Sentinel workflow (expected state &rarr; drift &rarr; AI explanation &amp; risk &rarr; corrective PR &rarr; human approval).</p>
           </div>
 
-          <div class="proj-block">
-            <h4 class="spec-label t-mono">Stack</h4>
-            <ul class="mono-tags">
-              <li>React.js</li>
-              <li>Node.js</li>
-              <li>Express.js</li>
-              <li>MongoDB</li>
-              <li>REST APIs</li>
-              <li>Vercel</li>
-            </ul>
+          <div class="proj-spec grid-12">
+            <div class="proj-spec-col">
+              <h4 class="spec-label t-mono">Problem</h4>
+              <p>Manual console edits cause live AWS resources to drift away from declared Terraform configuration, making infrastructure brittle and hard to audit.</p>
+            </div>
+            <div class="proj-spec-col">
+              <h4 class="spec-label t-mono">Architecture</h4>
+              <p>Compares expected Terraform config against actual cloud state, runs AI-assisted analysis to explain each diff and classify risk, and opens corrective GitHub pull requests.</p>
+            </div>
+            <div class="proj-spec-col">
+              <h4 class="spec-label t-mono">Result</h4>
+              <p>Turns drift triage into prioritized, reviewable Terraform fixes — keeping every remediation strictly under human approval before applying changes.</p>
+            </div>
           </div>
 
-          <div class="proj-actions">
-            <a href="https://jal-rakshya.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              <span>Live demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-            <a href="https://github.com/DevUmeshh/jal-rakshya" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-              <span>GitHub repo</span>
-            </a>
+          <ul class="mono-tags proj-tags">
+            <li>Terraform</li>
+            <li>AWS</li>
+            <li>GitHub Pull Requests</li>
+            <li>AI-Assisted Analysis</li>
+          </ul>
+        </article>
+
+        <!-- STACKED CARD 2: JALRAKSHYA -->
+        <article class="proj-card proj-card-jal" id="jalrakshya">
+          <div class="proj-jal grid-12">
+            <div class="proj-jal-media">
+              <figure class="shot-frame">
+                <div class="shot-bar t-mono">
+                  <span>jal-rakshya.vercel.app</span>
+                  <span class="shot-status"><i class="shot-dot" aria-hidden="true"></i>Live</span>
+                </div>
+                <div class="shot-media">
+                  <img src="assets/projects/jalrakshya.webp" alt="Screenshot of the JalRakshya groundwater monitoring web application showing Nashik district station counts and location search" width="1280" height="800" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </div>
+
+            <div class="proj-jal-info">
+              <p class="proj-meta-line t-mono">
+                <span>Case Study 02</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>Mar 2026 &ndash; Present</span>
+              </p>
+              <h3 class="t-h3 proj-title">JalRakshya</h3>
+              <p class="proj-subtitle">Groundwater Monitoring &amp; Decision Support System</p>
+
+              <p class="highlight-note">Sold the solution to a <strong>Nashik Municipal Corporation department</strong> for monitoring backend groundwater data.</p>
+
+              <p class="proj-body-copy">Developed water level tracking, weather integration, alerts, and groundwater level prediction using REST APIs. Built and deployed responsive, interactive dashboards on Vercel for clear decision support.</p>
+
+              <ul class="mono-tags">
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>REST APIs</li>
+                <li>Vercel</li>
+              </ul>
+
+              <div class="proj-actions">
+                <a href="https://jal-rakshya.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-magnetic>
+                  <span>Live demo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <a href="https://github.com/DevUmeshh/jal-rakshya" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                  <span>GitHub repo</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- 6. EXPERIENCE & COMMUNITY (Line draws on scroll, nodes light up) -->
   <section class="sec" id="experience" aria-labelledby="experience-heading">
     <div class="wrap">
       <div class="sec-header">
-        <span class="sec-kicker">02 &middot; Experience</span>
+        <span class="sec-kicker">02 &middot; Experience &amp; Community</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="experience-heading" data-reveal-heading data-motion="reveal-heading">Shipping cloud &amp; CI/CD workflows</h2>
+          <h2 class="t-h2" id="experience-heading" data-motion="reveal-heading">Shipping cloud workflows &amp; community</h2>
         </div>
-        <p class="sec-summary">Hands-on internships managing AWS infrastructure, Linux automation, and repeatable release pipelines.</p>
+        <p class="sec-summary">On-site AWS DevOps internships and hybrid community design leadership at GDG Nashik.</p>
       </div>
 
-      <!-- DevOps Lifecycle Pipeline (SVG line draws on scroll) -->
-      <div class="pipeline-wrap" id="pipelineWrap" aria-label="DevOps lifecycle pipeline: code, build, test, deploy, monitor">
-        <div class="pipeline-head t-mono">
-          <span>DEVOPS LIFECYCLE</span>
-          <span>code &rarr; build &rarr; test &rarr; deploy &rarr; monitor</span>
-        </div>
-        <svg class="pipeline-svg" viewBox="0 0 960 116" role="img" aria-labelledby="pipe-title">
-          <title id="pipe-title">DevOps lifecycle from code to build, test, deploy, and monitor</title>
-          <line class="pipe-rail" x1="88" y1="36" x2="872" y2="36"/>
-          <line class="pipe-progress" id="pipeProgress" x1="88" y1="36" x2="872" y2="36"/>
-          <g class="pipe-stage" data-pipe-stage="0" transform="translate(88, 36)">
-            <circle class="pipe-node-bg" r="14"/>
-            <circle class="pipe-node-dot" r="5"/>
-            <text class="pipe-index" y="38" text-anchor="middle">01</text>
-            <text class="pipe-label" y="58" text-anchor="middle">Code</text>
-          </g>
-          <g class="pipe-stage" data-pipe-stage="1" transform="translate(284, 36)">
-            <circle class="pipe-node-bg" r="14"/>
-            <circle class="pipe-node-dot" r="5"/>
-            <text class="pipe-index" y="38" text-anchor="middle">02</text>
-            <text class="pipe-label" y="58" text-anchor="middle">Build</text>
-          </g>
-          <g class="pipe-stage" data-pipe-stage="2" transform="translate(480, 36)">
-            <circle class="pipe-node-bg" r="14"/>
-            <circle class="pipe-node-dot" r="5"/>
-            <text class="pipe-index" y="38" text-anchor="middle">03</text>
-            <text class="pipe-label" y="58" text-anchor="middle">Test</text>
-          </g>
-          <g class="pipe-stage" data-pipe-stage="3" transform="translate(676, 36)">
-            <circle class="pipe-node-bg" r="14"/>
-            <circle class="pipe-node-dot" r="5"/>
-            <text class="pipe-index" y="38" text-anchor="middle">04</text>
-            <text class="pipe-label" y="58" text-anchor="middle">Deploy</text>
-          </g>
-          <g class="pipe-stage" data-pipe-stage="4" transform="translate(872, 36)">
-            <circle class="pipe-node-bg" r="14"/>
-            <circle class="pipe-node-dot pipe-node-amber" r="5"/>
-            <text class="pipe-index" y="38" text-anchor="middle">05</text>
-            <text class="pipe-label" y="58" text-anchor="middle">Monitor</text>
-          </g>
-          <circle class="pipe-packet" id="pipePacket" cx="88" cy="36" r="5.5" opacity="0" aria-hidden="true"/>
-        </svg>
-
-        <!-- Compact mobile vertical pipeline -->
-        <div class="pipeline-mobile-wrap" id="pipelineMobileWrap">
-          <span class="pm-rail-base" aria-hidden="true"></span>
-          <span class="pm-rail-progress" id="pipeMobileProgress" aria-hidden="true"></span>
-          <span class="pm-packet" id="pipeMobilePacket" aria-hidden="true"></span>
-          <ol class="pipeline-mobile">
-            <li data-pm-stage="0"><span class="pm-node"></span><span class="t-mono pm-idx">01</span><span class="pm-name">Code</span></li>
-            <li data-pm-stage="1"><span class="pm-node"></span><span class="t-mono pm-idx">02</span><span class="pm-name">Build</span></li>
-            <li data-pm-stage="2"><span class="pm-node"></span><span class="t-mono pm-idx">03</span><span class="pm-name">Test</span></li>
-            <li data-pm-stage="3"><span class="pm-node"></span><span class="t-mono pm-idx">04</span><span class="pm-name">Deploy</span></li>
-            <li data-pm-stage="4"><span class="pm-node pm-node-amber"></span><span class="t-mono pm-idx">05</span><span class="pm-name">Monitor</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- Timeline Rows -->
       <div class="exp-list" id="expList">
         <span class="exp-rail-base" aria-hidden="true"></span>
         <span class="exp-rail-progress" id="expRailProgress" aria-hidden="true"></span>
-        <article class="exp-row grid-12">
+
+        <article class="exp-row grid-12" data-exp-node>
           <div class="exp-when">
-            <span class="t-mono exp-date">Jan 2026 – Feb 2026</span>
+            <span class="t-mono exp-date">Jan 2026 &ndash; Feb 2026</span>
             <span class="t-mono exp-loc">Nashik, On-site</span>
           </div>
           <div class="exp-body">
@@ -621,9 +497,9 @@
           </div>
         </article>
 
-        <article class="exp-row grid-12">
+        <article class="exp-row grid-12" data-exp-node>
           <div class="exp-when">
-            <span class="t-mono exp-date">Aug 2025 – Oct 2025</span>
+            <span class="t-mono exp-date">Aug 2025 &ndash; Oct 2025</span>
             <span class="t-mono exp-loc">Nashik, On-site</span>
           </div>
           <div class="exp-body">
@@ -637,7 +513,7 @@
           </div>
         </article>
 
-        <article class="exp-row grid-12">
+        <article class="exp-row grid-12" data-exp-node>
           <div class="exp-when">
             <span class="t-mono exp-date">Community &amp; Open Source</span>
             <span class="t-mono exp-loc">Nashik, Hybrid</span>
@@ -655,215 +531,187 @@
     </div>
   </section>
 
-  <!-- STACK -->
+  <!-- 7. STACK: INTERACTIVE NODE GRAPH -->
   <section class="sec" id="stack" aria-labelledby="stack-heading">
     <div class="wrap">
       <div class="sec-header">
-        <span class="sec-kicker">03 &middot; Stack</span>
+        <span class="sec-kicker">03 &middot; Stack Graph</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="stack-heading" data-reveal-heading data-motion="reveal-heading">Tools &amp; fundamentals</h2>
+          <h2 class="t-h2" id="stack-heading" data-motion="reveal-heading">Interactive dependency map</h2>
         </div>
-        <p class="sec-summary">Organized by layer — from cloud infrastructure and automation to full-stack web apps and core CS.</p>
+        <p class="sec-summary">Select any tool to highlight the projects and initiatives powered by it.</p>
       </div>
 
-      <div class="stack-ledger" data-motion="stagger-group">
-        <!-- 01 Cloud & Deployment -->
-        <div class="stack-group grid-12">
-          <div class="stack-group-head">
-            <span class="t-mono stack-idx">01</span>
-            <h3 class="t-h3 stack-group-name">Cloud &amp; Deployment</h3>
-          </div>
-          <ul class="stack-rows">
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              </span>
-              <span class="stack-name">AWS</span>
-              <span class="stack-note t-mono">EC2, S3, IAM, CloudWatch, Lambda, CloudFront</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 12v10M12 12 3 7M12 12l9-5"/></svg>
-              </span>
-              <span class="stack-name">Terraform</span>
-              <span class="stack-note t-mono">Infrastructure as Code &amp; drift detection</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"/></svg>
-              </span>
-              <span class="stack-name">CI/CD pipelines</span>
-              <span class="stack-note t-mono">Automated release workflows</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></svg>
-              </span>
-              <span class="stack-name">Linux</span>
-              <span class="stack-note t-mono">Shell scripting &amp; automation</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18L12 4Z"/></svg>
-              </span>
-              <span class="stack-name">Vercel</span>
-              <span class="stack-note t-mono">Frontend &amp; dashboard deployment</span>
-            </li>
-          </ul>
+      <div class="graph-shell" id="stackGraph">
+        <div class="graph-toolbar t-mono">
+          <span>TOOL &rarr; PROJECT TOPOLOGY</span>
+          <button type="button" class="graph-reset" id="graphReset">Clear selection</button>
         </div>
 
-        <!-- 02 Web & Tools -->
-        <div class="stack-group grid-12">
-          <div class="stack-group-head">
-            <span class="t-mono stack-idx">02</span>
-            <h3 class="t-h3 stack-group-name">Web &amp; Tools</h3>
-          </div>
-          <ul class="stack-rows">
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
-              </span>
-              <span class="stack-name">React.js</span>
-              <span class="stack-note t-mono">Interactive dashboards &amp; UI</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8M8 15h8M4 6h16v12H4z"/></svg>
-              </span>
-              <span class="stack-name">Node.js &amp; Express</span>
-              <span class="stack-note t-mono">REST APIs &amp; backend services</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5v1.5a4 4 0 0 1-4 4H8.5"/></svg>
-              </span>
-              <span class="stack-name">Git &amp; GitHub</span>
-              <span class="stack-note t-mono">Version control &amp; pull requests</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              </span>
-              <span class="stack-name">Figma &amp; Canva</span>
-              <span class="stack-note t-mono">Visual strategy &amp; event assets</span>
-            </li>
-          </ul>
-        </div>
+        <div class="graph-layout">
+          <div class="graph-cols">
+            <!-- Left column: Skills / Tools -->
+            <div class="graph-group" aria-label="Tools and skills">
+              <span class="graph-col-label t-mono">Skills &amp; Infrastructure</span>
+              <div class="node-list" id="toolNodes">
+                <button type="button" class="g-node" data-tool="aws" data-projects="iac,arrow,sumago">AWS <span class="g-sub">EC2/S3/IAM/CW</span></button>
+                <button type="button" class="g-node" data-tool="terraform" data-projects="iac">Terraform <span class="g-sub">IaC</span></button>
+                <button type="button" class="g-node" data-tool="cicd" data-projects="iac,arrow,sumago">CI/CD <span class="g-sub">Pipelines</span></button>
+                <button type="button" class="g-node" data-tool="linux" data-projects="arrow,sumago">Linux <span class="g-sub">Shell scripting</span></button>
+                <button type="button" class="g-node" data-tool="react" data-projects="jal">React.js <span class="g-sub">Dashboards</span></button>
+                <button type="button" class="g-node" data-tool="node" data-projects="jal">Node &amp; Express <span class="g-sub">REST APIs</span></button>
+                <button type="button" class="g-node" data-tool="mongo" data-projects="jal">MongoDB <span class="g-sub">Database</span></button>
+                <button type="button" class="g-node" data-tool="vercel" data-projects="jal">Vercel <span class="g-sub">Hosting</span></button>
+                <button type="button" class="g-node" data-tool="git" data-projects="iac,jal,arrow,sumago">Git &amp; GitHub <span class="g-sub">PRs &amp; VCS</span></button>
+                <button type="button" class="g-node" data-tool="figma" data-projects="gdg">Figma &amp; Canva <span class="g-sub">Design</span></button>
+                <button type="button" class="g-node" data-tool="cpp" data-projects="hr">C++ (DSA) <span class="g-sub">5&#9733; Badge</span></button>
+                <button type="button" class="g-node" data-tool="sql" data-projects="hr">Python &amp; MySQL <span class="g-sub">Core CS</span></button>
+              </div>
+            </div>
 
-        <!-- 03 DSA & Core CS -->
-        <div class="stack-group grid-12">
-          <div class="stack-group-head">
-            <span class="t-mono stack-idx">03</span>
-            <h3 class="t-h3 stack-group-name">DSA &amp; Core CS</h3>
+            <!-- Right column: Connected Projects / Roles -->
+            <div class="graph-group" aria-label="Related projects and roles">
+              <span class="graph-col-label t-mono">Related Systems &amp; Work</span>
+              <div class="target-list" id="targetNodes">
+                <a href="#iac-sentinel" class="g-target" data-project="iac">
+                  <span class="t-mono gt-kicker">Project</span>
+                  <strong>IaC Sentinel</strong>
+                  <span class="gt-desc">Terraform drift detection &rarr; GitHub PRs</span>
+                </a>
+                <a href="#jalrakshya" class="g-target" data-project="jal">
+                  <span class="t-mono gt-kicker">Project &middot; NMC</span>
+                  <strong>JalRakshya</strong>
+                  <span class="gt-desc">Groundwater monitoring &amp; dashboards</span>
+                </a>
+                <a href="#experience" class="g-target" data-project="arrow">
+                  <span class="t-mono gt-kicker">Internship</span>
+                  <strong>Arrow Technologies</strong>
+                  <span class="gt-desc">DevOps (AWS) &amp; Linux release automation</span>
+                </a>
+                <a href="#experience" class="g-target" data-project="sumago">
+                  <span class="t-mono gt-kicker">Internship</span>
+                  <strong>Sumago Infotech</strong>
+                  <span class="gt-desc">CI/CD pipelines &amp; core AWS infra</span>
+                </a>
+                <a href="#experience" class="g-target" data-project="gdg">
+                  <span class="t-mono gt-kicker">Community</span>
+                  <strong>GDG Nashik</strong>
+                  <span class="gt-desc">Design Co-Lead &middot; DevFest Nashik 2026</span>
+                </a>
+                <a href="#achievements" class="g-target" data-project="hr">
+                  <span class="t-mono gt-kicker">Verified</span>
+                  <strong>HackerRank &amp; Core CS</strong>
+                  <span class="gt-desc">5-star C++, Python &amp; SQL (Basic&ndash;Adv)</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <ul class="stack-rows">
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M6 15v6M18 15v6M6 15l6-6 6 6"/><circle cx="12" cy="9" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="18" cy="15" r="2"/></svg>
-              </span>
-              <span class="stack-name">C++ (DSA)</span>
-              <span class="stack-note t-mono">HackerRank 5-star badge</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-4 1-4 3v3h8V6c0-2-1-3-4-3Z"/><path d="M12 21c3 0 4-1 4-3v-3H8v3c0 2 1 3 4 3Z"/><path d="M3 12c0-2 1-3 3-3h12c2 0 3 1 3 3s-1 3-3 3H6c-2 0-3-1-3-3Z"/></svg>
-              </span>
-              <span class="stack-name">Python</span>
-              <span class="stack-note t-mono">Programming &amp; scripting</span>
-            </li>
-            <li class="stack-row">
-              <span class="stack-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
-              </span>
-              <span class="stack-name">MySQL &amp; SQL</span>
-              <span class="stack-note t-mono">SQL query writing (Intermediate)</span>
-            </li>
-          </ul>
+
+          <!-- Dynamic connection readout -->
+          <div class="graph-readout t-mono" id="graphReadout" aria-live="polite">
+            Select a skill node above to inspect its connected projects and internships.
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACHIEVEMENTS -->
+  <!-- 8. ACHIEVEMENTS: BENTO GRID, SPOTLIGHT BORDERS, SHINE ON RANK 1 -->
   <section class="sec" id="achievements" aria-labelledby="achievements-heading">
     <div class="wrap">
       <div class="sec-header">
         <span class="sec-kicker">04 &middot; Achievements</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="achievements-heading" data-reveal-heading data-motion="reveal-heading">Recognition &amp; milestones</h2>
+          <h2 class="t-h2" id="achievements-heading" data-motion="reveal-heading">Recognition &amp; credentials</h2>
         </div>
-        <p class="sec-summary">Select any photo to enlarge. Use arrow keys to step through or Escape to close.</p>
+        <p class="sec-summary">Academic Rank 1, hackathon wins, verified coding badges, and certifications. Select photos to enlarge.</p>
       </div>
 
-      <div class="ach-editorial grid-12">
-        <!-- Primary wide photo -->
-        <figure class="ach-card ach-card-lg">
+      <div class="bento-grid">
+        <!-- Bento 1: Rank 1 Photo (with subtle shine sweep) -->
+        <figure class="bento-card bento-rank bento-shine" data-spot>
           <button type="button" class="ach-trigger" data-lightbox-index="0" aria-label="Enlarge photo: Academic Rank 1, SGPA 9.86, AY 2025–26">
             <img src="assets/achievements/ach-3.webp" alt="Umesh Jadhav awarded the TE Topper medal with Academic Rank 1 and SGPA 9.86 for AY 2025–26 Sem I" width="1200" height="580" loading="lazy" decoding="async">
             <span class="ach-zoom t-mono" aria-hidden="true">Enlarge</span>
           </button>
-          <figcaption class="ach-cap">
-            <span class="t-mono ach-when">3rd Year &middot; A.Y. 2025–26 (Sem I)</span>
-            <p class="ach-title">Academic Rank 1 — SGPA <span class="cgpa-num" data-count-to="9.86">9.86</span></p>
+          <figcaption class="bento-cap">
+            <span class="t-mono bento-kicker">3rd Year &middot; A.Y. 2025&ndash;26 (Sem I)</span>
+            <p class="bento-title">Academic Rank 1 &mdash; SGPA <span class="tabnum" data-count="9.86" data-decimals="2">9.86</span></p>
           </figcaption>
         </figure>
 
-        <!-- Secondary stage photo -->
-        <figure class="ach-card ach-card-sm">
+        <!-- Bento 2: 2nd Prize Hacktoberfest -->
+        <div class="bento-card bento-hack" data-spot>
+          <span class="t-mono bento-kicker">Hackathon &middot; 2nd Prize</span>
+          <p class="bento-big">02</p>
+          <p class="bento-title">Hacktoberfest Hack Day Nashik</p>
+          <p class="bento-meta t-mono">Hustler Hive (MLH)</p>
+        </div>
+
+        <!-- Bento 3: Crickathon Finalist -->
+        <div class="bento-card bento-crick" data-spot>
+          <span class="t-mono bento-kicker">National Hackathon</span>
+          <p class="bento-title">Crickathon 2026 Finalist</p>
+          <p class="bento-meta t-mono">Team Leader</p>
+        </div>
+
+        <!-- Bento 4: JIT Stage Photo -->
+        <figure class="bento-card bento-stage" data-spot>
           <button type="button" class="ach-trigger" data-lightbox-index="1" aria-label="Enlarge photo: Felicitated on stage at JIT Nashik annual event">
             <img src="assets/achievements/ach-1.webp" alt="Umesh Jadhav felicitated on stage at JIT Nashik's annual event" width="1000" height="750" loading="lazy" decoding="async">
             <span class="ach-zoom t-mono" aria-hidden="true">Enlarge</span>
           </button>
-          <figcaption class="ach-cap">
-            <span class="t-mono ach-when">JIT Nashik</span>
-            <p class="ach-title">Felicitated on stage at annual event</p>
+          <figcaption class="bento-cap">
+            <span class="t-mono bento-kicker">JIT Nashik</span>
+            <p class="bento-title">Felicitated on stage at annual event</p>
           </figcaption>
         </figure>
-      </div>
 
-      <!-- Verified milestones strip -->
-      <div class="milestones-grid grid-12" data-motion="stagger-group">
-        <div class="milestone-card">
-          <span class="t-mono milestone-kicker">Hackathon</span>
-          <p class="milestone-title">2nd Prize — Hacktoberfest Hack Day Nashik</p>
-          <p class="milestone-meta t-mono">Hustler Hive (MLH)</p>
-        </div>
-        <div class="milestone-card">
-          <span class="t-mono milestone-kicker">National Hackathon</span>
-          <p class="milestone-title">Crickathon 2026 Finalist</p>
-          <p class="milestone-meta t-mono">Team Leader</p>
-        </div>
-        <div class="milestone-card">
-          <span class="t-mono milestone-kicker">HackerRank</span>
-          <p class="milestone-title">5-Star C++ Badge</p>
-          <p class="milestone-meta t-mono">Python, SQL (Basic–Adv) &amp; JS (Basic)</p>
+        <!-- Bento 5: HackerRank + Certifications -->
+        <div class="bento-card bento-certs" data-spot>
+          <span class="t-mono bento-kicker">Verified &amp; Certified</span>
+          <ul class="cert-list">
+            <li><strong>HackerRank 5&#9733; C++</strong> &mdash; Python (Basic), SQL (Basic, Intermediate, Advanced), JavaScript (Basic)</li>
+            <li><strong>Cloud Computing</strong> &mdash; NPTEL</li>
+            <li><strong>Data Structures in C++</strong> &mdash; Scaler Topics (2026)</li>
+          </ul>
+          <div class="bento-links t-mono">
+            <a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">HackerRank &rarr;</a>
+            <a href="https://leetcode.com/u/DevUmeshh/" target="_blank" rel="noopener noreferrer">LeetCode &rarr;</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT & EDUCATION -->
+  <!-- 9. ABOUT: WORD-BY-WORD SCROLL HIGHLIGHT -->
   <section class="sec" id="about" aria-labelledby="about-heading">
     <div class="wrap">
       <div class="sec-header">
         <span class="sec-kicker">05 &middot; About &amp; Education</span>
         <div class="sec-title-wrap">
-          <h2 class="t-h2" id="about-heading" data-reveal-heading data-motion="reveal-heading">Background &amp; credentials</h2>
+          <h2 class="t-h2" id="about-heading" data-motion="reveal-heading">Background &amp; credentials</h2>
         </div>
       </div>
 
       <div class="about-grid grid-12">
         <div class="about-left">
-          <p class="about-bio">Software Developer and final-year B.E. AI &amp; Data Science student (CGPA 9.5/10) skilled in C++ (DSA), Python, SQL (MySQL), and React.js — with internship experience in AWS, DevOps, CI/CD pipelines, and Linux shell scripting.</p>
+          <p class="about-highlight" id="wordHighlight">Software Developer and final-year B.E. AI &amp; Data Science student (CGPA 9.5/10) skilled in C++ DSA, Python, SQL, and React.js — with AWS, Terraform, CI/CD, and Linux automation experience turning ideas into reliable production systems.</p>
+        </div>
 
+        <div class="about-right">
           <dl class="about-facts">
             <div>
               <dt class="t-mono">B.E. AI &amp; DS</dt>
-              <dd>JES's ITMR, Nashik &mdash; SPPU <span class="t-mono about-date">(2023–2027) &middot; CGPA 9.5/10</span></dd>
+              <dd>JES's ITMR, Nashik &mdash; SPPU <span class="t-mono about-date">(2023&ndash;2027) &middot; CGPA 9.5/10</span></dd>
+            </div>
+            <div>
+              <dt class="t-mono">Honor</dt>
+              <dd>Academic Rank 1 <span class="t-mono about-date">(SGPA 9.86)</span></dd>
             </div>
             <div>
               <dt class="t-mono">SSC (10th)</dt>
-              <dd>Maltibai Kulkarni Vidyalaya <span class="t-mono about-date">(2020–2021) &middot; 92%</span></dd>
+              <dd>Maltibai Kulkarni Vidyalaya <span class="t-mono about-date">(2020&ndash;2021) &middot; 92%</span></dd>
             </div>
             <div>
               <dt class="t-mono">Location</dt>
@@ -875,77 +723,22 @@
             </div>
           </dl>
         </div>
-
-        <div class="about-right">
-          <div class="honor-box">
-            <span class="honor-bar" aria-hidden="true"></span>
-            <span class="t-mono honor-kicker">Academic Honor</span>
-            <p class="honor-title">Academic Rank 1 — SGPA 9.86</p>
-          </div>
-
-          <div class="cert-block">
-            <h3 class="spec-label t-mono">Certifications</h3>
-            <ul class="cert-list">
-              <li>Cloud Computing — NPTEL</li>
-              <li>Data Structures in C++ — Scaler Topics (2026)</li>
-              <li>HackerRank Verified — Python (Basic), SQL (Basic, Intermediate, Advanced) &amp; JavaScript (Basic)</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- CODING PROFILES -->
-  <section class="sec" id="profiles" aria-labelledby="profiles-heading">
-    <div class="wrap">
-      <div class="sec-header">
-        <span class="sec-kicker">06 &middot; Coding Profiles</span>
-        <div class="sec-title-wrap">
-          <h2 class="t-h2" id="profiles-heading" data-reveal-heading data-motion="reveal-heading">Problem solving</h2>
-        </div>
-      </div>
-
-      <div class="profiles-grid grid-12" data-motion="stagger-group">
-        <a class="profile-link" href="https://leetcode.com/u/DevUmeshh/" target="_blank" rel="noopener noreferrer">
-          <span class="profile-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 11.5l6.5 6.5"/><path d="M10.5 11.5H20"/><path d="M16 7.5a7.5 7.5 0 1 0 0 9"/></svg>
-          </span>
-          <span class="profile-body">
-            <span class="profile-top">
-              <strong class="profile-name">LeetCode</strong>
-              <span class="t-mono profile-handle">@DevUmeshh</span>
-            </span>
-            <span class="profile-desc">Data structures and algorithms practice in C++.</span>
-          </span>
-          <svg class="profile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-
-        <a class="profile-link" href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">
-          <span class="profile-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Z"/><path d="M9 8.5v7M15 8.5v7M9 12h6"/></svg>
-          </span>
-          <span class="profile-body">
-            <span class="profile-top">
-              <strong class="profile-name">HackerRank</strong>
-              <span class="t-mono profile-handle">@umeshjadhav09</span>
-            </span>
-            <span class="profile-desc">5-star C++ badge; verified Python, SQL (Basic–Advanced) &amp; JS certifications.</span>
-          </span>
-          <svg class="profile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
+  <!-- 10. CONTACT + FOOTER: GIANT "LET'S BUILD" KINETIC TYPE -->
   <section class="sec sec-contact" id="contact" aria-labelledby="contact-heading">
     <div class="wrap">
+      <span class="sec-kicker">06 &middot; Contact</span>
+      <h2 class="kinetic-heading" id="contact-heading" aria-label="Let's build">
+        <span class="kinetic-line" id="kineticLine1">LET&rsquo;S</span>
+        <span class="kinetic-line kinetic-accent" id="kineticLine2">BUILD</span>
+      </h2>
+
       <div class="contact-grid grid-12">
         <div class="contact-main">
-          <span class="sec-kicker">07 &middot; Contact</span>
-          <h2 class="t-h2 contact-heading" id="contact-heading" data-reveal-heading data-motion="reveal-heading">Open to Cloud &amp; Software roles</h2>
-          <p class="contact-sub">Available for internships and full-time opportunities. Reach out directly by email.</p>
+          <p class="contact-sub">Open to internships and full-time Software Developer, Cloud &amp; DevOps roles. Reach out directly by email or phone.</p>
 
           <div class="email-row">
             <a href="mailto:umeshrajput24196@gmail.com" class="contact-email">umeshrajput24196@gmail.com</a>
@@ -960,7 +753,7 @@
           <p class="contact-phone t-mono">
             <a href="tel:+919309900501">+91 9309900501</a>
             <span class="meta-dot" aria-hidden="true"></span>
-            <span>Nashik, Maharashtra, India</span>
+            <button type="button" class="inline-term-btn t-mono" data-open-terminal>Open mini terminal &gt;_</button>
           </p>
           <p class="sr-only" id="copyStatus" aria-live="polite"></p>
         </div>
@@ -968,34 +761,10 @@
         <div class="contact-links-col">
           <h3 class="spec-label t-mono">Elsewhere</h3>
           <ul class="social-rows">
-            <li>
-              <a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer">
-                <span>GitHub</span>
-                <span class="t-mono social-handle">DevUmeshh</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/umeshjadhav09" target="_blank" rel="noopener noreferrer">
-                <span>LinkedIn</span>
-                <span class="t-mono social-handle">in/umeshjadhav09</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer">
-                <span>HackerRank</span>
-                <span class="t-mono social-handle">@umeshjadhav09</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/umsh.e1/" target="_blank" rel="noopener noreferrer">
-                <span>Instagram</span>
-                <span class="t-mono social-handle">@umsh.e1</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </li>
+            <li><a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="t-mono social-handle">DevUmeshh</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/umeshjadhav09" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="t-mono social-handle">in/umeshjadhav09</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://www.hackerrank.com/profile/umeshjadhav09" target="_blank" rel="noopener noreferrer"><span>HackerRank</span><span class="t-mono social-handle">@umeshjadhav09</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://leetcode.com/u/DevUmeshh/" target="_blank" rel="noopener noreferrer"><span>LeetCode</span><span class="t-mono social-handle">@DevUmeshh</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           </ul>
         </div>
       </div>
@@ -1006,13 +775,10 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span><strong>Umesh Jadhav</strong> — Software Developer &middot; Cloud &amp; DevOps</span>
-    <div class="footer-right">
-      <span class="t-mono">Nashik, India &middot; &copy; <span id="footerYear">2026</span></span>
-      <a href="#top" class="back-to-top t-mono" aria-label="Back to top">
-        <span>Top</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-      </a>
+    <span><strong>Umesh Jadhav</strong> &mdash; Cloud Console &middot; Software Developer &amp; DevOps</span>
+    <div class="footer-right t-mono">
+      <span>Nashik, India &middot; &copy; <span id="footerYear">2027</span></span>
+      <a href="#top" class="back-to-top" aria-label="Back to top">Top &uarr;</a>
     </div>
   </div>
 </footer>
@@ -1023,8 +789,8 @@
   <div class="lightbox-panel" role="document">
     <div class="lightbox-bar">
       <span class="t-mono lightbox-counter" id="lightboxCounter">1 / 2</span>
-      <button type="button" class="lightbox-btn" id="lightboxClose" data-lightbox-close aria-label="Close enlarged photo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <button type="button" class="icon-btn" id="lightboxClose" data-lightbox-close aria-label="Close enlarged photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="lightbox-stage">
@@ -1033,14 +799,46 @@
     <div class="lightbox-foot">
       <p class="lightbox-caption" id="lightboxCaption"></p>
       <div class="lightbox-nav">
-        <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Previous photo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <button type="button" class="icon-btn" id="lightboxPrev" aria-label="Previous photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Next photo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <button type="button" class="icon-btn" id="lightboxNext" aria-label="Next photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 11A. CTRL+K COMMAND PALETTE -->
+<div class="modal-layer" id="paletteModal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="modal-backdrop" data-close-palette></div>
+  <div class="palette-panel">
+    <div class="palette-input-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="paletteInput" placeholder="Jump to section or run command..." autocomplete="off" spellcheck="false" aria-label="Search commands">
+      <button type="button" class="esc-pill t-mono" data-close-palette>ESC</button>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- 11B. MINI CLOUD CONSOLE TERMINAL -->
+<div class="modal-layer" id="terminalModal" role="dialog" aria-modal="true" aria-label="Interactive cloud console terminal" hidden>
+  <div class="modal-backdrop" data-close-terminal></div>
+  <div class="terminal-panel t-mono">
+    <div class="term-bar">
+      <span class="boot-dot" aria-hidden="true"></span>
+      <span>umesh@cloud-console:~</span>
+      <button type="button" class="esc-pill" data-close-terminal>Close</button>
+    </div>
+    <div class="term-log" id="termLog" aria-live="polite">
+      <p class="term-muted">Type <span class="term-cmd">help</span> to list available commands: projects, experience, stack, resume, contact, theme, clear.</p>
+    </div>
+    <form class="term-form" id="termForm" autocomplete="off">
+      <span class="b-prompt" aria-hidden="true">$</span>
+      <input type="text" id="termInput" placeholder="help" spellcheck="false" aria-label="Terminal command input">
+    </form>
   </div>
 </div>
 
