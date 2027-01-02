@@ -1943,7 +1943,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 }
 
-/* ============ ACHIEVEMENTS (Editorial 1 large + 2 stacked + Lightbox) ============ */
+/* ============ ACHIEVEMENTS (Balanced 2-photo editorial layout + Lightbox) ============ */
 .ach-editorial {
   align-items: stretch;
   row-gap: var(--s-3);
@@ -1956,7 +1956,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
   border-radius: var(--r-md);
   background: var(--surface-raised);
   overflow: hidden;
-  transition: border-color var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
 }
 
 .ach-card:hover {
@@ -1964,40 +1965,43 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .ach-card-lg {
-  grid-column: span 8;
-  align-self: start;
+  grid-column: span 7;
 }
 
-.ach-side {
-  grid-column: 9 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
+.ach-card-sm {
+  grid-column: 8 / -1;
 }
 
 .ach-trigger {
   position: relative;
   display: block;
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 240px;
   overflow: hidden;
   background: var(--surface);
-  flex: none;
 }
 
 .ach-card-lg .ach-trigger {
-  aspect-ratio: 1200 / 580;
-}
-
-.ach-card-sm .ach-trigger {
   aspect-ratio: 16 / 9;
 }
 
+.ach-card-sm .ach-trigger {
+  aspect-ratio: 16 / 11;
+}
+
 .ach-trigger img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  transition: transform 280ms var(--ease);
+  object-position: center 24%;
+  transition: transform 320ms var(--ease);
+}
+
+.ach-card-lg .ach-trigger img {
+  object-position: 96% 26%;
 }
 
 .ach-trigger:hover img,
@@ -2016,11 +2020,18 @@ html[data-theme="dark"] .icon-moon { display: none; }
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.ach-trigger:hover .ach-zoom {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ach-cap {
   padding: var(--s-2) var(--s-3);
   border-top: 1px solid var(--line);
+  flex: none;
 }
 
 .ach-when {
@@ -2042,20 +2053,26 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 @media (max-width: 1023px) {
   .ach-card-lg {
-    grid-column: 1 / -1;
+    grid-column: span 4;
   }
-  .ach-side {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-2);
+  .ach-card-sm {
+    grid-column: 5 / -1;
+  }
+  .ach-card-lg .ach-trigger,
+  .ach-card-sm .ach-trigger {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
   }
 }
 
 @media (max-width: 639px) {
-  .ach-side {
-    grid-template-columns: 1fr;
-    gap: var(--s-3);
+  .ach-card-lg,
+  .ach-card-sm {
+    grid-column: 1 / -1;
+  }
+  .ach-card-lg .ach-trigger,
+  .ach-card-sm .ach-trigger {
+    aspect-ratio: 16 / 10;
   }
   .ach-cap {
     padding: var(--s-2);
