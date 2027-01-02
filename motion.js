@@ -450,15 +450,14 @@
         });
         tl = gsap.timeline();
         if (edgeMap[ids.cf]) tl.to(edgeMap[ids.cf].el, { strokeDashoffset: 0, duration: 0.42, ease: tokens.ease.soft }, 0);
-        if (edgeMap[ids.s3]) tl.to(edgeMap[ids.s3].el, { strokeDashoffset: 0, duration: 0.3, ease: tokens.ease.soft }, 0.32);
-        if (edgeMap[ids.apigw]) tl.to(edgeMap[ids.apigw].el, { strokeDashoffset: 0, duration: 0.42, ease: tokens.ease.soft }, 0.12);
-        if (edgeMap[ids.lambda]) tl.to(edgeMap[ids.lambda].el, { strokeDashoffset: 0, duration: 0.3, ease: tokens.ease.soft }, 0.48);
-        if (edgeMap[ids.bedrock]) tl.to(edgeMap[ids.bedrock].el, { strokeDashoffset: 0, duration: 0.32, ease: tokens.ease.soft }, 0.72);
-        if (edgeMap[ids.ddb]) tl.to(edgeMap[ids.ddb].el, { strokeDashoffset: 0, duration: 0.32, ease: tokens.ease.soft }, 0.78);
+        if (edgeMap[ids.s3]) tl.to(edgeMap[ids.s3].el, { strokeDashoffset: 0, duration: 0.42, ease: tokens.ease.soft }, 0.08);
+        if (edgeMap[ids.apigw]) tl.to(edgeMap[ids.apigw].el, { strokeDashoffset: 0, duration: 0.34, ease: tokens.ease.soft }, 0.42);
+        if (edgeMap[ids.lambda]) tl.to(edgeMap[ids.lambda].el, { strokeDashoffset: 0, duration: 0.34, ease: tokens.ease.soft }, 0.72);
+        if (edgeMap[ids.bedrock]) tl.to(edgeMap[ids.bedrock].el, { strokeDashoffset: 0, duration: 0.34, ease: tokens.ease.soft }, 1.02);
 
-        travelAlong(pulseStatic, [ids.cf, ids.s3], edgeMap, 1.1, tl, 0.75);
-        travelAlong(pulseApi, [ids.apigw, ids.lambda, ids.bedrock], edgeMap, 1.45, tl, 0.95);
-        travelAlong(pulseDdb, [ids.ddb], edgeMap, 0.65, tl, 1.85);
+        travelAlong(pulseStatic, [ids.cf], edgeMap, 0.7, tl, 0.12);
+        travelAlong(pulseDdb, [ids.s3], edgeMap, 0.7, tl, 0.2);
+        travelAlong(pulseApi, [ids.apigw, ids.lambda, ids.bedrock], edgeMap, 1.3, tl, 0.62);
       };
     }
 

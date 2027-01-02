@@ -163,9 +163,9 @@
           </div>
 
           <div class="hero-facts" data-motion-hero>
-            <a href="#rcagen" class="hero-fact-link">
+            <a href="#iac-sentinel" class="hero-fact-link">
               <span class="t-mono hero-fact-label">Featured</span>
-              <span class="hero-fact-val">RCAgen — AWS Serverless + Bedrock<svg class="hero-fact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              <span class="hero-fact-val">IaC Sentinel — Terraform Drift Detection<svg class="hero-fact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
             <div class="hero-socials">
               <a href="https://github.com/DevUmeshh" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -194,24 +194,24 @@
         <div class="sec-title-wrap">
           <h2 class="t-h2" id="projects-heading" data-reveal-heading data-motion="reveal-heading">Projects built end to end</h2>
         </div>
-        <p class="sec-summary">Two systems taken from architecture to working software — a serverless AWS automation tool and a full-stack monitoring platform.</p>
+        <p class="sec-summary">Two production-minded systems — an AI-assisted Terraform drift remediation platform and a municipal groundwater monitoring app.</p>
       </div>
 
-      <!-- PROJECT 1: RCAgen (Architecture-first full-width editorial layout) -->
-      <article class="proj-rcagen" id="rcagen">
+      <!-- PROJECT 1: IaC Sentinel (Architecture-first full-width editorial layout) -->
+      <article class="proj-rcagen" id="iac-sentinel">
         <div class="proj-head-grid grid-12">
           <div class="proj-head-main">
             <p class="proj-meta-line t-mono">
-              <span>Mar 2026 – May 2026</span>
+              <span>DevOps &middot; IaC Platform</span>
               <span class="meta-dot" aria-hidden="true"></span>
-              <span>Arrow Technologies and Solutions</span>
+              <span>Terraform + AWS + GitHub</span>
             </p>
-            <h3 class="t-h3 proj-title">RCAgen</h3>
-            <p class="proj-subtitle">Automated Root Cause Analysis for AWS Cloud Failures</p>
+            <h3 class="t-h3 proj-title">IaC Sentinel</h3>
+            <p class="proj-subtitle">AI-Assisted Terraform Drift Detection &amp; Remediation</p>
           </div>
           <div class="proj-head-actions">
-            <span class="proj-badge t-mono">Serverless AWS</span>
-            <button type="button" class="btn btn-secondary btn-sm" id="replayRcagen" aria-label="Replay flow — RCAgen architecture diagram">
+            <span class="proj-badge t-mono">Human-in-the-loop</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="replayRcagen" aria-label="Replay flow — IaC Sentinel architecture diagram">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
               <span>Replay flow</span>
             </button>
@@ -220,14 +220,14 @@
 
         <figure class="diagram-frame" id="rcagenDiagramWrap">
           <div class="diagram-topbar">
-            <span class="t-mono diagram-caption-label">ARCHITECTURE &middot; REQUEST FLOW</span>
-            <span class="t-mono diagram-hint diagram-hint-desktop">Tap diagram or Replay flow</span>
-            <span class="t-mono diagram-hint diagram-hint-mobile">Tap diagram or Replay flow</span>
+            <span class="t-mono diagram-caption-label">ARCHITECTURE &middot; DRIFT &rarr; REMEDIATION FLOW</span>
+            <span class="t-mono diagram-hint diagram-hint-desktop">Select a step or Replay flow</span>
+            <span class="t-mono diagram-hint diagram-hint-mobile">Tap a step or Replay flow</span>
           </div>
           <div class="diagram-scroll">
-            <svg class="rcagen-svg rcagen-svg-desktop" id="rcagenSvg" viewBox="0 0 960 364" role="img" aria-labelledby="rcagen-svg-title rcagen-svg-desc" tabindex="0">
-              <title id="rcagen-svg-title">RCAgen Serverless AWS Architecture Diagram</title>
-              <desc id="rcagen-svg-desc">A browser loads the frontend through CloudFront and Amazon S3, and submits incident details through API Gateway to AWS Lambda, which invokes Amazon Bedrock to generate the Root Cause Analysis report and stores report history in DynamoDB. AWS CloudFormation provisions all cloud resources.</desc>
+            <svg class="rcagen-svg rcagen-svg-desktop" id="rcagenSvg" viewBox="0 0 960 328" role="img" aria-labelledby="iac-svg-title iac-svg-desc" tabindex="0">
+              <title id="iac-svg-title">IaC Sentinel Terraform Drift Detection Architecture Diagram</title>
+              <desc id="iac-svg-desc">IaC Sentinel compares expected Terraform configuration against actual AWS cloud resources inside the Drift Detector, explains differences and classifies risk with AI-assisted analysis, generates corrective Terraform code as a GitHub pull request, and gates every remediation under human approval.</desc>
               <defs>
                 <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                   <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -239,112 +239,104 @@
 
               <!-- Subtle drafting grid -->
               <g class="dg-grid" aria-hidden="true">
-                <line x1="0" y1="92" x2="960" y2="92"/>
-                <line x1="0" y1="182" x2="960" y2="182"/>
-                <line x1="0" y1="272" x2="960" y2="272"/>
-                <line x1="240" y1="0" x2="240" y2="364"/>
-                <line x1="480" y1="0" x2="480" y2="364"/>
-                <line x1="720" y1="0" x2="720" y2="364"/>
+                <line x1="0" y1="82" x2="960" y2="82"/>
+                <line x1="0" y1="164" x2="960" y2="164"/>
+                <line x1="0" y1="246" x2="960" y2="246"/>
+                <line x1="240" y1="0" x2="240" y2="328"/>
+                <line x1="480" y1="0" x2="480" y2="328"/>
+                <line x1="720" y1="0" x2="720" y2="328"/>
               </g>
 
-              <!-- CloudFormation Provisioning Boundary -->
-              <rect class="dg-cf-box" x="218" y="28" width="720" height="312" rx="6"/>
-              <rect class="dg-cf-label-bg" x="236" y="16" width="332" height="24" rx="2"/>
-              <text class="dg-cf-label" x="248" y="32">AWS CLOUDFORMATION &middot; PROVISIONS STACK</text>
+              <!-- Automation Pipeline Boundary -->
+              <rect class="dg-cf-box" x="228" y="34" width="710" height="260" rx="6"/>
+              <rect class="dg-cf-label-bg" x="246" y="22" width="286" height="24" rx="2"/>
+              <text class="dg-cf-label" x="256" y="38">IAC SENTINEL &middot; AUTOMATED PIPELINE</text>
 
-              <!-- Base connector rails (always visible subtly for fallback/clarity) -->
+              <!-- Base connector rails -->
               <g class="dg-connectors-base" aria-hidden="true">
-                <path d="M 160 164 L 194 164 L 194 102 L 254 102"/>
-                <path d="M 420 102 L 496 102"/>
-                <path d="M 160 198 L 194 198 L 194 238 L 254 238"/>
-                <path d="M 420 238 L 496 238"/>
-                <path d="M 664 238 L 702 238 L 702 188 L 736 188"/>
-                <path d="M 664 238 L 702 238 L 702 284 L 736 284"/>
+                <path d="M 186 98 L 214 98 L 214 148 L 254 148"/>
+                <path d="M 186 230 L 214 230 L 214 180 L 254 180"/>
+                <path d="M 414 164 L 444 164"/>
+                <path d="M 596 164 L 626 164"/>
+                <path d="M 768 164 L 798 164"/>
               </g>
 
               <!-- Animated connector paths -->
               <g class="dg-connectors">
-                <path id="rc-edge-cf" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 160 164 L 194 164 L 194 102 L 254 102" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-s3" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 420 102 L 496 102" marker-end="url(#arr-muted)"/>
-                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="apigw" d="M 160 198 L 194 198 L 194 238 L 254 238" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="lambda" d="M 420 238 L 496 238" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="bedrock" d="M 664 238 L 702 238 L 702 188 L 736 188" marker-end="url(#arr-accent)"/>
-                <path id="rc-edge-ddb" class="dg-edge dg-edge-api" data-step-edge="dynamodb" d="M 664 238 L 702 238 L 702 284 L 736 284" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-cf" class="dg-edge dg-edge-static" data-step-edge="terraform" d="M 186 98 L 214 98 L 214 148 L 254 148" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-s3" class="dg-edge dg-edge-static" data-step-edge="aws" d="M 186 230 L 214 230 L 214 180 L 254 180" marker-end="url(#arr-muted)"/>
+                <path id="rc-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="detect" d="M 414 164 L 444 164" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="analyze" d="M 596 164 L 626 164" marker-end="url(#arr-accent)"/>
+                <path id="rc-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="pr" d="M 768 164 L 798 164" marker-end="url(#arr-accent)"/>
               </g>
 
               <!-- Path labels -->
-              <text class="dg-edge-label" x="184" y="92" text-anchor="end">GET UI</text>
-              <text class="dg-edge-label" x="458" y="92" text-anchor="middle">ORIGIN</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="208" y="274" text-anchor="end">POST /rca</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="458" y="228" text-anchor="middle">INVOKE</text>
+              <text class="dg-edge-label" x="186" y="54" text-anchor="end">EXPECTED</text>
+              <text class="dg-edge-label" x="186" y="286" text-anchor="end">ACTUAL</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="429" y="148" text-anchor="middle">DIFF</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="611" y="148" text-anchor="middle">FIX</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="783" y="148" text-anchor="middle">GATE</text>
 
               <!-- Nodes -->
-              <!-- Browser -->
-              <g class="dg-node dg-node-client" data-step-node="browser">
-                <rect x="24" y="138" width="136" height="86" rx="4"/>
-                <rect class="dg-node-bar-ink" x="24" y="138" width="136" height="4" rx="2"/>
-                <text class="dg-node-title" x="92" y="178" text-anchor="middle">Browser</text>
-                <text class="dg-node-sub" x="92" y="198" text-anchor="middle">Incident form &amp; UI</text>
+              <!-- 01 Terraform Config -->
+              <g class="dg-node dg-node-client" data-step-node="terraform">
+                <rect x="22" y="64" width="164" height="68" rx="4"/>
+                <rect class="dg-node-bar-ink" x="22" y="64" width="164" height="4" rx="2"/>
+                <text class="dg-node-title" x="104" y="96" text-anchor="middle">Terraform Config</text>
+                <text class="dg-node-sub" x="104" y="116" text-anchor="middle">Expected state</text>
               </g>
 
-              <!-- CloudFront -->
-              <g class="dg-node" data-step-node="cloudfront">
-                <rect x="256" y="64" width="164" height="76" rx="4"/>
-                <rect class="dg-node-bar-muted" x="256" y="64" width="164" height="4" rx="2"/>
-                <text class="dg-node-title" x="338" y="100" text-anchor="middle">CloudFront</text>
-                <text class="dg-node-sub" x="338" y="120" text-anchor="middle">CDN frontend delivery</text>
+              <!-- 02 AWS Cloud -->
+              <g class="dg-node" data-step-node="aws">
+                <rect x="22" y="196" width="164" height="68" rx="4"/>
+                <rect class="dg-node-bar-muted" x="22" y="196" width="164" height="4" rx="2"/>
+                <text class="dg-node-title" x="104" y="228" text-anchor="middle">AWS Cloud</text>
+                <text class="dg-node-sub" x="104" y="248" text-anchor="middle">Actual resources</text>
               </g>
 
-              <!-- S3 -->
-              <g class="dg-node" data-step-node="cloudfront">
-                <rect x="498" y="64" width="166" height="76" rx="4"/>
-                <rect class="dg-node-bar-muted" x="498" y="64" width="166" height="4" rx="2"/>
-                <text class="dg-node-title" x="581" y="100" text-anchor="middle">Amazon S3</text>
-                <text class="dg-node-sub" x="581" y="120" text-anchor="middle">Static frontend assets</text>
+              <!-- 03 Drift Detector -->
+              <g class="dg-node" data-step-node="detect">
+                <rect x="256" y="122" width="158" height="84" rx="4"/>
+                <rect class="dg-node-bar-accent" x="256" y="122" width="158" height="4" rx="2"/>
+                <text class="dg-node-title" x="335" y="160" text-anchor="middle">Drift Detector</text>
+                <text class="dg-node-sub" x="335" y="180" text-anchor="middle">Compare resources</text>
               </g>
 
-              <!-- API Gateway -->
-              <g class="dg-node" data-step-node="apigw">
-                <rect x="256" y="200" width="164" height="76" rx="4"/>
-                <rect class="dg-node-bar-accent" x="256" y="200" width="164" height="4" rx="2"/>
-                <text class="dg-node-title" x="338" y="236" text-anchor="middle">API Gateway</text>
-                <text class="dg-node-sub" x="338" y="256" text-anchor="middle">REST endpoint</text>
+              <!-- 04 AI Analysis -->
+              <g class="dg-node" data-step-node="analyze">
+                <rect x="446" y="122" width="150" height="84" rx="4"/>
+                <rect class="dg-node-bar-accent" x="446" y="122" width="150" height="4" rx="2"/>
+                <text class="dg-node-title" x="521" y="160" text-anchor="middle">AI Analysis</text>
+                <text class="dg-node-sub" x="521" y="180" text-anchor="middle">Explain &amp; risk level</text>
               </g>
 
-              <!-- Lambda -->
-              <g class="dg-node" data-step-node="lambda">
-                <rect x="498" y="200" width="166" height="76" rx="4"/>
-                <rect class="dg-node-bar-accent" x="498" y="200" width="166" height="4" rx="2"/>
-                <text class="dg-node-title" x="581" y="236" text-anchor="middle">AWS Lambda</text>
-                <text class="dg-node-sub" x="581" y="256" text-anchor="middle">Serverless handler</text>
+              <!-- 05 GitHub PR -->
+              <g class="dg-node" data-step-node="pr">
+                <rect x="628" y="122" width="140" height="84" rx="4"/>
+                <rect class="dg-node-bar-accent" x="628" y="122" width="140" height="4" rx="2"/>
+                <text class="dg-node-title" x="698" y="160" text-anchor="middle">GitHub PR</text>
+                <text class="dg-node-sub" x="698" y="180" text-anchor="middle">Corrective Terraform</text>
               </g>
 
-              <!-- Amazon Bedrock -->
-              <g class="dg-node" data-step-node="bedrock">
-                <rect x="738" y="154" width="176" height="68" rx="4"/>
-                <rect class="dg-node-bar-highlight" x="738" y="154" width="176" height="4" rx="2"/>
-                <text class="dg-node-title" x="826" y="186" text-anchor="middle">Amazon Bedrock</text>
-                <text class="dg-node-sub" x="826" y="205" text-anchor="middle">AI report generation</text>
+              <!-- 06 Human Approval -->
+              <g class="dg-node" data-step-node="approval">
+                <rect x="800" y="122" width="126" height="84" rx="4"/>
+                <rect class="dg-node-bar-highlight" x="800" y="122" width="126" height="4" rx="2"/>
+                <text class="dg-node-title" x="863" y="156" text-anchor="middle">Human</text>
+                <text class="dg-node-title" x="863" y="174" text-anchor="middle">Approval</text>
+                <text class="dg-node-sub" x="863" y="193" text-anchor="middle">Remediation gate</text>
               </g>
 
-              <!-- DynamoDB -->
-              <g class="dg-node" data-step-node="dynamodb">
-                <rect x="738" y="250" width="176" height="68" rx="4"/>
-                <rect class="dg-node-bar-accent" x="738" y="250" width="176" height="4" rx="2"/>
-                <text class="dg-node-title" x="826" y="282" text-anchor="middle">DynamoDB</text>
-                <text class="dg-node-sub" x="826" y="301" text-anchor="middle">Report storage &amp; history</text>
-              </g>
-
-              <!-- Request pulse dots (animated via GSAP) -->
+              <!-- Request pulse dots -->
               <circle class="dg-pulse" id="rcPulseStatic" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseApi" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseDdb" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
             </svg>
 
             <!-- Vertical mobile architecture diagram -->
-            <svg class="rcagen-svg rcagen-svg-mobile" id="rcagenSvgMobile" viewBox="0 0 360 628" role="img" aria-labelledby="rcagen-m-title rcagen-m-desc" tabindex="0">
-              <title id="rcagen-m-title">RCAgen Serverless AWS Architecture Diagram (Vertical)</title>
-              <desc id="rcagen-m-desc">A browser loads the frontend through CloudFront and Amazon S3, and submits incident details through API Gateway to AWS Lambda, which invokes Amazon Bedrock to generate the Root Cause Analysis report and stores report history in DynamoDB. AWS CloudFormation provisions all cloud resources.</desc>
+            <svg class="rcagen-svg rcagen-svg-mobile" id="rcagenSvgMobile" viewBox="0 0 360 568" role="img" aria-labelledby="iac-m-title iac-m-desc" tabindex="0">
+              <title id="iac-m-title">IaC Sentinel Drift Detection Diagram (Vertical)</title>
+              <desc id="iac-m-desc">Expected Terraform configuration and actual AWS resources are compared in Drift Detector, analyzed with AI to classify risk, converted into corrective GitHub pull requests, and gated under human approval.</desc>
               <defs>
                 <marker id="arr-accent-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                   <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -356,149 +348,129 @@
 
               <!-- Subtle drafting grid -->
               <g class="dg-grid" aria-hidden="true">
-                <line x1="0" y1="120" x2="360" y2="120"/>
-                <line x1="0" y1="240" x2="360" y2="240"/>
-                <line x1="0" y1="360" x2="360" y2="360"/>
-                <line x1="0" y1="480" x2="360" y2="480"/>
-                <line x1="180" y1="0" x2="180" y2="628"/>
+                <line x1="0" y1="112" x2="360" y2="112"/>
+                <line x1="0" y1="224" x2="360" y2="224"/>
+                <line x1="0" y1="336" x2="360" y2="336"/>
+                <line x1="0" y1="448" x2="360" y2="448"/>
+                <line x1="180" y1="0" x2="180" y2="568"/>
               </g>
 
-              <!-- CloudFormation Provisioning Boundary -->
-              <rect class="dg-cf-box" x="10" y="122" width="340" height="486" rx="6"/>
-              <rect class="dg-cf-label-bg" x="116" y="110" width="128" height="22" rx="2"/>
-              <text class="dg-cf-label" x="180" y="125" text-anchor="middle">CLOUDFORMATION</text>
+              <!-- Pipeline Boundary -->
+              <rect class="dg-cf-box" x="14" y="106" width="332" height="446" rx="6"/>
+              <rect class="dg-cf-label-bg" x="112" y="95" width="136" height="22" rx="2"/>
+              <text class="dg-cf-label" x="180" y="110" text-anchor="middle">IAC SENTINEL</text>
 
-              <!-- Base connector rails (zero crossings with nodes or labels) -->
+              <!-- Base rails -->
               <g class="dg-connectors-base" aria-hidden="true">
-                <path d="M 88 74 L 88 154"/>
-                <path d="M 152 186 L 184 186"/>
-                <path d="M 274 74 L 274 96 L 334 96 L 334 252 L 180 252 L 180 278"/>
-                <path d="M 180 340 L 180 384"/>
-                <path d="M 180 446 L 180 472 L 96 472 L 96 500"/>
-                <path d="M 180 446 L 180 472 L 264 472 L 264 500"/>
+                <path d="M 94 76 L 94 128 L 154 128 L 154 146"/>
+                <path d="M 266 76 L 266 128 L 206 128 L 206 146"/>
+                <path d="M 180 208 L 180 248"/>
+                <path d="M 180 310 L 180 350"/>
+                <path d="M 180 412 L 180 452"/>
               </g>
 
-              <!-- Animated connector paths -->
+              <!-- Animated edges -->
               <g class="dg-connectors">
-                <path id="rc-m-edge-cf" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 88 74 L 88 154" marker-end="url(#arr-muted-m)"/>
-                <path id="rc-m-edge-s3" class="dg-edge dg-edge-static" data-step-edge="cloudfront" d="M 152 186 L 184 186" marker-end="url(#arr-muted-m)"/>
-                <path id="rc-m-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="apigw" d="M 274 74 L 274 96 L 334 96 L 334 252 L 180 252 L 180 278" marker-end="url(#arr-accent-m)"/>
-                <path id="rc-m-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="lambda" d="M 180 340 L 180 384" marker-end="url(#arr-accent-m)"/>
-                <path id="rc-m-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="bedrock" d="M 180 446 L 180 472 L 96 472 L 96 500" marker-end="url(#arr-accent-m)"/>
-                <path id="rc-m-edge-ddb" class="dg-edge dg-edge-api" data-step-edge="dynamodb" d="M 180 446 L 180 472 L 264 472 L 264 500" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-cf" class="dg-edge dg-edge-static" data-step-edge="terraform" d="M 94 76 L 94 128 L 154 128 L 154 146" marker-end="url(#arr-muted-m)"/>
+                <path id="rc-m-edge-s3" class="dg-edge dg-edge-static" data-step-edge="aws" d="M 266 76 L 266 128 L 206 128 L 206 146" marker-end="url(#arr-muted-m)"/>
+                <path id="rc-m-edge-apigw" class="dg-edge dg-edge-api" data-step-edge="detect" d="M 180 208 L 180 248" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-lambda" class="dg-edge dg-edge-api" data-step-edge="analyze" d="M 180 310 L 180 350" marker-end="url(#arr-accent-m)"/>
+                <path id="rc-m-edge-bedrock" class="dg-edge dg-edge-api" data-step-edge="pr" d="M 180 412 L 180 452" marker-end="url(#arr-accent-m)"/>
               </g>
 
-              <!-- Path labels -->
-              <text class="dg-edge-label" x="78" y="99" text-anchor="end">GET UI</text>
-              <text class="dg-edge-label" x="169" y="177" text-anchor="middle">CDN</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="284" y="88">POST /rca</text>
-              <text class="dg-edge-label dg-edge-label-accent" x="190" y="366">INVOKE</text>
+              <!-- Mobile labels -->
+              <text class="dg-edge-label dg-edge-label-accent" x="190" y="233">DIFF</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="190" y="335">FIX</text>
+              <text class="dg-edge-label dg-edge-label-accent" x="190" y="437">GATE</text>
 
-              <!-- Browser -->
-              <g class="dg-node dg-node-client" data-step-node="browser">
-                <rect x="64" y="14" width="232" height="60" rx="4"/>
-                <rect class="dg-node-bar-ink" x="64" y="14" width="232" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="42" text-anchor="middle">Browser</text>
-                <text class="dg-node-sub" x="180" y="60" text-anchor="middle">Incident form &amp; UI</text>
+              <!-- Nodes -->
+              <g class="dg-node dg-node-client" data-step-node="terraform">
+                <rect x="20" y="14" width="148" height="62" rx="4"/>
+                <rect class="dg-node-bar-ink" x="20" y="14" width="148" height="4" rx="2"/>
+                <text class="dg-node-title" x="94" y="42" text-anchor="middle">Terraform Config</text>
+                <text class="dg-node-sub" x="94" y="60" text-anchor="middle">Expected state</text>
               </g>
 
-              <!-- CloudFront -->
-              <g class="dg-node" data-step-node="cloudfront">
-                <rect x="24" y="156" width="128" height="62" rx="4"/>
-                <rect class="dg-node-bar-muted" x="24" y="156" width="128" height="4" rx="2"/>
-                <text class="dg-node-title" x="88" y="185" text-anchor="middle">CloudFront</text>
-                <text class="dg-node-sub" x="88" y="203" text-anchor="middle">CDN delivery</text>
+              <g class="dg-node" data-step-node="aws">
+                <rect x="192" y="14" width="148" height="62" rx="4"/>
+                <rect class="dg-node-bar-muted" x="192" y="14" width="148" height="4" rx="2"/>
+                <text class="dg-node-title" x="266" y="42" text-anchor="middle">AWS Cloud</text>
+                <text class="dg-node-sub" x="266" y="60" text-anchor="middle">Actual resources</text>
               </g>
 
-              <!-- Amazon S3 -->
-              <g class="dg-node" data-step-node="cloudfront">
-                <rect x="186" y="156" width="128" height="62" rx="4"/>
-                <rect class="dg-node-bar-muted" x="186" y="156" width="128" height="4" rx="2"/>
-                <text class="dg-node-title" x="250" y="185" text-anchor="middle">Amazon S3</text>
-                <text class="dg-node-sub" x="250" y="203" text-anchor="middle">Static assets</text>
+              <g class="dg-node" data-step-node="detect">
+                <rect x="52" y="148" width="256" height="60" rx="4"/>
+                <rect class="dg-node-bar-accent" x="52" y="148" width="256" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="176" text-anchor="middle">Drift Detector</text>
+                <text class="dg-node-sub" x="180" y="194" text-anchor="middle">Compare expected vs actual</text>
               </g>
 
-              <!-- API Gateway -->
-              <g class="dg-node" data-step-node="apigw">
-                <rect x="64" y="280" width="232" height="60" rx="4"/>
-                <rect class="dg-node-bar-accent" x="64" y="280" width="232" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="308" text-anchor="middle">API Gateway</text>
-                <text class="dg-node-sub" x="180" y="326" text-anchor="middle">REST endpoint</text>
+              <g class="dg-node" data-step-node="analyze">
+                <rect x="52" y="250" width="256" height="60" rx="4"/>
+                <rect class="dg-node-bar-accent" x="52" y="250" width="256" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="278" text-anchor="middle">AI Analysis</text>
+                <text class="dg-node-sub" x="180" y="296" text-anchor="middle">Explain diff &amp; risk level</text>
               </g>
 
-              <!-- AWS Lambda -->
-              <g class="dg-node" data-step-node="lambda">
-                <rect x="64" y="386" width="232" height="60" rx="4"/>
-                <rect class="dg-node-bar-accent" x="64" y="386" width="232" height="4" rx="2"/>
-                <text class="dg-node-title" x="180" y="414" text-anchor="middle">AWS Lambda</text>
-                <text class="dg-node-sub" x="180" y="432" text-anchor="middle">Serverless handler</text>
+              <g class="dg-node" data-step-node="pr">
+                <rect x="52" y="352" width="256" height="60" rx="4"/>
+                <rect class="dg-node-bar-accent" x="52" y="352" width="256" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="380" text-anchor="middle">GitHub Pull Request</text>
+                <text class="dg-node-sub" x="180" y="398" text-anchor="middle">Corrective Terraform code</text>
               </g>
 
-              <!-- Amazon Bedrock -->
-              <g class="dg-node" data-step-node="bedrock">
-                <rect x="24" y="502" width="144" height="72" rx="4"/>
-                <rect class="dg-node-bar-highlight" x="24" y="502" width="144" height="4" rx="2"/>
-                <text class="dg-node-title" x="96" y="534" text-anchor="middle">Bedrock</text>
-                <text class="dg-node-sub" x="96" y="554" text-anchor="middle">AI RCA report</text>
+              <g class="dg-node" data-step-node="approval">
+                <rect x="52" y="454" width="256" height="68" rx="4"/>
+                <rect class="dg-node-bar-highlight" x="52" y="454" width="256" height="4" rx="2"/>
+                <text class="dg-node-title" x="180" y="484" text-anchor="middle">Human Approval Gate</text>
+                <text class="dg-node-sub" x="180" y="504" text-anchor="middle">Review before remediation</text>
               </g>
 
-              <!-- DynamoDB -->
-              <g class="dg-node" data-step-node="dynamodb">
-                <rect x="192" y="502" width="144" height="72" rx="4"/>
-                <rect class="dg-node-bar-accent" x="192" y="502" width="144" height="4" rx="2"/>
-                <text class="dg-node-title" x="264" y="534" text-anchor="middle">DynamoDB</text>
-                <text class="dg-node-sub" x="264" y="554" text-anchor="middle">Report history</text>
-              </g>
+              <text class="dg-edge-label" x="180" y="541" text-anchor="middle">AUTOMATED PIPELINE</text>
 
-              <!-- Bottom CloudFormation caption inside box -->
-              <text class="dg-edge-label" x="180" y="596" text-anchor="middle">PROVISIONS STACK</text>
-
-              <!-- Request pulse dots (animated via GSAP) -->
+              <!-- Pulse dots -->
               <circle class="dg-pulse" id="rcPulseStaticM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseApiM" r="5.5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
               <circle class="dg-pulse" id="rcPulseDdbM" r="5" cx="0" cy="0" opacity="0" aria-hidden="true"/>
             </svg>
           </div>
-          <div class="diagram-step-nav t-mono" role="group" aria-label="Inspect RCAgen request steps">
-            <button type="button" class="step-pill" data-rc-step-btn="0" aria-pressed="false"><span class="sp-num">01</span><span>Browser</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="1" aria-pressed="false"><span class="sp-num">02</span><span>CloudFront / S3</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="2" aria-pressed="false"><span class="sp-num">03</span><span>API Gateway</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="3" aria-pressed="false"><span class="sp-num">04</span><span>Lambda</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="4" aria-pressed="false"><span class="sp-num">05</span><span>Bedrock</span></button>
-            <button type="button" class="step-pill" data-rc-step-btn="5" aria-pressed="false"><span class="sp-num">06</span><span>DynamoDB</span></button>
+          <div class="diagram-step-nav t-mono" role="group" aria-label="Inspect IaC Sentinel drift detection steps">
+            <button type="button" class="step-pill" data-rc-step-btn="0" aria-pressed="false"><span class="sp-num">01</span><span>Terraform</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="1" aria-pressed="false"><span class="sp-num">02</span><span>AWS Cloud</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="2" aria-pressed="false"><span class="sp-num">03</span><span>Drift Detect</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="3" aria-pressed="false"><span class="sp-num">04</span><span>AI Analysis</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="4" aria-pressed="false"><span class="sp-num">05</span><span>GitHub PR</span></button>
+            <button type="button" class="step-pill" data-rc-step-btn="5" aria-pressed="false"><span class="sp-num">06</span><span>Approval</span></button>
           </div>
           <div class="diagram-step-bar t-mono" id="rcagenStepBar" aria-live="polite">
             <span class="diagram-step-idx" id="rcagenStepIdx">FLOW</span>
-            <span class="diagram-step-caption" id="rcagenStepCaption">Browser submits incident details through API Gateway and Lambda to Bedrock and DynamoDB.</span>
+            <span class="diagram-step-caption" id="rcagenStepCaption">Compares Terraform config to live AWS resources, explains drift with risk levels, and opens corrective GitHub PRs under human approval.</span>
             <span class="diagram-step-progress" id="rcagenStepProgress" aria-hidden="true"></span>
           </div>
           <figcaption class="diagram-legend t-mono">
-            <span><i class="leg-line leg-muted" aria-hidden="true"></i>Static frontend path</span>
-            <span><i class="leg-line leg-accent" aria-hidden="true"></i>API &amp; data path</span>
-            <span><i class="leg-dot" aria-hidden="true"></i>Request packet</span>
-            <span><i class="leg-dash" aria-hidden="true"></i>Provisioned by CloudFormation</span>
+            <span><i class="leg-line leg-muted" aria-hidden="true"></i>State inputs</span>
+            <span><i class="leg-line leg-accent" aria-hidden="true"></i>Analysis &amp; PR flow</span>
+            <span><i class="leg-dot" aria-hidden="true"></i>Drift signal</span>
+            <span><i class="leg-dash" aria-hidden="true"></i>IaC Sentinel pipeline</span>
           </figcaption>
         </figure>
 
         <div class="proj-spec grid-12">
           <div class="proj-spec-col">
-            <h4 class="spec-label t-mono">Problem</h4>
-            <p>Writing structured Root Cause Analysis reports after AWS cloud incidents takes repetitive manual effort across root cause, impact, resolution steps, prevention, and lessons learned.</p>
+            <h4 class="spec-label t-mono">Drift Detection</h4>
+            <p>Compares the expected Terraform configuration against actual AWS cloud resources to surface configuration drift early.</p>
           </div>
           <div class="proj-spec-col">
-            <h4 class="spec-label t-mono">What I built</h4>
-            <p>A fully serverless web application where users submit incident details and receive structured, AI-generated RCA reports via Amazon Bedrock, with fast CloudFront/S3 delivery, REST API orchestration through API Gateway and Lambda, and history stored in DynamoDB — provisioned with CloudFormation.</p>
+            <h4 class="spec-label t-mono">AI Analysis &amp; Remediation</h4>
+            <p>Explains each detected difference and classifies its risk level to prioritize fixes. Automatically generates corrective Terraform code and GitHub pull requests while keeping every remediation under human approval.</p>
           </div>
           <div class="proj-spec-col proj-spec-stack">
             <h4 class="spec-label t-mono">Stack</h4>
             <ul class="mono-tags">
-              <li>CloudFront</li>
-              <li>S3</li>
-              <li>API Gateway</li>
-              <li>Lambda</li>
-              <li>Bedrock</li>
-              <li>DynamoDB</li>
-              <li>CloudFormation</li>
+              <li>Terraform</li>
+              <li>AWS</li>
+              <li>GitHub Pull Requests</li>
+              <li>AI-Assisted Analysis</li>
             </ul>
           </div>
         </div>
@@ -522,19 +494,16 @@
           <p class="proj-meta-line t-mono">
             <span>Mar 2026 – Present</span>
             <span class="meta-dot" aria-hidden="true"></span>
-            <span>Hackathon project</span>
+            <span>Deployed on Vercel</span>
           </p>
           <h3 class="t-h3 proj-title">JalRakshya</h3>
-          <p class="proj-subtitle">Intelligent Groundwater Monitoring &amp; Decision Support System</p>
+          <p class="proj-subtitle">Groundwater Monitoring &amp; Decision Support System</p>
 
-          <div class="proj-block">
-            <h4 class="spec-label t-mono">Problem</h4>
-            <p>Groundwater status and station-level risk trends across Nashik district are difficult to inspect quickly for citizens and local decision-makers.</p>
-          </div>
+          <p class="exp-note">Sold the solution to a <strong>Nashik Municipal Corporation department</strong> for monitoring backend groundwater data.</p>
 
           <div class="proj-block">
             <h4 class="spec-label t-mono">What I built</h4>
-            <p>A full-stack monitoring platform with interactive Google Maps and Chart.js dashboards, water health scoring, smart alerts, future groundwater level prediction, and REST APIs for reporting.</p>
+            <p>Water level tracking, weather integration, alerts, and groundwater level prediction powered by REST APIs, paired with responsive, interactive dashboards deployed on Vercel for clear decision support.</p>
           </div>
 
           <div class="proj-block">
@@ -544,9 +513,8 @@
               <li>Node.js</li>
               <li>Express.js</li>
               <li>MongoDB</li>
-              <li>Tailwind CSS</li>
-              <li>Chart.js</li>
-              <li>Google Maps API</li>
+              <li>REST APIs</li>
+              <li>Vercel</li>
             </ul>
           </div>
 

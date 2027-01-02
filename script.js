@@ -421,14 +421,14 @@
   const footerYearEl = document.getElementById('footerYear');
   if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
 
-  /* ============ RCAGEN DIAGRAM CONTROLS (ALWAYS ATTACHED) ============ */
+  /* ============ IAC SENTINEL DIAGRAM CONTROLS (ALWAYS ATTACHED) ============ */
   const rcSteps = [
-    { id: 'browser', label: 'Browser — Incident form & UI.' },
-    { id: 'cloudfront', label: 'CloudFront & Amazon S3 — CDN frontend delivery and static frontend assets.' },
-    { id: 'apigw', label: 'API Gateway — REST endpoint.' },
-    { id: 'lambda', label: 'AWS Lambda — Serverless handler.' },
-    { id: 'bedrock', label: 'Amazon Bedrock — AI report generation.' },
-    { id: 'dynamodb', label: 'DynamoDB — Report storage & history.' },
+    { id: 'terraform', label: 'Terraform Config — Expected infrastructure state defined as code.' },
+    { id: 'aws', label: 'AWS Cloud — Actual live cloud resources inspected for drift.' },
+    { id: 'detect', label: 'Drift Detector — Compares expected Terraform config against actual AWS resources.' },
+    { id: 'analyze', label: 'AI Analysis — Explains each difference and classifies its risk level to prioritize fixes.' },
+    { id: 'pr', label: 'GitHub PR — Generates corrective Terraform code automatically as a pull request.' },
+    { id: 'approval', label: 'Human Approval — Keeps every infrastructure remediation under human review.' },
   ];
 
   const rcSvg = document.getElementById('rcagenSvg');
@@ -551,10 +551,10 @@
       if (replayBtn) {
         const span = replayBtn.querySelector('span');
         if (span) span.textContent = 'Step through flow';
-        replayBtn.setAttribute('aria-label', 'Step through flow — RCAgen architecture diagram');
+        replayBtn.setAttribute('aria-label', 'Step through flow — IaC Sentinel architecture diagram');
       }
       document.querySelectorAll('.diagram-hint-desktop, .diagram-hint-mobile').forEach(el => {
-        el.textContent = 'Click diagram or step through';
+        el.textContent = 'Select a step to inspect';
       });
     },
   };
