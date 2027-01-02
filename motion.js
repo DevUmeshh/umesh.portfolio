@@ -348,6 +348,7 @@
       }
 
       heroTl
+        .from('.hero-honor', { y: 10, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0.56)
         .from('.hero-cta .btn', { y: 12, opacity: 0, duration: 0.36, stagger: 0.06, clearProps: 'transform,opacity' }, 0.68)
         .from('.hero-facts', { y: 8, opacity: 0, duration: 0.34, clearProps: 'transform,opacity' }, 0.84);
 

@@ -714,7 +714,59 @@ html[data-theme="dark"] .icon-moon { display: none; }
   color: var(--ink-muted);
   max-width: 48ch;
   line-height: 1.55;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-2);
+}
+
+.hero-honor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 14px 6px 16px;
+  margin-bottom: var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 0.78rem;
+  overflow: hidden;
+  transition: border-color var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease);
+}
+
+.hero-honor-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--highlight);
+}
+
+.hero-honor-text strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero-honor-arrow {
+  color: var(--accent);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.hero-honor:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hero-honor:hover .hero-honor-arrow {
+  transform: translateX(3px);
+}
+
+.hero-honor:active {
+  transform: translateY(1px);
 }
 
 .hero-cta {
@@ -905,9 +957,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
     margin-bottom: var(--s-1);
   }
   .hero-lead {
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+  .hero-honor {
+    min-height: 34px;
+    padding: 5px 12px 5px 14px;
     margin-bottom: var(--s-2);
+    font-size: 0.75rem;
   }
   .hero-cta {
     gap: var(--s-1);
